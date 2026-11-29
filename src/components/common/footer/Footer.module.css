@@ -63,7 +63,7 @@
 }
 
 .socialIcon:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   transform: translateY(-3px);
   color: white;
 }
@@ -99,7 +99,7 @@
   left: 0;
   width: 50px;
   height: 2px;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
 }
 
 .sectionItems {
@@ -127,7 +127,7 @@
 }
 
 .footerLink:hover {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .linkIcon {
@@ -179,7 +179,7 @@
 }
 
 .registerBtn {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -219,9 +219,9 @@
   --social-icon-bg: #F3F4F6;
   --social-icon-color: #374151;
   --section-title-color: #111827;
-  --link-color: #6B7280;
-  --domain-color: #9CA3AF;
-  --copyright-color: #9CA3AF;
+  --link-color: #4B5563;
+  --domain-color: #4B5563;
+  --copyright-color: #4B5563;
   --border-color: #E5E7EB;
 }
 
@@ -236,8 +236,8 @@
     --social-icon-color: #F3F4F6;
     --section-title-color: #FFFFFF;
     --link-color: #9CA3AF;
-    --domain-color: #6B7280;
-    --copyright-color: #6B7280;
+    --domain-color: #9CA3AF;
+    --copyright-color: #9CA3AF;
     --border-color: #374151;
   }
 }

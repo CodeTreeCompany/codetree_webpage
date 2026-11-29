@@ -1,0 +1,659 @@
+/* src/components/sections/hero/HeroVisual.module.css */
+
+.stage {
+  --px: 0;
+  --py: 0;
+  --glass-bg: color-mix(in srgb, var(--card-bg) 78%, transparent);
+  --glass-border: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  font-family: var(--font-primary);
+}
+
+/* Each layer moves with the pointer by its own depth (parallax) */
+.layer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+    calc(var(--px) * var(--depth, 10) * -1px),
+    calc(var(--py) * var(--depth, 10) * -1px),
+    0
+  );
+  transition: transform 0.6s var(--ease-smooth);
+  pointer-events: none;
+}
+
+/* ---------- Backdrop ---------- */
+.backdrop {
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(16, 185, 129, 0.55) 70deg,
+    rgba(37, 99, 235, 0.55) 160deg,
+    transparent 220deg,
+    rgba(139, 92, 246, 0.45) 300deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: spin 14s linear infinite;
+  opacity: 0.9;
+}
+
+.ring::after {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.18), rgba(37, 99, 235, 0.08) 45%, transparent 70%);
+}
+
+.grid {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text-primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%);
+  mask: radial-gradient(circle, #000 30%, transparent 70%);
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gridDrift {
+  to {
+    background-position: 28px 28px;
+  }
+}
+
+/* ---------- Tree ---------- */
+.tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.root,
+.branch {
+  stroke: url(#ctTrunk);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45));
+}
+
+.root {
+  stroke-width: 2;
+  opacity: 0.55;
+  animation: draw 0.9s var(--ease-smooth) forwards;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+.branch {
+  animation: draw 1.4s var(--ease-smooth) forwards;
+  animation-delay: calc(0.35s + var(--i) * 0.14s);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Light pulse travelling root -> leaf */
+.pulse {
+  stroke: var(--c);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.07 1;
+  stroke-dashoffset: 0.07;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px var(--c));
+  animation: pulse 3.4s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  animation-delay: calc(2.2s + var(--i) * 0.48s);
+}
+
+@keyframes pulse {
+  0% {
+    stroke-dashoffset: 0.07;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  71%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+.junction {
+  fill: var(--bg-primary);
+  stroke: #10b981;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop 0.5s var(--ease-smooth) forwards;
+  animation-delay: calc(0.9s + var(--i) * 0.15s);
+}
+
+.seed {
+  fill: #10b981;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.9));
+  animation: seedBeat 2.4s ease-in-out infinite;
+}
+
+@keyframes pop {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes seedBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+/* ---------- Leaves ---------- */
+.leaf {
+  --c-ui: color-mix(in srgb, var(--c) 72%, #000);
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  animation:
+    leafIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    leafFloat 5s ease-in-out infinite;
+  animation-delay: calc(1.25s + var(--i) * 0.12s), calc(2s + var(--i) * 0.4s);
+}
+
+.leafIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 4.2vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  color: var(--c-ui);
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--c) 10%, transparent),
+    0 10px 30px -8px color-mix(in srgb, var(--c) 55%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.leafIcon::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 20px;
+  border: 1px solid var(--c);
+  opacity: 0;
+  animation: halo 3.4s ease-out infinite;
+  animation-delay: calc(2.2s + var(--i) * 0.48s + 2.3s);
+}
+
+.leafLabel {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes leafIn {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes leafFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* ---------- Glass cards ---------- */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.codeLayer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 1% 0;
+}
+
+.code {
+  width: min(60%, 330px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px) rotate(-2deg);
+  animation:
+    cardIn 0.9s var(--ease-smooth) 0.8s forwards,
+    bob 7s ease-in-out 2s infinite;
+}
+
+.codeBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.codeBar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+.codeBar span:nth-child(2) {
+  background: #f59e0b;
+}
+
+.codeBar span:nth-child(3) {
+  background: #10b981;
+}
+
+.codeBar em {
+  margin-left: auto;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.codeBody {
+  padding: 0.7rem 0.9rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.85vw, 0.78rem);
+  line-height: 1.75;
+}
+
+.codeLine {
+  display: flex;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.lineNo {
+  color: var(--text-secondary);
+  opacity: 0.7;
+  user-select: none;
+}
+
+.typed {
+  display: inline-block;
+  overflow: hidden;
+  color: var(--accent);
+  width: 0;
+  border-right: 2px solid transparent;
+  animation: typing 9s steps(var(--chars)) infinite;
+  animation-delay: calc(1.6s + var(--i) * 1.3s);
+}
+
+.codeLine:nth-child(2) .typed {
+  color: var(--link-blue);
+}
+
+.codeLine:nth-child(3) .typed {
+  color: var(--link-purple);
+}
+
+@keyframes typing {
+  0% {
+    width: 0;
+    border-right-color: currentColor;
+  }
+  14% {
+    width: calc(var(--chars) * 1ch);
+    border-right-color: currentColor;
+  }
+  15%,
+  80% {
+    width: calc(var(--chars) * 1ch);
+    border-right-color: transparent;
+  }
+  88%,
+  100% {
+    width: 0;
+    border-right-color: transparent;
+  }
+}
+
+/* Deploy status */
+.statusLayer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 4% 0 0 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  min-width: 190px;
+  opacity: 0;
+  transform: translateY(-24px) rotate(2deg);
+  animation:
+    cardIn 0.9s var(--ease-smooth) 1.5s forwards,
+    bob 6s ease-in-out 2.4s infinite reverse;
+}
+
+.statusIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-fill);
+  color: #fff;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  animation: ping 2.4s ease-out 2.4s infinite;
+}
+
+.statusText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+}
+
+.statusText strong {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.statusText span {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.progress {
+  margin-top: 0.35rem;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--gradient-fill);
+  animation: fill 4.5s var(--ease-smooth) 1.8s infinite;
+}
+
+@keyframes fill {
+  0% {
+    width: 0;
+  }
+  55%,
+  90% {
+    width: 100%;
+  }
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
+  }
+}
+
+/* Uptime chip */
+.chipLayer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 8% 0 0 2%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateX(-20px);
+  animation:
+    cardIn 0.8s var(--ease-smooth) 2.1s forwards,
+    bob 8s ease-in-out 3s infinite;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: ping 1.8s ease-out infinite;
+}
+
+@keyframes cardIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* ---------- Theme tweaks ---------- */
+@media (prefers-color-scheme: dark) {
+  .leaf {
+    --c-ui: color-mix(in srgb, var(--c) 80%, #fff);
+  }
+
+  .glass {
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .stage {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 600px) {
+  .leafIcon {
+    width: 40px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+  }
+
+  .leafLabel {
+    font-size: 0.62rem;
+  }
+
+  /* Compact cards so they sit in the free corners instead of over the leaves */
+  .codeLayer {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .code {
+    width: 66%;
+    margin-bottom: -7%;
+  }
+
+  .codeBar {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .codeBody {
+    font-size: 0.56rem;
+    line-height: 1.55;
+    padding: 0.45rem 0.6rem 0.55rem;
+  }
+
+  .statusLayer {
+    padding: 0;
+  }
+
+  .status {
+    min-width: 0;
+    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .statusIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 0.65rem;
+  }
+
+  .statusText strong {
+    font-size: 0.68rem;
+  }
+
+  .statusText span,
+  .progress {
+    display: none;
+  }
+
+  .chipLayer {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion: show the finished scene, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .root,
+  .branch {
+    stroke-dashoffset: 0;
+  }
+
+  .pulse {
+    display: none;
+  }
+
+  .junction {
+    transform: none;
+  }
+
+  .leaf {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .code,
+  .status,
+  .chip {
+    opacity: 1;
+    transform: none;
+  }
+
+  .typed {
+    width: auto;
+  }
+
+  .progress i {
+    width: 100%;
+  }
+}

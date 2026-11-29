@@ -122,12 +122,12 @@
 }
 
 .modalContent::-webkit-scrollbar-thumb {
-  background: var(--green-400);
+  background: var(--accent-fill-hover);
   border-radius: var(--radius-full);
 }
 
 .modalContent::-webkit-scrollbar-thumb:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
 }
 
 /* Modal Footer */
@@ -141,7 +141,7 @@
 
 .modalButton {
   padding: 0.625rem 1.5rem;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
   border: none;
   border-radius: var(--radius-lg);

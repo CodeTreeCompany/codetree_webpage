@@ -80,7 +80,7 @@
 }
 
 .categoryBtn.active {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   border-color: transparent;
   color: white;
 }
@@ -181,12 +181,12 @@
 
 .statusBadge.completed {
   background: rgba(16, 185, 129, 0.1);
-  color: #10B981;
+  color: var(--accent);
 }
 
 .statusBadge.development {
   background: rgba(245, 158, 11, 0.1);
-  color: #F59E0B;
+  color: var(--warning-text);
 }
 
 .seeMoreBtn {
@@ -199,7 +199,7 @@
   font-family: var(--font-primary);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--green-500);
+  color: var(--accent);
   cursor: pointer;
   transition: gap 0.3s ease;
 }
@@ -273,7 +273,7 @@
 }
 
 .modal::-webkit-scrollbar-thumb {
-  background: var(--green-400);
+  background: var(--accent-fill-hover);
   border-radius: 3px;
 }
 
@@ -357,7 +357,7 @@
 
 .carouselBtnPrev:hover,
 .carouselBtnNext:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   transform: translateY(-50%) scale(1.05);
 }
 
@@ -390,7 +390,7 @@
 }
 
 .playPauseBtn:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   transform: scale(1.05);
 }
 
@@ -413,7 +413,7 @@
 .dot.active {
   width: 24px;
   border-radius: 4px;
-  background: var(--green-500);
+  background: var(--accent-fill);
 }
 
 /* Modal Content */
@@ -444,7 +444,7 @@
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .modalDescription {
@@ -526,11 +526,11 @@
 }
 
 .completedText {
-  color: #10B981;
+  color: var(--accent);
 }
 
 .developmentText {
-  color: #F59E0B;
+  color: var(--warning-text);
 }
 
 .impactSection {
@@ -577,7 +577,7 @@
 }
 
 .demoLink {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
 }
 
@@ -595,7 +595,7 @@
 .repoLink:hover {
   transform: translateY(-2px);
   border-color: var(--green-500);
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 /* Add these styles for video placeholder */
@@ -611,7 +611,7 @@
 
 .videoIcon {
   font-size: 3rem;
-  color: var(--green-500);
+  color: var(--accent);
   opacity: 0.7;
 }
 
@@ -651,13 +651,13 @@
   font-family: var(--font-primary);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--green-500);
+  color: var(--accent);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .seeMoreBtn:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
   gap: 0.75rem;
 }
@@ -675,7 +675,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #25D366;
+  background: var(--whatsapp-fill);
   border: none;
   border-radius: 0.5rem;
   font-family: var(--font-primary);
@@ -698,7 +698,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: #25D366;
+  background: var(--whatsapp-fill);
   border: none;
   border-radius: 0.5rem;
   font-family: var(--font-primary);
@@ -738,7 +738,7 @@
 }
 
 .demoLink {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
 }
 
@@ -756,7 +756,7 @@
 .repoLink:hover {
   transform: translateY(-2px);
   border-color: var(--green-500);
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 /* Responsive styles for buttons */

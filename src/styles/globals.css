@@ -76,7 +76,7 @@ p {
 }
 
 a {
-  color: var(--green-500);
+  color: var(--accent);
   text-decoration: none;
   transition: color var(--transition-fast) var(--ease-out);
 }
@@ -144,7 +144,7 @@ input, textarea, select, button {
 }
 
 .text-green {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .text-blue {
@@ -309,17 +309,17 @@ input, textarea, select, button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--green-400);
+  background: var(--accent-fill-hover);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
 }
 
 /* Selection Styling */
 ::selection {
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
 }
 
@@ -430,7 +430,7 @@ a:focus-visible {
   position: absolute;
   top: -40px;
   left: 0;
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
   padding: var(--spacing-2) var(--spacing-4);
   text-decoration: none;

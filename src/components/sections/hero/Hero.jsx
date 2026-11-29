@@ -1,39 +1,17 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import Button from '../../common/button/Button';
 import Modal from '../../common/ui/Modal';
 import ContactForm from '../contact/ContactForm';
-import styles from './Hero.module.css'; 
+import HeroVisual from './HeroVisual';
+import styles from './Hero.module.css';
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const videoRef = useRef(null);
 
   useEffect(() => {
     // Trigger animations when component mounts
     setIsVisible(true);
-  }, []);
-
-  // Force video to play once
-  useEffect(() => {
-    if (videoRef.current) {
-      const playVideo = async () => {
-        try {
-          // Play the video
-          await videoRef.current.play();
-          
-          // Stop the video after it plays once
-          videoRef.current.addEventListener('ended', () => {
-            videoRef.current.pause();
-            videoRef.current.currentTime = 0; // Reset to beginning
-          });
-        } catch (error) {
-          console.log('Video autoplay failed:', error);
-        }
-      };
-      playVideo();
-    }
   }, []);
 
   const openContactModal = () => {
@@ -92,41 +70,9 @@ const Hero = () => {
             </div>
           </div>
           
-          {/* Right Content - Video */}
+          {/* Right Content - Animated code tree */}
           <div className={`${styles.heroMedia} ${isVisible ? styles.animateIn : ''}`}>
-            <div className={styles.videoWrapper}>
-              {!isVideoLoaded && (
-                <div className={styles.videoPlaceholder}>
-                  <div className={styles.placeholderShimmer}></div>
-                </div>
-              )}
-              <video 
-                ref={videoRef}
-                className={styles.video}
-                autoPlay
-                muted
-                playsInline
-                onLoadedData={() => setIsVideoLoaded(true)}
-                onError={(e) => console.log('Video error:', e)}
-              >
-                <source src="/assets/hero-video.mp4" type="video/mp4" />
-                <source src="/assets/hero-video.webm" type="video/webm" />
-                Your browser does not support the video tag.
-              </video>
-              
-              {/* Floating elements for visual interest */}
-              <div className={styles.floatingElement1}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="10" stroke="#10B981" strokeWidth="2"/>
-                  <path d="M12 8V12L14 14" stroke="#10B981" strokeWidth="2"/>
-                </svg>
-              </div>
-              <div className={styles.floatingElement2}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" fill="#4FD1A5"/>
-                </svg>
-              </div>
-            </div>
+            <HeroVisual />
           </div>
         </div>
         

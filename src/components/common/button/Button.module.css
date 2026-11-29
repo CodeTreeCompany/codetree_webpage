@@ -19,7 +19,7 @@
    PRIMARY VARIANT
    ============================================ */
 .primary {
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
   box-shadow: var(--shadow-sm);
   position: relative;
@@ -42,7 +42,7 @@
 
 /* Primary Hover State */
 .primary:hover:not(:disabled) {
-  background: var(--green-400);
+  background: var(--accent-fill-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
@@ -88,7 +88,7 @@
 /* Secondary Hover State */
 .secondary:hover:not(:disabled) {
   border-color: var(--green-500);
-  color: var(--green-500);
+  color: var(--accent);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }
@@ -103,7 +103,7 @@
   transform: translateY(1px);
   background: var(--green-100);
   border-color: var(--green-500);
-  color: var(--green-500);
+  color: var(--accent);
   transition: all 0.05s ease-in;
 }
 
@@ -129,14 +129,14 @@
   left: 50%;
   width: 0;
   height: 2px;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   transition: all var(--transition-base) var(--ease-out);
   transform: translateX(-50%);
 }
 
 /* Normal Hover State */
 .normal:hover:not(:disabled) {
-  color: var(--green-500);
+  color: var(--accent);
   background: var(--bg-tertiary);
   transform: translateY(-1px);
 }
@@ -149,7 +149,7 @@
 .normal.clicked {
   transform: translateY(1px);
   background: var(--bg-tertiary);
-  color: var(--green-500);
+  color: var(--accent);
   transition: all 0.05s ease-in;
 }
 
@@ -163,7 +163,7 @@
    ============================================ */
 .outline {
   background: transparent;
-  color: var(--green-500);
+  color: var(--accent);
   border: 2px solid var(--green-500);
   position: relative;
   overflow: hidden;
@@ -176,7 +176,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   transition: left var(--transition-base) var(--ease-out);
   z-index: -1;
 }

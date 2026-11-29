@@ -20,7 +20,7 @@
   display: inline-block;
   padding: 0.5rem 1rem;
   background: rgba(16, 185, 129, 0.1);
-  color: var(--green-500);
+  color: var(--accent);
   border-radius: 9999px;
   font-family: var(--font-primary);
   font-size: 0.875rem;
@@ -70,7 +70,7 @@
 }
 
 .toggleViewBtn:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   border-color: var(--green-500);
   color: white;
 }
@@ -105,7 +105,7 @@
 .carIcon {
   width: 32px;
   height: 32px;
-  color: #F59E0B;
+  color: var(--warning-text);
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
 }
 
@@ -242,7 +242,7 @@
 }
 
 .infoGridItem.active {
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
 }
 
@@ -379,7 +379,7 @@
 }
 
 .navButton:hover:not(:disabled) {
-  background: var(--green-500);
+  background: var(--accent-fill);
   border-color: var(--green-500);
   color: white;
 }

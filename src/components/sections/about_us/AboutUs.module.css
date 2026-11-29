@@ -44,7 +44,7 @@
   top: -0.5rem;
   font-size: 3rem;
   opacity: 0.5;
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .sloganText::after {
@@ -54,7 +54,7 @@
   bottom: -0.5rem;
   font-size: 3rem;
   opacity: 0.5;
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 /* Description */
@@ -117,7 +117,7 @@
   font-family: var(--font-primary);
   font-size: var(--text-2xl);
   font-weight: var(--font-bold);
-  color: var(--green-500);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 
@@ -184,12 +184,12 @@
 }
 
 .valueButton:hover .valueIcon {
-  color: var(--green-500);
+  color: var(--accent);
   transform: scale(1.1);
 }
 
 .valueButton:hover .valueTitle {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 /* Active state */
@@ -200,11 +200,11 @@
 }
 
 .valueButton.active .valueIcon {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .valueButton.active .valueTitle {
-  color: var(--green-500);
+  color: var(--accent);
   font-weight: var(--font-semibold);
 }
 
@@ -218,7 +218,7 @@
 }
 
 .valueButton.completed .checkmark {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .valueIcon {
@@ -239,7 +239,7 @@
 
 .checkmark {
   font-size: 1.125rem;
-  color: var(--green-500);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -288,7 +288,7 @@
 }
 
 .consoleIcon {
-  color: #10b981;
+  color: var(--accent);
   font-size: 0.875rem;
 }
 
@@ -313,13 +313,13 @@
 }
 
 .consolePrompt {
-  color: #10b981;
+  color: var(--accent);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .consoleCommand {
-  color: #60a5fa;
+  color: var(--link-blue);
   font-size: 0.875rem;
 }
 
@@ -345,7 +345,7 @@
   display: inline-block;
   width: 2px;
   height: 1rem;
-  background: #10b981;
+  background: var(--accent-fill);
   margin-left: 2px;
   animation: blink 1s infinite;
   vertical-align: middle;

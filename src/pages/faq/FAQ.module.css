@@ -71,7 +71,7 @@
 .categoryIcon {
   width: 28px;
   height: 28px;
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .categoryHeader h2 {
@@ -109,11 +109,11 @@
 }
 
 .questionButton:hover {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 .questionButton svg {
-  color: var(--green-500);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -137,7 +137,7 @@
 
 /* CTA Section */
 .ctaSection {
-  background: linear-gradient(135deg, var(--green-500), var(--blue-500));
+  background: var(--gradient-fill);
   border-radius: 1.5rem;
   padding: 2.5rem;
   text-align: center;
@@ -171,7 +171,7 @@
   border: none;
   border-radius: 9999px;
   font-weight: 600;
-  color: var(--green-500);
+  color: #047857; /* always on white */
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -186,7 +186,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.5rem;
-  background: #25D366;
+  background: var(--whatsapp-fill);
   border: none;
   border-radius: 9999px;
   font-weight: 600;

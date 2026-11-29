@@ -52,7 +52,7 @@
   display: inline-block;
   padding: 0.5rem 1rem;
   background: rgba(16, 185, 129, 0.1);
-  color: var(--green-500);
+  color: var(--accent);
   border-radius: 9999px;
   font-family: 'Outfit', var(--font-secondary);
   font-size: 0.875rem;
@@ -117,7 +117,7 @@
 .botAvatar {
   width: 45px;
   height: 45px;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -136,7 +136,7 @@
 .chatHeaderInfo p {
   font-family: 'Outfit', var(--font-secondary);
   font-size: 0.7rem;
-  color: var(--green-500);
+  color: var(--accent);
   margin: 0;
 }
 
@@ -156,7 +156,7 @@
 }
 
 .resetBtn:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   border-color: var(--green-500);
   color: white;
 }
@@ -208,12 +208,12 @@
 }
 
 .message.bot .messageAvatar {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
 }
 
 .message.user .messageAvatar {
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
 }
 
@@ -228,7 +228,7 @@
 }
 
 .message.user .messageContent {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
   border-radius: 1rem 1rem 0.25rem 1rem;
   padding: 0.75rem 1rem;
@@ -310,7 +310,7 @@
 }
 
 .optionBtn:hover {
-  background: var(--green-500);
+  background: var(--accent-fill);
   border-color: var(--green-500);
   color: white;
   transform: translateY(-2px);
@@ -344,7 +344,7 @@
 .chatInput button {
   width: 45px;
   height: 45px;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   border: none;
   border-radius: 0.75rem;
   color: white;
@@ -387,7 +387,7 @@
 }
 
 .badge svg {
-  color: var(--green-500);
+  color: var(--accent);
 }
 
 /* Add these styles to your existing ChatPricing.module.css */
@@ -410,7 +410,7 @@
 .botAvatar {
   width: 45px;
   height: 45px;
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -432,12 +432,12 @@
 }
 
 .message.bot .messageAvatar {
-  background: var(--gradient-primary);
+  background: var(--gradient-fill);
   color: white;
 }
 
 .message.user .messageAvatar {
-  background: var(--green-500);
+  background: var(--accent-fill);
   color: white;
   display: flex;
   align-items: center;
@@ -472,7 +472,7 @@
 }
 
 .chatMessages::-webkit-scrollbar-thumb {
-  background: var(--green-400);
+  background: var(--accent-fill-hover);
   border-radius: 3px;
 }
 

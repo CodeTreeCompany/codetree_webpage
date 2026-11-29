@@ -319,7 +319,7 @@ const Services = () => {
                 <div className={styles.cardImageWrapper}>
                   <ServiceSVG />
                   <div className={styles.imageOverlay}></div>
-                  <div className={styles.cardBadge} style={{ background: service.color }}>
+                  <div className={styles.cardBadge} style={{ '--svc': service.color }}>
                     {service.title.split(' ')[0]}
                   </div>
                 </div>
@@ -334,7 +334,7 @@ const Services = () => {
                     <button 
                       className={styles.seeMoreBtn}
                       onClick={() => toggleExpand(service.id)}
-                      style={{ color: service.color }}
+                      style={{ '--svc': service.color }}
                     >
                       {isExpanded ? 'Ver menos' : 'Ver más'}
                       <FaArrowRight className={`${styles.arrowIcon} ${isExpanded ? styles.rotated : ''}`} />

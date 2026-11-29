@@ -13,7 +13,7 @@
   font-family: var(--font-primary);
   font-size: var(--text-base);
   font-weight: var(--font-semibold);
-  color: var(--green-500);
+  color: var(--accent);
   margin-bottom: 0.75rem;
 }
 
@@ -42,7 +42,7 @@
 
 .termsList li::before {
   content: '•';
-  color: var(--green-500);
+  color: var(--accent);
   font-weight: bold;
   position: absolute;
   left: -1rem;

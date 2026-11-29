@@ -500,7 +500,7 @@ const Services = () => {
                   <div className={styles.cardImageWrapper}>
                     <ServiceSVG />
                     <div className={styles.imageOverlay}></div>
-                    <div className={styles.cardBadge} style={{ background: service.color }}>
+                    <div className={styles.cardBadge} style={{ '--svc': service.color }}>
                       <Icon className={styles.badgeIcon} />
                     </div>
                   </div>

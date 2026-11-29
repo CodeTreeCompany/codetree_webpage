@@ -21,7 +21,7 @@
   display: inline-block;
   padding: 6px 16px;
   background: rgba(16, 185, 129, 0.1);
-  color: #10B981;
+  color: var(--accent);
   border-radius: 40px;
   font-size: 14px;
   font-weight: 600;
@@ -36,7 +36,7 @@
 }
 
 .gradientText {
-  background: linear-gradient(135deg, #10B981, #2563EB);
+  background: var(--gradient-primary);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -72,7 +72,7 @@
 }
 
 .navBtn:hover {
-  background: #10B981;
+  background: var(--accent-fill);
   border-color: #10B981;
   color: white;
 }
@@ -96,7 +96,7 @@
   top: 24px;
   left: 24px;
   font-size: 48px;
-  color: #10B981;
+  color: var(--accent);
   opacity: 0.3;
 }
 
@@ -140,7 +140,7 @@
   height: 64px;
   border-radius: 50%;
   overflow: hidden;
-  background: linear-gradient(135deg, #10B981, #2563EB);
+  background: var(--gradient-fill);
 }
 
 .clientAvatar img {
@@ -168,7 +168,7 @@
 
 .clientRole {
   font-size: 14px;
-  color: #10B981;
+  color: var(--accent);
   margin-bottom: 2px;
 }
 
@@ -199,7 +199,7 @@
 .dot.active {
   width: 28px;
   border-radius: 12px;
-  background: #10B981;
+  background: var(--accent-fill);
 }
 
 .autoPlayBtn {
@@ -216,13 +216,13 @@
 }
 
 .autoPlayBtn:hover {
-  background: #10B981;
+  background: var(--accent-fill);
   border-color: #10B981;
   color: white;
 }
 
 .autoPlayBtn.active {
-  background: #10B981;
+  background: var(--accent-fill);
   border-color: #10B981;
   color: white;
 }
@@ -244,7 +244,7 @@
   display: block;
   font-size: 36px;
   font-weight: 800;
-  color: #10B981;
+  color: var(--accent);
   margin-bottom: 8px;
 }
 
