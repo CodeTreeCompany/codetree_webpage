@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -20,6 +21,14 @@ body {
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* base.css centers body as a flex box; the app needs a normal full-width flow */
+  display: block;
+  width: 100%;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
 }
 
 /* Typography */
@@ -97,9 +106,9 @@ input, textarea, select, button {
 
 /* Utility Classes */
 .container {
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--spacing-6);
+  padding: 0 var(--gutter);
 }
 
 .section {

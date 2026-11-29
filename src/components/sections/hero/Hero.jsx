@@ -57,7 +57,7 @@ const Hero = () => {
             
             <h1 className={styles.title}>
               Transformamos tus ideas en 
-              <span className={styles.gradientText}> soluciones tecnológicas</span>
+              <span className={`${styles.gradientText} gradient-flow`}> soluciones tecnológicas</span>
             </h1>
             
             <p className={styles.description}>

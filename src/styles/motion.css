@@ -1,0 +1,253 @@
+/* src/styles/motion.css
+   Site-wide motion system. Driven by src/components/layout/MotionEffects.jsx.
+   - [data-reveal]            scroll-triggered entrance (up | left | right | zoom | blur)
+   - style="--reveal-delay"   per-element stagger
+   - [data-spotlight]         cursor-following glow + subtle 3D tilt on cards
+   - .scroll-progress         reading progress bar under the header
+   All motion is disabled under prefers-reduced-motion. */
+
+/* ---------- Page entrance ---------- */
+.page-enter {
+  /* "backwards" (not "both") so nothing lingers after the animation: a retained
+     transform/filter on <main> would become the containing block for fixed modals. */
+  animation: pageEnter 0.7s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- Scroll reveal ---------- */
+/* Hidden state is only applied once JS has booted (html.motion-ready),
+   so content stays visible if scripts fail. */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease-smooth),
+    transform 0.8s var(--ease-smooth),
+    filter 0.8s var(--ease-smooth);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.motion-ready [data-reveal='up'],
+.motion-ready [data-reveal=''] {
+  transform: translateY(40px);
+}
+.motion-ready [data-reveal='left'] {
+  transform: translateX(-48px);
+}
+.motion-ready [data-reveal='right'] {
+  transform: translateX(48px);
+}
+.motion-ready [data-reveal='zoom'] {
+  transform: scale(0.94);
+}
+.motion-ready [data-reveal='blur'] {
+  transform: translateY(16px);
+  filter: blur(10px);
+}
+
+.motion-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* After the entrance finishes, hand transitions back to snappy hover timing */
+.motion-ready [data-reveal].reveal-done {
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--ease-smooth),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  transition-delay: 0s;
+  will-change: auto;
+}
+
+.motion-ready [data-reveal].is-revealed[data-spotlight]:hover {
+  transform: translateY(-8px);
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1100;
+  pointer-events: none;
+  background: var(--gradient-primary, linear-gradient(90deg, #10b981, #2563eb));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+}
+
+/* ---------- Card spotlight + tilt ---------- */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(16, 185, 129, 0.16),
+    rgba(37, 99, 235, 0.08) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight].is-tilting {
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px) !important;
+    transition: transform 0.12s linear, box-shadow 0.3s ease, border-color 0.3s ease !important;
+  }
+}
+
+/* ---------- Image shine sweep ---------- */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+*:hover > .shine::after,
+.shine:hover::after {
+  animation: shineSweep 0.9s var(--ease-smooth);
+}
+
+@keyframes shineSweep {
+  to {
+    left: 125%;
+  }
+}
+
+/* ---------- Ambient gradient drift (hero backgrounds) ---------- */
+.ambient-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-glow::before,
+.ambient-glow::after {
+  content: '';
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow::before {
+  top: -30vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.55), transparent 65%);
+  animation: driftA 18s ease-in-out infinite alternate;
+}
+
+.ambient-glow::after {
+  bottom: -35vmax;
+  right: -15vmax;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.5), transparent 65%);
+  animation: driftB 22s ease-in-out infinite alternate;
+}
+
+.ambient-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes driftA {
+  to {
+    transform: translate(18vw, 10vh) scale(1.15);
+  }
+}
+
+@keyframes driftB {
+  to {
+    transform: translate(-16vw, -8vh) scale(1.1);
+  }
+}
+
+/* ---------- Animated gradient text ---------- */
+.gradient-flow {
+  background-size: 200% auto !important;
+  animation: gradientFlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes gradientFlow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .gradient-flow,
+  .ambient-glow::before,
+  .ambient-glow::after,
+  .shine::after {
+    animation: none !important;
+  }
+
+  .motion-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  [data-spotlight].is-tilting {
+    transform: none !important;
+  }
+}

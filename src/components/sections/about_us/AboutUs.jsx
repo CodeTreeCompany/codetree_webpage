@@ -216,7 +216,7 @@ const AboutUs = () => {
 
         {/* Mission & Vision Grid */}
         <div className={`${styles.missionVisionGrid} ${isVisible ? styles.animateIn : ''}`}>
-          <div className={styles.missionCard}>
+          <div className={styles.missionCard} data-spotlight>
             <div className={styles.cardIcon}>🎯</div>
             <h2 className={styles.cardTitle}>Misión</h2>
             <p className={styles.cardText}>
@@ -225,7 +225,7 @@ const AboutUs = () => {
             </p>
           </div>
           
-          <div className={styles.visionCard}>
+          <div className={styles.visionCard} data-spotlight>
             <div className={styles.cardIcon}>👁️</div>
             <h2 className={styles.cardTitle}>Visión</h2>
             <p className={styles.cardText}>

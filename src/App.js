@@ -5,8 +5,9 @@ import Projects from './pages/projects/index.jsx';
 import Careers from './pages/careers/index.jsx';
 import ServicesPage from './pages/services/index.jsx';
 import Support from './pages/support/Support.jsx';
-import FAQ from './pages/FAQ/index.jsx';
+import FAQ from './pages/faq/index.jsx';
 import './styles/globals.css';
+import './styles/motion.css';
 
 const App = () => {
   return (

@@ -8,9 +8,9 @@
 }
 
 .container {
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 var(--gutter);
 }
 
 /* Header Styles */
@@ -63,7 +63,7 @@
 /* Services Grid */
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
   gap: 2rem;
   margin-bottom: 3rem;
 }
@@ -254,7 +254,7 @@
 /* Responsive Design */
 @media (max-width: 1200px) {
   .servicesGrid {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.5rem;
   }
   

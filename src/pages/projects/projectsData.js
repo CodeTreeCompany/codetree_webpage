@@ -155,12 +155,32 @@ export const projectsData = [
       "/assets/projects/IoT/images/counter.jpg"
     ],
     videos: [],
-   
+
+  },
+  {
+    id: 8,
+    name: "La Cosecha",
+    category: "Web",
+    shortDescription: "Sitio web oficial de la Comunidad Evangélica La Cosecha en Juigalpa, Chontales.",
+    longDescription: "Sitio web institucional para la Comunidad Evangélica La Cosecha (Asambleas de Dios). Presenta la identidad de la iglesia, sus ministerios, células, horarios de culto con agenda semanal dinámica, eventos, prédicas, peticiones de oración y ubicación, con acceso directo a WhatsApp y redes sociales.",
+    technologies: ["Astro", "JavaScript", "CSS", "SEO / Open Graph", "Diseño Responsive"],
+    status: "Completado",
+    completionDate: "2026",
+    client: "Comunidad Evangélica La Cosecha",
+    challenge: "Comunicar de forma clara y cálida la vida de la congregación, y que cualquier visitante encuentre horarios, ubicación y contacto en segundos desde su teléfono.",
+    solution: "Sitio estático rápido con Astro, agenda semanal que resalta la reunión del día, secciones de ministerios y eventos, y accesos directos a WhatsApp, mapa y redes sociales.",
+    impact: "Presencia digital profesional que acerca a la comunidad y facilita que nuevas familias conozcan y visiten la iglesia.",
+    images: [
+      "/assets/projects/la_cosecha/home.webp"
+    ],
+    videos: [],
+    demoUrl: "https://www.comunidadlacosecha.com/"
   }
 ];
 
 export const categories = [
   { id: "all", name: "Todos", icon: "📱" },
+  { id: "Web", name: "Web", icon: "🌐" },
   { id: "IoT", name: "IoT", icon: "🌡️" },
   { id: "SaaS", name: "SaaS", icon: "☁️" },
   { id: "AI/ML", name: "AI/ML", icon: "🧠" },

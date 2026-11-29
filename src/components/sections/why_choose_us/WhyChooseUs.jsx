@@ -259,19 +259,19 @@ const WhyChooseUs = () => {
 
         {/* Stats Section */}
         <div className={`${styles.statsSection} ${isVisible ? styles.animateIn : ''}`}>
-          <div className={styles.statCard}>
+          <div className={styles.statCard} data-spotlight>
             <div className={styles.statNumber}>50+</div>
             <div className={styles.statLabel}>Proyectos entregados</div>
           </div>
-          <div className={styles.statCard}>
+          <div className={styles.statCard} data-spotlight>
             <div className={styles.statNumber}>100%</div>
             <div className={styles.statLabel}>Clientes satisfechos</div>
           </div>
-          <div className={styles.statCard}>
+          <div className={styles.statCard} data-spotlight>
             <div className={styles.statNumber}>5+</div>
             <div className={styles.statLabel}>Años de experiencia</div>
           </div>
-          <div className={styles.statCard}>
+          <div className={styles.statCard} data-spotlight>
             <div className={styles.statNumber}>24/7</div>
             <div className={styles.statLabel}>Soporte disponible</div>
           </div>

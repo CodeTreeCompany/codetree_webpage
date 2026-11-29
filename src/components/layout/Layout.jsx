@@ -8,13 +8,15 @@ import HowWeWork from '../sections/how_we_work/HowWeWork';
 import Pricing from '../sections/pricing/Pricing';
 import WhyChooseUs from '../sections/why_choose_us/WhyChooseUs';
 import ClientSay from '../sections/clients_say/ClientSay';
+import MotionEffects from './MotionEffects';
 import styles from './Layout.module.css';
 
 const Layout = ({ children }) => {
   return (
     <div className={styles.layout}>
+      <MotionEffects />
       <Header />
-      <main className={styles.main}>
+      <main className={`${styles.main} page-enter`}>
         {children || (
           <>
             <section id="home">

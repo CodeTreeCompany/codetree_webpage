@@ -119,6 +119,14 @@
   --spacing-16: 4rem;
   --spacing-20: 5rem;
   --spacing-24: 6rem;
+
+  /* Fluid layout: full-bleed width with slim, screen-proportional side gutters */
+  --container-max: 2200px;
+  --gutter: clamp(1rem, 2.5vw, 3rem);
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   
   /* Border Radius */
   --radius-sm: 0.25rem;

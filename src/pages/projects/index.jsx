@@ -140,9 +140,9 @@ const Projects = () => {
 
   return (
     <div className={styles.projectsPage}>
-      <div className={styles.hero}>
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>Nuestros <span className={styles.gradientText}>Proyectos</span></h1>
+      <div className={`${styles.hero} ambient-glow`}>
+        <div className={styles.heroContent} data-reveal="blur">
+          <h1 className={styles.heroTitle}>Nuestros <span className={`${styles.gradientText} gradient-flow`}>Proyectos</span></h1>
           <p className={styles.heroSubtitle}>
             Descubre las soluciones innovadoras que hemos desarrollado para nuestros clientes
           </p>
@@ -151,7 +151,7 @@ const Projects = () => {
 
       <div className={styles.container}>
         {/* Category Filters */}
-        <div className={styles.categories}>
+        <div className={styles.categories} data-reveal="up">
           {categories.map(cat => (
             <button
               key={cat.id}
@@ -170,13 +170,15 @@ const Projects = () => {
             const cardMedia = getCardMedia(project);
             return (
               <div 
-                key={project.id} 
+                key={`${selectedCategory}-${project.id}`}
                 className={styles.projectCard}
-                style={{ animationDelay: `${index * 0.1}s` }}
+                data-reveal="up"
+                data-spotlight
+                style={{ '--reveal-delay': `${(index % 4) * 0.08}s` }}
               >
-                <div className={styles.cardImage}>
+                <div className={`${styles.cardImage} shine`}>
                   {cardMedia.type === 'image' ? (
-                    <img src={cardMedia.src} alt={project.name} />
+                    <img src={cardMedia.src} alt={project.name} loading="lazy" />
                   ) : (
                     <div className={styles.videoPlaceholder}>
                       <FaVideo className={styles.videoIcon} />

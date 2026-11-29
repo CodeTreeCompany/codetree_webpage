@@ -260,7 +260,7 @@ const ClientSay = () => {
             <FaChevronLeft />
           </button>
           
-          <div className={styles.testimonialCard}>
+          <div className={styles.testimonialCard} data-spotlight>
             <div className={styles.quoteIcon}>
               <FaQuoteLeft />
             </div>

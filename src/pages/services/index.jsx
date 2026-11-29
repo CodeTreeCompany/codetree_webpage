@@ -493,6 +493,7 @@ const Services = () => {
                 <div 
                   key={service.id}
                   className={`${styles.serviceCard} ${isVisible ? styles.animateIn : ''} ${isExpanded ? styles.expanded : ''}`}
+                data-spotlight
                   style={{ animationDelay: `${index * 0.1}s` }}
                   onClick={() => openServiceModal(service)}
                 >
