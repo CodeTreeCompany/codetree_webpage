@@ -11,11 +11,12 @@ import HowWeWork from '../../components/sections/how_we_work/HowWeWork';
 import Modal from '../../components/common/ui/Modal';
 import ContactForm from '../../components/sections/contact/ContactForm';
 import FloatingShapes from '../../components/common/shapes/FloatingShapes';
-import { SERVICES } from '../../data/services_data';
+import { localizeServices } from '../../data/services_data';
 import ServicesHero from './ServicesHero';
 import Leaf from './Leaf';
 import styles from './Services.module.css';
 import ps from './ServicesPage.module.css';
+import { useLang } from '../../i18n/LanguageContext';
 
 // 3-column bento: these cards span two columns
 const WIDE = new Set([0, 6]);
@@ -50,18 +51,21 @@ const useInView = (threshold = 0.2, once = true) => {
 };
 
 const Services = () => {
-  const [selectedService, setSelectedService] = useState(null);
+  const { t, lang } = useLang();
+  const SERVICES = localizeServices(lang);
+  const [selectedId, setSelectedId] = useState(null);
+  const selectedService = SERVICES.find((s) => s.id === selectedId) || null;
   const [contactOpen, setContactOpen] = useState(false);
   const [gridRef, gridIn] = useInView(0.08);
   const [ringRef, ringIn] = useInView(0.35);
 
   const openServiceModal = (service) => {
-    setSelectedService(service);
+    setSelectedId(service.id);
     document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
-    setSelectedService(null);
+    setSelectedId(null);
     document.body.style.overflow = 'unset';
   };
 
@@ -77,12 +81,12 @@ const Services = () => {
         <FloatingShapes layout="section" />
         <div className={ps.container}>
           <div className={ps.gridHead}>
-            <span className={ps.eyebrow}>Nuestros servicios</span>
+            <span className={ps.eyebrow}>{t({ es: 'Nuestros servicios', en: 'Our services' })}</span>
             <h2 className={ps.gridTitle}>
-              Cada servicio empieza por <span>un problema real</span>
+              {t({ es: 'Cada servicio empieza por', en: 'Every service starts with' })} <span>{t({ es: 'un problema real', en: 'a real problem' })}</span>
             </h2>
             <p className={ps.gridLead}>
-              Elige el que se parece a lo que vive tu negocio hoy y descubre cómo lo resolvemos.
+              {t({ es: 'Elige el que se parece a lo que vive tu negocio hoy y descubre cómo lo resolvemos.', en: 'Pick the one that looks like what your business is going through today and see how we solve it.' })}
             </p>
           </div>
 
@@ -114,7 +118,7 @@ const Services = () => {
                   ))}
                 </span>
                 <span className={ps.more}>
-                  Cómo lo resolvemos <FaArrowRight />
+                  {t({ es: 'Cómo lo resolvemos', en: 'How we solve it' })} <FaArrowRight />
                 </span>
               </button>
             ))}
@@ -132,10 +136,10 @@ const Services = () => {
             <i />
             <i />
           </span>
-          <h2 className={ps.ringTitle}>¿Listo para resolverlo?</h2>
-          <p className={ps.ringText}>Cuéntanos tu problema y te proponemos la solución.</p>
+          <h2 className={ps.ringTitle}>{t({ es: '¿Listo para resolverlo?', en: 'Ready to solve it?' })}</h2>
+          <p className={ps.ringText}>{t({ es: 'Cuéntanos tu problema y te proponemos la solución.', en: 'Tell us your problem and we will propose the solution.' })}</p>
           <button type="button" className={ps.ringBtn} onClick={() => setContactOpen(true)}>
-            Hablemos de tu proyecto <FaArrowRight />
+            {t({ es: 'Hablemos de tu proyecto', en: 'Let’s talk about your project' })} <FaArrowRight />
           </button>
         </div>
       </section>
@@ -160,12 +164,12 @@ const Services = () => {
 
             <div className={styles.modalBody}>
               <div className={styles.modalSection}>
-                <h3>Descripción</h3>
+                <h3>{t({ es: 'Descripción', en: 'Description' })}</h3>
                 <p>{selectedService.fullDescription}</p>
               </div>
 
               <div className={styles.modalSection}>
-                <h3>Características principales</h3>
+                <h3>{t({ es: 'Características principales', en: 'Key features' })}</h3>
                 <div className={styles.modalFeatures}>
                   {selectedService.features.map((feature, idx) => (
                     <div key={idx} className={styles.modalFeature}>
@@ -177,7 +181,7 @@ const Services = () => {
               </div>
 
               <div className={styles.modalSection}>
-                <h3>Hoja de ruta</h3>
+                <h3>{t({ es: 'Hoja de ruta', en: 'Roadmap' })}</h3>
                 <div className={styles.modalRoadmap}>
                   {selectedService.roadmap.map((step, idx) => (
                     <div key={idx} className={styles.modalRoadmapStep}>
@@ -203,7 +207,7 @@ const Services = () => {
           </div>
         </div>
       )}
-      <Modal isOpen={contactOpen} onClose={() => setContactOpen(false)} title="Contáctanos">
+      <Modal isOpen={contactOpen} onClose={() => setContactOpen(false)} title={t({ es: 'Contáctanos', en: 'Contact us' })}>
         <ContactForm isModal={true} onSuccess={() => setContactOpen(false)} />
       </Modal>
     </>

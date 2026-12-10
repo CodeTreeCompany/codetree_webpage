@@ -18,81 +18,82 @@ import {
   FaBullseye,
 } from 'react-icons/fa';
 import styles from './OurValues.module.css';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const STEP_MS = 4800;
 
 const PILLARS = [
   {
     key: 'pensamos',
-    label: 'Cómo pensamos',
+    label: { es: 'Cómo pensamos', en: 'How we think' },
     color: '#10b981',
     values: [
       {
-        title: 'Innovación con propósito',
-        description: 'Creamos tecnología que genera impacto real en la sociedad y los negocios.',
-        practice: 'Solo proponemos tecnología nueva cuando resuelve tu problema mejor.',
+        title: { es: 'Innovación con propósito', en: 'Innovation with purpose' },
+        description: { es: 'Creamos tecnología que genera impacto real en la sociedad y los negocios.', en: 'We create technology with real impact on society and business.' },
+        practice: { es: 'Solo proponemos tecnología nueva cuando resuelve tu problema mejor.', en: 'We only propose new technology when it solves your problem better.' },
         Icon: FaLightbulb,
       },
       {
-        title: 'Pasión por la tecnología',
-        description: 'Disfrutamos lo que hacemos y buscamos siempre mejorar.',
-        practice: 'Cuidamos los detalles que otros pasan por alto.',
+        title: { es: 'Pasión por la tecnología', en: 'Passion for technology' },
+        description: { es: 'Disfrutamos lo que hacemos y buscamos siempre mejorar.', en: 'We enjoy what we do and always look to improve.' },
+        practice: { es: 'Cuidamos los detalles que otros pasan por alto.', en: 'We care for the details others overlook.' },
         Icon: FaHeart,
       },
       {
-        title: 'Aprendizaje continuo',
-        description: 'Nos adaptamos a nuevas tecnologías y tendencias del mercado.',
-        practice: 'Tu software no se queda atrás cuando cambia el mercado.',
+        title: { es: 'Aprendizaje continuo', en: 'Continuous learning' },
+        description: { es: 'Nos adaptamos a nuevas tecnologías y tendencias del mercado.', en: 'We adapt to new technologies and market trends.' },
+        practice: { es: 'Tu software no se queda atrás cuando cambia el mercado.', en: 'Your software does not fall behind when the market changes.' },
         Icon: FaBook,
       },
     ],
   },
   {
     key: 'trabajamos',
-    label: 'Cómo trabajamos',
+    label: { es: 'Cómo trabajamos', en: 'How we work' },
     color: '#06b6d4',
     values: [
       {
-        title: 'Calidad y excelencia',
-        description: 'Entregamos software robusto, probado y alineado a estándares modernos.',
-        practice: 'Pruebas y revisiones de código en cada cambio, no al final.',
+        title: { es: 'Calidad y excelencia', en: 'Quality and excellence' },
+        description: { es: 'Entregamos software robusto, probado y alineado a estándares modernos.', en: 'We deliver robust, tested software aligned with modern standards.' },
+        practice: { es: 'Pruebas y revisiones de código en cada cambio, no al final.', en: 'Tests and code reviews on every change, not at the end.' },
         Icon: FaStar,
       },
       {
-        title: 'Trabajo en equipo',
-        description: 'Fomentamos la colaboración y el respeto entre todos los miembros.',
-        practice: 'Trabajas con un equipo que se comunica contigo, no con intermediarios.',
+        title: { es: 'Trabajo en equipo', en: 'Teamwork' },
+        description: { es: 'Fomentamos la colaboración y el respeto entre todos los miembros.', en: 'We foster collaboration and respect among every team member.' },
+        practice: { es: 'Trabajas con un equipo que se comunica contigo, no con intermediarios.', en: 'You work with a team that talks to you directly, not through middlemen.' },
         Icon: FaUsers,
       },
       {
-        title: 'Compromiso',
-        description: 'Cumplimos lo prometido con responsabilidad y enfoque en resultados.',
-        practice: 'Plazos claros y avances visibles en cada entrega.',
+        title: { es: 'Compromiso', en: 'Commitment' },
+        description: { es: 'Cumplimos lo prometido con responsabilidad y enfoque en resultados.', en: 'We deliver what we promise, responsibly and focused on results.' },
+        practice: { es: 'Plazos claros y avances visibles en cada entrega.', en: 'Clear deadlines and visible progress in every delivery.' },
         Icon: FaHandshake,
       },
     ],
   },
   {
     key: 'cuidamos',
-    label: 'Cómo te cuidamos',
+    label: { es: 'Cómo te cuidamos', en: 'How we look after you' },
     color: '#6366f1',
     values: [
       {
-        title: 'Ética profesional',
-        description: 'Actuamos con transparencia, responsabilidad y compromiso en cada proyecto.',
-        practice: 'Precios y alcances claros desde el primer día.',
+        title: { es: 'Ética profesional', en: 'Professional ethics' },
+        description: { es: 'Actuamos con transparencia, responsabilidad y compromiso en cada proyecto.', en: 'We act with transparency, responsibility and commitment on every project.' },
+        practice: { es: 'Precios y alcances claros desde el primer día.', en: 'Clear prices and scope from day one.' },
         Icon: FaBalanceScale,
       },
       {
-        title: 'Seguridad y privacidad',
-        description: 'Protegemos los datos y garantizamos la confidencialidad de nuestros clientes.',
-        practice: 'Tus datos y los de tus clientes, protegidos por diseño.',
+        title: { es: 'Seguridad y privacidad', en: 'Security and privacy' },
+        description: { es: 'Protegemos los datos y garantizamos la confidencialidad de nuestros clientes.', en: 'We protect data and guarantee our clients’ confidentiality.' },
+        practice: { es: 'Tus datos y los de tus clientes, protegidos por diseño.', en: 'Your data and your customers’ data, protected by design.' },
         Icon: FaShieldAlt,
       },
       {
-        title: 'Orientación al cliente',
-        description: 'Diseñamos soluciones centradas en las necesidades reales del usuario.',
-        practice: 'Partimos de tu problema, no de la tecnología de moda.',
+        title: { es: 'Orientación al cliente', en: 'Customer focus' },
+        description: { es: 'Diseñamos soluciones centradas en las necesidades reales del usuario.', en: 'We design solutions around users’ real needs.' },
+        practice: { es: 'Partimos de tu problema, no de la tecnología de moda.', en: 'We start from your problem, not from the trendy technology.' },
         Icon: FaBullseye,
       },
     ],
@@ -102,12 +103,13 @@ const PILLARS = [
 const FLAT = PILLARS.flatMap((p, pi) => p.values.map((v, vi) => ({ ...v, pi, vi })));
 
 const STATS = [
-  { n: '9', text: 'valores que guían cada línea de código' },
-  { n: '3', text: 'pilares: cómo pensamos, trabajamos y te cuidamos' },
-  { n: '1', text: 'objetivo: resolver el problema de tu negocio' },
+  { n: '9', text: { es: 'valores que guían cada línea de código', en: 'values that guide every line of code' } },
+  { n: '3', text: { es: 'pilares: cómo pensamos, trabajamos y te cuidamos', en: 'pillars: how we think, work and look after you' } },
+  { n: '1', text: { es: 'objetivo: resolver el problema de tu negocio', en: 'goal: solving your business problem' } },
 ];
 
 const OurValues = () => {
+  const { t } = useLang();
   const rootRef = useRef(null);
   const [step, setStep] = useState(0);
   const [inView, setInView] = useState(false);
@@ -140,10 +142,12 @@ const OurValues = () => {
       style={{ '--pc': pillar.color }}
     >
       <div className={styles.copy}>
-        <span className={styles.eyebrow}>Nuestros valores</span>
-        <h2 className={styles.heading}>Lo que nos guía al resolver tu problema</h2>
+        <span className={styles.eyebrow}>{t({ es: 'Nuestros valores', en: 'Our values' })}</span>
+        <h2 className={styles.heading}>
+          {t({ es: 'Lo que nos guía al resolver tu problema', en: 'What guides us when we solve your problem' })}
+        </h2>
 
-        <div className={styles.tabs} role="tablist" aria-label="Pilares">
+        <div className={styles.tabs} role="tablist" aria-label={t({ es: 'Pilares', en: 'Pillars' })}>
           {PILLARS.map((p, i) => (
             <button
               key={p.key}
@@ -154,7 +158,7 @@ const OurValues = () => {
               style={{ '--tc': p.color }}
               onClick={() => goTo(i)}
             >
-              {p.label}
+              {t(p.label)}
             </button>
           ))}
           <span className={styles.underline} style={{ '--n': pi }} aria-hidden="true" />
@@ -164,18 +168,18 @@ const OurValues = () => {
           {pillar.values.map((v, i) => {
             const on = i === vi;
             return (
-              <li key={v.title} className={`${styles.item} ${on ? styles.itemOn : ''}`} style={{ '--k': i }}>
+              <li key={v.title.es} className={`${styles.item} ${on ? styles.itemOn : ''}`} style={{ '--k': i }}>
                 <button type="button" className={styles.itemHead} aria-expanded={on} onClick={() => goTo(pi, i)}>
                   <span className={styles.itemIcon}>
                     <v.Icon />
                   </span>
-                  <span className={styles.itemTitle}>{v.title}</span>
+                  <span className={styles.itemTitle}>{t(v.title)}</span>
                 </button>
                 <div className={styles.itemBody}>
                   <div>
-                    <p className={styles.itemText}>{v.description}</p>
+                    <p className={styles.itemText}>{t(v.description)}</p>
                     <p className={styles.practice}>
-                      <strong>En la práctica:</strong> {v.practice}
+                      <strong>{t({ es: 'En la práctica:', en: 'In practice:' })}</strong> {t(v.practice)}
                     </p>
                   </div>
                 </div>
@@ -207,7 +211,7 @@ const OurValues = () => {
               {li === pi &&
                 p.values.map((v, i) => (
                   <div
-                    key={`${p.key}-${v.title}`}
+                    key={`${p.key}-${v.title.es}`}
                     className={`${styles.post} ${i === vi ? styles.postOn : ''}`}
                     style={{ '--pi': i }}
                   >
@@ -222,8 +226,8 @@ const OurValues = () => {
           ))}
         </div>
         <div className={styles.caption} key={step}>
-          <span>{pillar.label}</span>
-          <strong>{FLAT[step].title}</strong>
+          <span>{t(pillar.label)}</span>
+          <strong>{t(FLAT[step].title)}</strong>
         </div>
         <span className={styles.dot} style={{ '--x': '12%', '--y': '22%', '--d': '0s' }} />
         <span className={styles.dot} style={{ '--x': '84%', '--y': '30%', '--d': '-2s' }} />
@@ -236,7 +240,7 @@ const OurValues = () => {
         {STATS.map((s) => (
           <div key={s.n} className={styles.stat}>
             <span className={styles.statN}>{s.n}</span>
-            <span className={styles.statText}>{s.text}</span>
+            <span className={styles.statText}>{t(s.text)}</span>
           </div>
         ))}
       </div>

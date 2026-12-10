@@ -1,0 +1,237 @@
+/* Intro of /proyectos: a dark screening room with a light beam rising from the
+   floor and drifting dust, like the opening of a film. Dark in both themes. */
+.intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, #0c1a14 0%, #04060a 60%);
+  color: #f1f5f9;
+  isolation: isolate;
+}
+
+.beam {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  z-index: 0;
+  width: min(70vw, 900px);
+  height: 120%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(16, 185, 129, 0.32), rgba(16, 185, 129, 0.06) 55%, transparent 75%);
+  filter: blur(10px);
+  animation: beam 8s ease-in-out infinite;
+}
+
+@keyframes beam {
+  50% {
+    opacity: 0.7;
+    transform: translateX(-50%) scaleX(1.12);
+  }
+}
+
+.fog span {
+  position: absolute;
+  bottom: -10px;
+  z-index: 1;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(209, 250, 229, 0.8);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+  animation: rise linear infinite;
+  opacity: 0;
+}
+
+@keyframes rise {
+  10% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  to {
+    transform: translate(30px, -105vh);
+    opacity: 0;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: 8rem var(--gutter, 1.5rem) 5rem;
+  text-align: center;
+}
+
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  animation: up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.title span {
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  color: #f8fafc;
+  animation: emerge 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.title em {
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  font-style: italic;
+  background: linear-gradient(90deg, #a7f3d0, #10b981 45%, #fde68a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 30px rgba(16, 185, 129, 0.35));
+  animation: emerge 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+@keyframes emerge {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(30px) scale(1.06);
+  }
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.lead {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
+  color: #cbd5e1;
+  animation: up 1s ease 0.8s both;
+}
+
+.index {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  animation: up 1s ease 1s both;
+}
+
+.index button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  padding: 1.3rem 1.4rem;
+  border: 0;
+  background: #070a10;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.index button:hover,
+.index button:focus-visible {
+  background: color-mix(in srgb, var(--c) 14%, #070a10);
+  outline: none;
+}
+
+.num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: var(--c);
+}
+
+.index strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.cue svg {
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 700px) {
+  .index {
+    grid-template-columns: 1fr;
+  }
+
+  .index button {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 0.7rem;
+    padding: 1rem 1.2rem;
+  }
+
+  .index strong {
+    font-size: 1.2rem;
+  }
+
+  .meta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .fog span,
+  .cue svg {
+    animation: none;
+  }
+}

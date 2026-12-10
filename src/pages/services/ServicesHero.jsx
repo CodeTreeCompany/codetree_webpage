@@ -7,10 +7,12 @@ import React, { useEffect, useRef } from 'react';
 import { FaArrowDown, FaArrowRight } from 'react-icons/fa';
 import Leaf from './Leaf';
 import styles from './ServicesHero.module.css';
+import { useLang } from '../../i18n/LanguageContext';
 
 const ramp = (p, from, to) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 
 const ServicesHero = ({ onExplore, onContact }) => {
+  const { t } = useLang();
   const wrapRef = useRef(null);
 
   useEffect(() => {
@@ -56,18 +58,18 @@ const ServicesHero = ({ onExplore, onContact }) => {
         <Leaf className={`${styles.leaf} ${styles.leafBig}`} />
 
         <div className={styles.intro}>
-          <span className={styles.badge}>Servicios CodeTree</span>
+          <span className={styles.badge}>{t({ es: 'Servicios CodeTree', en: 'CodeTree Services' })}</span>
           <h1 className={styles.title}>
-            Convierte tus problemas
+            {t({ es: 'Convierte tus problemas', en: 'Turn your problems' })}
             <br />
-            en soluciones
+            {t({ es: 'en soluciones', en: 'into solutions' })}
           </h1>
           <div className={styles.actions}>
             <button type="button" className={styles.primary} onClick={onExplore}>
-              Ver servicios <FaArrowDown />
+              {t({ es: 'Ver servicios', en: 'View services' })} <FaArrowDown />
             </button>
             <button type="button" className={styles.secondary} onClick={onContact}>
-              Contáctanos <FaArrowRight />
+              {t({ es: 'Contáctanos', en: 'Contact us' })} <FaArrowRight />
             </button>
           </div>
         </div>
@@ -81,14 +83,14 @@ const ServicesHero = ({ onExplore, onContact }) => {
               <i />
               CodeTree
             </span>
-            <span className={styles.pill}>Resumen</span>
+            <span className={styles.pill}>{t({ es: 'Resumen', en: 'Overview' })}</span>
             <span className={styles.ghost} />
             <span className={styles.ghost} />
             <span className={styles.avatar} />
           </div>
           <div className={styles.dashGrid}>
             <div className={styles.kpi}>
-              <small>Ventas del mes</small>
+              <small>{t({ es: 'Ventas del mes', en: 'Monthly sales' })}</small>
               <strong>$128,430</strong>
               <em className={styles.up}>+12.3%</em>
               <span className={styles.heat}>
@@ -98,18 +100,18 @@ const ServicesHero = ({ onExplore, onContact }) => {
               </span>
             </div>
             <div className={styles.kpi}>
-              <small>Tiempo ahorrado</small>
+              <small>{t({ es: 'Tiempo ahorrado', en: 'Time saved' })}</small>
               <strong>24.5%</strong>
-              <em className={styles.down}>−8 h/sem en tareas manuales</em>
+              <em className={styles.down}>−8 h/{t({ es: 'sem en tareas manuales', en: 'wk on manual tasks' })}</em>
             </div>
             <div className={styles.ringCard}>
-              <small>Pedidos</small>
+              <small>{t({ es: 'Pedidos', en: 'Orders' })}</small>
               <span className={styles.donut}>
                 <b>3151</b>
               </span>
             </div>
             <div className={styles.barCard}>
-              <small>Clientes nuevos</small>
+              <small>{t({ es: 'Clientes nuevos', en: 'New customers' })}</small>
               <span className={styles.bars}>
                 {[30, 52, 40, 70, 48, 86, 60, 94, 66, 78, 50, 88].map((h, i) => (
                   <i key={i} style={{ '--h': `${h}%`, '--i': i }} />
@@ -117,7 +119,7 @@ const ServicesHero = ({ onExplore, onContact }) => {
               </span>
             </div>
             <div className={styles.globeCard}>
-              <small>Alcance</small>
+              <small>{t({ es: 'Alcance', en: 'Reach' })}</small>
               <Leaf className={styles.globe} />
             </div>
           </div>
@@ -125,11 +127,11 @@ const ServicesHero = ({ onExplore, onContact }) => {
 
         <div className={styles.outro}>
           <h2>
-            Un solo equipo.
+            {t({ es: 'Un solo equipo.', en: 'One team.' })}
             <br />
-            Todas las soluciones.
+            {t({ es: 'Todas las soluciones.', en: 'Every solution.' })}
           </h2>
-          <p>Diez servicios para resolver los problemas que frenan tu negocio.</p>
+          <p>{t({ es: 'Diez servicios para resolver los problemas que frenan tu negocio.', en: 'Ten services to solve the problems holding your business back.' })}</p>
         </div>
 
         <span className={styles.hint} aria-hidden="true">

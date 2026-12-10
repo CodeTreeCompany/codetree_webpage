@@ -1,35 +1,45 @@
-// src/pages/Projects/index.jsx
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { FaGithub, FaExternalLinkAlt, FaTimes, FaChevronLeft, FaChevronRight, FaVideo, FaPlay, FaPause, FaWhatsapp } from 'react-icons/fa';
-import { projectsData, categories } from './projectsData';
+// src/pages/projects/index.jsx
+// /proyectos — a dark "screening room" intro, one scroll film per flagship project
+// (HatoMaster, Karinov, Sabores del Cielo), then the rest of the work in a grid.
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  FaGithub,
+  FaExternalLinkAlt,
+  FaTimes,
+  FaChevronLeft,
+  FaChevronRight,
+  FaVideo,
+  FaPlay,
+  FaPause,
+  FaWhatsapp,
+  FaChevronDown,
+} from 'react-icons/fa';
+import { projectsData, featuredProjects, categories, STATUS } from './projectsData';
+import { useLang } from '../../i18n/LanguageContext';
 import MediaStage from '../../components/common/media/MediaStage';
 import CardGallery from '../../components/common/media/CardGallery';
+import ProjectFilm from './ProjectFilm';
 import styles from './Projects.module.css';
-import FloatingShapes from '../../components/common/shapes/FloatingShapes';
+import intro from './ProjectsIntro.module.css';
 
+const otherProjects = projectsData.filter((p) => !p.film);
 
 const Projects = () => {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const { t, lang } = useLang();
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const carouselIntervalRef = useRef(null);
   const videoRef = useRef(null);
 
-  const filteredProjects = selectedCategory === "all" 
-    ? projectsData 
-    : projectsData.filter(project => project.category === selectedCategory);
+  const filteredProjects =
+    selectedCategory === 'all' ? otherProjects : otherProjects.filter((p) => p.category === selectedCategory);
+  const visibleCategories = categories.filter(
+    (c) => c.id === 'all' || otherProjects.some((p) => p.category === c.id)
+  );
 
-  // Get the first media (image or video) for card display
-  const getCardMedia = (project) => {
-    if (project.images && project.images.length > 0 && project.images[0]) {
-      return { type: 'image', src: project.images[0] };
-    } else if (project.videos && project.videos.length > 0 && project.videos[0]) {
-      return { type: 'video', src: project.videos[0] };
-    }
-    return { type: 'image', src: '/assets/placeholder.jpg' };
-  };
+  const totalMediaCount = (selectedProject?.images?.length || 0) + (selectedProject?.videos?.length || 0);
 
   const openModal = (project) => {
     setSelectedProject(project);
@@ -40,258 +50,291 @@ const Projects = () => {
   };
 
   const closeModal = () => {
-    if (carouselIntervalRef.current) {
-      clearInterval(carouselIntervalRef.current);
-    }
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
+    videoRef.current?.pause();
     setSelectedProject(null);
-    setIsPlaying(true);
     setIsVideoPlaying(false);
     document.body.style.overflow = 'unset';
   };
 
+  useEffect(() => () => {
+    document.body.style.overflow = 'unset';
+  }, []);
+
   const handleRequestProject = (projectName) => {
-    const message = `Hola! 👋 Me interesa el proyecto "${projectName}" que vi en CodeTree. ¿Podrían darme más información sobre cómo puedo obtener un proyecto similar?`;
-    window.open(`https://wa.me/50557893565?text=${encodeURIComponent(message)}`, '_blank');
+    const message =
+      lang === 'en'
+        ? `Hi! 👋 I'm interested in the "${projectName}" project I saw on CodeTree. Could you tell me how I can get a similar one?`
+        : `¡Hola! 👋 Me interesa el proyecto "${projectName}" que vi en CodeTree. ¿Podrían darme más información sobre cómo obtener un proyecto similar?`;
+    window.open(`https://wa.me/50557893565?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   };
 
-  const nextMedia = useCallback(() => {
-    if (!selectedProject) return;
-    const totalMedia = (selectedProject.images?.length || 0) + (selectedProject.videos?.length || 0);
-    if (totalMedia === 0) return;
-    setCurrentMediaIndex((prev) => (prev + 1) % totalMedia);
-    setIsVideoPlaying(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  }, [selectedProject]);
+  const goTo = useCallback(
+    (delta) => {
+      if (!totalMediaCount) return;
+      setCurrentMediaIndex((prev) => (prev + delta + totalMediaCount) % totalMediaCount);
+      setIsVideoPlaying(false);
+      videoRef.current?.pause();
+    },
+    [totalMediaCount]
+  );
 
-  const prevMedia = () => {
-    if (!selectedProject) return;
-    const totalMedia = (selectedProject.images?.length || 0) + (selectedProject.videos?.length || 0);
-    if (totalMedia === 0) return;
-    setCurrentMediaIndex((prev) => (prev - 1 + totalMedia) % totalMedia);
-    setIsVideoPlaying(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  };
-
-  const startAutoPlay = useCallback(() => {
-    if (carouselIntervalRef.current) {
-      clearInterval(carouselIntervalRef.current);
-    }
-    const totalMedia = (selectedProject?.images?.length || 0) + (selectedProject?.videos?.length || 0);
-    if (isPlaying && selectedProject && !isVideoPlaying && totalMedia > 1) {
-      carouselIntervalRef.current = setInterval(() => {
-        setCurrentMediaIndex((prev) => {
-          const total = (selectedProject.images?.length || 0) + (selectedProject.videos?.length || 0);
-          return (prev + 1) % total;
-        });
-      }, 8000);
-    }
-  }, [isPlaying, selectedProject, isVideoPlaying]);
-
+  // Endless autoplay through the modal's media
   useEffect(() => {
-    const totalMedia = (selectedProject?.images?.length || 0) + (selectedProject?.videos?.length || 0);
-    if (selectedProject && isPlaying && !isVideoPlaying && totalMedia > 1) {
-      startAutoPlay();
-    }
-    return () => {
-      if (carouselIntervalRef.current) {
-        clearInterval(carouselIntervalRef.current);
-      }
+    if (!selectedProject || !isPlaying || isVideoPlaying || totalMediaCount < 2) return undefined;
+    const id = window.setTimeout(() => goTo(1), 6000);
+    return () => window.clearTimeout(id);
+  }, [selectedProject, isPlaying, isVideoPlaying, totalMediaCount, currentMediaIndex, goTo]);
+
+  // Keyboard: Esc closes, arrows navigate
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') goTo(1);
+      if (e.key === 'ArrowLeft') goTo(-1);
     };
-  }, [selectedProject, isPlaying, isVideoPlaying, startAutoPlay]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
-  useEffect(() => {
-    if (selectedProject && videoRef.current) {
-      if (isVideoPlaying) {
-        videoRef.current.play();
-      } else {
-        videoRef.current.pause();
-      }
-    }
-  }, [isVideoPlaying, selectedProject, currentMediaIndex]);
-
-  const toggleAutoPlay = () => {
-    setIsPlaying(!isPlaying);
+  const getMediaAt = (project, idx) => {
+    const imgs = project.images || [];
+    if (idx < imgs.length) return { type: 'image', src: imgs[idx] };
+    const vid = (project.videos || [])[idx - imgs.length];
+    return vid ? { type: 'video', src: vid } : null;
   };
+  const currentMedia = selectedProject ? getMediaAt(selectedProject, currentMediaIndex) : null;
 
-  const getMediaAtCurrentIndex = () => {
-    if (!selectedProject) return null;
-    const totalImages = selectedProject.images?.length || 0;
-    const totalVideos = selectedProject.videos?.length || 0;
-    
-    if (currentMediaIndex < totalImages) {
-      return { type: 'image', src: selectedProject.images[currentMediaIndex] };
-    } else if (currentMediaIndex < totalImages + totalVideos) {
-      const videoIndex = currentMediaIndex - totalImages;
-      return { type: 'video', src: selectedProject.videos[videoIndex] };
-    }
-    return { type: 'image', src: '/assets/placeholder.jpg' };
-  };
-
-  const currentMedia = getMediaAtCurrentIndex();
-  const totalMediaCount = (selectedProject?.images?.length || 0) + (selectedProject?.videos?.length || 0);
-
-  const handleVideoEnded = () => {
-    nextMedia();
+  const scrollToFilm = (slug) => {
+    document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <div className={styles.projectsPage}>
-      <div className={`${styles.hero} ambient-glow shape-host`}>
-        <FloatingShapes layout="hero" />
-        <div className={styles.heroContent} data-reveal="blur">
-          <h1 className={styles.heroTitle}>Nuestros <span className={`${styles.gradientText} gradient-flow`}>Proyectos</span></h1>
-          <p className={styles.heroSubtitle}>
-            Descubre las soluciones innovadoras que hemos desarrollado para nuestros clientes
-          </p>
-        </div>
-      </div>
-
-      <div className={styles.container}>
-        {/* Category Filters */}
-        <div className={styles.categories} data-reveal="up">
-          {categories.map(cat => (
-            <button
-              key={cat.id}
-              className={`${styles.categoryBtn} ${selectedCategory === cat.id ? styles.active : ''}`}
-              onClick={() => setSelectedCategory(cat.id)}
-            >
-              <span className={styles.categoryIcon}>{cat.icon}</span>
-              {cat.name}
-            </button>
+      {/* ---------- Intro: the screening room ---------- */}
+      <section className={intro.intro}>
+        <div className={intro.beam} aria-hidden="true" />
+        <div className={intro.fog} aria-hidden="true">
+          {Array.from({ length: 22 }).map((_, i) => (
+            <span
+              key={i}
+              style={{
+                left: `${(i * 37) % 100}%`,
+                animationDelay: `${(i % 11) * -1.3}s`,
+                animationDuration: `${10 + (i % 5) * 2.5}s`,
+              }}
+            />
           ))}
         </div>
-
-        {/* Projects Grid */}
-        <div className={styles.projectsGrid}>
-          {filteredProjects.map((project, index) => {
-            const cardMedia = getCardMedia(project);
-            return (
-              <div 
-                key={`${selectedCategory}-${project.id}`}
-                className={styles.projectCard}
-                data-reveal="flip"
-                data-spotlight
-                style={{ '--reveal-delay': `${(index % 4) * 0.08}s` }}
-              >
-                <div className={`${styles.cardImage} shine`}>
-                  {cardMedia.type === 'image' ? (
-                    <CardGallery images={project.images.filter(Boolean)} alt={project.name} />
-                  ) : (
-                    <div className={styles.videoPlaceholder}>
-                      <FaVideo className={styles.videoIcon} />
-                    </div>
-                  )}
-                  <div className={styles.cardCategory}>{project.category}</div>
-                </div>
-                <div className={styles.cardContent}>
-                  <h3 className={styles.cardTitle}>{project.name}</h3>
-                  <p className={styles.cardDescription}>{project.shortDescription}</p>
-                  <div className={styles.cardStatus}>
-                    <span className={`${styles.statusBadge} ${project.status === 'Completado' ? styles.completed : styles.development}`}>
-                      {project.status}
-                    </span>
-                  </div>
-                  <div className={styles.cardButtons}>
-                    <button className={styles.seeMoreBtn} onClick={() => openModal(project)}>
-                      Ver más <span className={styles.btnArrow}>→</span>
-                    </button>
-                    <button 
-                      className={styles.requestBtn} 
-                      onClick={() => handleRequestProject(project.name)}
-                    >
-                      <FaWhatsapp /> Quiero uno así
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        <div className={intro.inner}>
+          <span className={intro.kicker}>CodeTree · {t({ es: 'Proyectos', en: 'Projects' })}</span>
+          <h1 className={intro.title}>
+            <span>{t({ es: 'Software que', en: 'Software that' })}</span>
+            <em>{t({ es: 'ya está trabajando', en: 'is already at work' })}</em>
+          </h1>
+          <p className={intro.lead}>
+            {t({
+              es: 'Fincas, barberías, cocinas y salones. Tres historias de productos que estamos construyendo y negocios a los que ya les servimos cada día.',
+              en: 'Farms, barbershops, kitchens and salons. Three stories of products we are building and businesses we already serve every day.',
+            })}
+          </p>
+          <ol className={intro.index}>
+            {featuredProjects.map((p, i) => (
+              <li key={p.slug}>
+                <button type="button" onClick={() => scrollToFilm(p.slug)} style={{ '--c': p.accent }}>
+                  <span className={intro.num}>{String(i + 1).padStart(2, '0')}</span>
+                  <strong>{p.name}</strong>
+                  <span className={intro.meta}>{t(p.status === 'live' ? STATUS.live : p.launch)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <span className={intro.cue} aria-hidden="true">
+            {t({ es: 'Desliza para ver', en: 'Scroll to watch' })} <FaChevronDown />
+          </span>
         </div>
-      </div>
+      </section>
 
-      {/* Modal */}
+      {/* ---------- Films ---------- */}
+      {featuredProjects.map((p, i) => (
+        <ProjectFilm
+          key={p.slug}
+          project={p}
+          index={i}
+          total={featuredProjects.length}
+          onOpen={openModal}
+          onRequest={handleRequestProject}
+        />
+      ))}
+
+      {/* ---------- More work ---------- */}
+      <section className={styles.more}>
+        <div className={styles.container}>
+          <header className={styles.moreHead} data-reveal="up">
+            <span className={styles.moreKicker}>{t({ es: 'Más proyectos', en: 'More projects' })}</span>
+            <h2 className={styles.moreTitle}>
+              {t({ es: 'Inteligencia artificial, escritorio, web e IoT', en: 'AI, desktop, web and IoT' })}
+            </h2>
+          </header>
+
+          <div className={styles.categories} data-reveal="up">
+            {visibleCategories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className={`${styles.categoryBtn} ${selectedCategory === cat.id ? styles.active : ''}`}
+                onClick={() => setSelectedCategory(cat.id)}
+              >
+                {t(cat.name)}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.projectsGrid}>
+            {filteredProjects.map((project, index) => {
+              const hasImages = project.images && project.images.length > 0;
+              return (
+                <div
+                  key={`${selectedCategory}-${project.id}`}
+                  className={styles.projectCard}
+                  data-reveal="flip"
+                  data-spotlight
+                  style={{ '--reveal-delay': `${(index % 4) * 0.08}s` }}
+                >
+                  <div className={`${styles.cardImage} shine`}>
+                    {hasImages ? (
+                      <CardGallery images={project.images} alt={project.name} />
+                    ) : (
+                      <div className={styles.videoPlaceholder}>
+                        <FaVideo className={styles.videoIcon} />
+                      </div>
+                    )}
+                    <div className={styles.cardCategory}>{project.category}</div>
+                  </div>
+                  <div className={styles.cardContent}>
+                    <h3 className={styles.cardTitle}>{project.name}</h3>
+                    <p className={styles.cardDescription}>{t(project.shortDescription)}</p>
+                    <div className={styles.cardStatus}>
+                      <span
+                        className={`${styles.statusBadge} ${
+                          project.status === 'dev' ? styles.development : styles.completed
+                        }`}
+                      >
+                        {t(STATUS[project.status])}
+                      </span>
+                    </div>
+                    <div className={styles.cardButtons}>
+                      <button type="button" className={styles.seeMoreBtn} onClick={() => openModal(project)}>
+                        {t({ es: 'Ver más', en: 'See more' })} <span className={styles.btnArrow}>→</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.requestBtn}
+                        onClick={() => handleRequestProject(project.name)}
+                      >
+                        <FaWhatsapp /> {t({ es: 'Quiero uno así', en: 'I want one' })}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Detail modal ---------- */}
       {selectedProject && (
         <div className={styles.modalOverlay} onClick={closeModal}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button className={styles.modalClose} onClick={closeModal}>
+          <div
+            className={styles.modal}
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedProject.name}
+          >
+            <button className={styles.modalClose} onClick={closeModal} aria-label={t({ es: 'Cerrar', en: 'Close' })}>
               <FaTimes />
             </button>
 
-            {/* Carousel */}
             {totalMediaCount > 0 && (
               <div className={styles.carouselContainer}>
                 <div className={styles.carousel}>
-                  {currentMedia?.type === 'image' ? (
+                  {currentMedia?.type === 'image' && (
                     <MediaStage
                       key={currentMedia.src}
                       src={currentMedia.src}
                       alt={selectedProject.name}
-                      label={selectedProject.demoUrl ? selectedProject.demoUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : selectedProject.name}
+                      label={
+                        selectedProject.demoUrl
+                          ? selectedProject.demoUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+                          : selectedProject.name
+                      }
                     />
-                  ) : currentMedia?.type === 'video' ? (
+                  )}
+                  {currentMedia?.type === 'video' && (
                     <video
                       ref={videoRef}
                       src={currentMedia.src}
                       className={styles.carouselVideo}
-                      onEnded={handleVideoEnded}
+                      onEnded={() => goTo(1)}
                       onPlay={() => setIsVideoPlaying(true)}
                       onPause={() => setIsVideoPlaying(false)}
                       controls
                     />
-                  ) : (
-                    <div className={styles.noMedia}>No media available</div>
                   )}
                 </div>
-                
+
                 {totalMediaCount > 1 && (
                   <>
-                    <button className={styles.carouselBtnPrev} onClick={prevMedia}>
+                    <button
+                      className={styles.carouselBtnPrev}
+                      onClick={() => goTo(-1)}
+                      aria-label={t({ es: 'Anterior', en: 'Previous' })}
+                    >
                       <FaChevronLeft />
                     </button>
-                    <button className={styles.carouselBtnNext} onClick={nextMedia}>
+                    <button
+                      className={styles.carouselBtnNext}
+                      onClick={() => goTo(1)}
+                      aria-label={t({ es: 'Siguiente', en: 'Next' })}
+                    >
                       <FaChevronRight />
                     </button>
-                  </>
-                )}
-                
-                {totalMediaCount > 1 && (
-                  <div className={styles.carouselControls}>
-                    <button className={styles.playPauseBtn} onClick={toggleAutoPlay}>
-                      {isPlaying ? <FaPause /> : <FaPlay />}
-                    </button>
-                    <div className={styles.carouselDots}>
-                      {[...Array(totalMediaCount)].map((_, idx) => (
-                        <button
-                          key={idx}
-                          className={`${styles.dot} ${currentMediaIndex === idx ? styles.active : ''}`}
-                          onClick={() => {
-                            setCurrentMediaIndex(idx);
-                            setIsVideoPlaying(false);
-                            if (videoRef.current) videoRef.current.pause();
-                          }}
-                        />
-                      ))}
+                    <div className={styles.carouselControls}>
+                      <button
+                        className={styles.playPauseBtn}
+                        onClick={() => setIsPlaying((v) => !v)}
+                        aria-label={isPlaying ? t({ es: 'Pausar', en: 'Pause' }) : t({ es: 'Reproducir', en: 'Play' })}
+                      >
+                        {isPlaying ? <FaPause /> : <FaPlay />}
+                      </button>
+                      <div className={styles.carouselDots}>
+                        {Array.from({ length: totalMediaCount }).map((_, idx) => (
+                          <button
+                            key={idx}
+                            className={`${styles.dot} ${currentMediaIndex === idx ? styles.active : ''}`}
+                            aria-label={`${idx + 1} / ${totalMediaCount}`}
+                            onClick={() => {
+                              setCurrentMediaIndex(idx);
+                              setIsVideoPlaying(false);
+                              videoRef.current?.pause();
+                            }}
+                          />
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  </>
                 )}
               </div>
             )}
 
-            {/* Project Info */}
             <div className={styles.modalContent}>
               <div className={styles.modalHeader}>
                 <h2 className={styles.modalTitle}>{selectedProject.name}</h2>
                 <span className={styles.modalCategory}>{selectedProject.category}</span>
               </div>
-              
-              <p className={styles.modalDescription}>{selectedProject.longDescription}</p>
+              <p className={styles.modalDescription}>{t(selectedProject.longDescription)}</p>
 
               {selectedProject.partnership && (
                 <div className={styles.partnership}>
@@ -299,70 +342,86 @@ const Projects = () => {
                     <img src="/assets/logo.svg" alt="" />
                   </span>
                   <div>
-                    <strong>Socio tecnológico</strong>
-                    <p>{selectedProject.partnership}</p>
+                    <strong>{t({ es: 'Socio tecnológico', en: 'Technology partner' })}</strong>
+                    <p>{t(selectedProject.partnership)}</p>
                   </div>
                 </div>
               )}
-              
+
               <div className={styles.modalDetails}>
-                <div className={styles.detailSection}>
-                  <h4>Tecnologías utilizadas</h4>
-                  <div className={styles.techList}>
-                    {selectedProject.technologies.map((tech, idx) => (
-                      <span key={idx} className={styles.techBadge}>{tech}</span>
-                    ))}
+                {selectedProject.film && (
+                  <div className={styles.detailSection}>
+                    <h4>{t({ es: 'Funcionalidades', en: 'Features' })}</h4>
+                    <ul className={styles.featureList}>
+                      {selectedProject.film.chapters.map((c, i) => (
+                        <li key={i}>
+                          <strong>{t(c.title)}.</strong> {t(c.text)}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-                
+                )}
+
+                {selectedProject.technologies.length > 0 && (
+                  <div className={styles.detailSection}>
+                    <h4>{t({ es: 'Tecnologías', en: 'Technologies' })}</h4>
+                    <div className={styles.techList}>
+                      {selectedProject.technologies.map((tech, idx) => (
+                        <span key={idx} className={styles.techBadge}>
+                          {t(tech)}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className={styles.detailGrid}>
                   <div className={styles.detailItem}>
-                    <span className={styles.detailLabel}>Estado:</span>
-                    <span className={`${styles.detailValue} ${selectedProject.status === 'Completado' ? styles.completedText : styles.developmentText}`}>
-                      {selectedProject.status}
+                    <span className={styles.detailLabel}>{t({ es: 'Estado', en: 'Status' })}</span>
+                    <span
+                      className={`${styles.detailValue} ${
+                        selectedProject.status === 'dev' ? styles.developmentText : styles.completedText
+                      }`}
+                    >
+                      {t(STATUS[selectedProject.status])}
                     </span>
                   </div>
                   <div className={styles.detailItem}>
-                    <span className={styles.detailLabel}>Fecha:</span>
-                    <span className={styles.detailValue}>{selectedProject.completionDate}</span>
+                    <span className={styles.detailLabel}>{t({ es: 'Fecha', en: 'Date' })}</span>
+                    <span className={styles.detailValue}>{t(selectedProject.launch)}</span>
                   </div>
                   <div className={styles.detailItem}>
-                    <span className={styles.detailLabel}>Cliente:</span>
+                    <span className={styles.detailLabel}>{t({ es: 'Cliente', en: 'Client' })}</span>
                     <span className={styles.detailValue}>{selectedProject.client}</span>
                   </div>
                 </div>
-                
+
                 <div className={styles.detailSection}>
-                  <h4>Desafío</h4>
-                  <p>{selectedProject.challenge}</p>
+                  <h4>{t({ es: 'Desafío', en: 'Challenge' })}</h4>
+                  <p>{t(selectedProject.challenge)}</p>
                 </div>
-                
                 <div className={styles.detailSection}>
-                  <h4>Solución</h4>
-                  <p>{selectedProject.solution}</p>
+                  <h4>{t({ es: 'Solución', en: 'Solution' })}</h4>
+                  <p>{t(selectedProject.solution)}</p>
                 </div>
-                
                 <div className={styles.impactSection}>
-                  <h4>Impacto</h4>
-                  <p>{selectedProject.impact}</p>
+                  <h4>{t({ es: 'Impacto', en: 'Impact' })}</h4>
+                  <p>{t(selectedProject.impact)}</p>
                 </div>
               </div>
-              
+
               <div className={styles.modalFooter}>
-                <button 
-                  className={styles.requestNowBtn}
-                  onClick={() => handleRequestProject(selectedProject.name)}
-                >
-                  <FaWhatsapp /> Quiero un proyecto así
+                <button className={styles.requestNowBtn} onClick={() => handleRequestProject(selectedProject.name)}>
+                  <FaWhatsapp /> {t({ es: 'Quiero un proyecto así', en: 'I want a project like this' })}
                 </button>
                 {selectedProject.demoUrl && (
                   <a href={selectedProject.demoUrl} target="_blank" rel="noopener noreferrer" className={styles.demoLink}>
-                    <FaExternalLinkAlt /> Ver Demo
+                    <FaExternalLinkAlt /> {t({ es: 'Ver sitio', en: 'Visit site' })}
                   </a>
                 )}
                 {selectedProject.repoUrl && (
                   <a href={selectedProject.repoUrl} target="_blank" rel="noopener noreferrer" className={styles.repoLink}>
-                    <FaGithub /> Ver Repositorio
+                    <FaGithub /> {t({ es: 'Ver repositorio', en: 'View repository' })}
                   </a>
                 )}
               </div>

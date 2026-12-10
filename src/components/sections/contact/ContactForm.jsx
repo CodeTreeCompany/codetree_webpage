@@ -15,8 +15,10 @@ import {
 import { toast, Toaster } from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
 import styles from './ContactForm.module.css';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const ContactForm = ({ isModal = false, onSuccess }) => {
+  const { t } = useLang();
   const [formData, setFormData] = useState({
     name: '',
     organization: '',
@@ -45,61 +47,61 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
 
   // Timeline options
   const timelineOptions = [
-    { value: '', label: 'Selecciona el plazo' },
-    { value: 'immediate', label: '🚀 Inmediato (menos de 1 semana)' },
-    { value: 'urgent', label: '⚡ Urgente (1-2 semanas)' },
-    { value: 'normal', label: '📅 Normal (1-3 meses)' },
-    { value: 'flexible', label: '🎯 Flexible (3-6 meses)' },
-    { value: 'planning', label: '📋 En planificación (más de 6 meses)' }
+    { value: '', label: t({ es: 'Selecciona el plazo', en: 'Select a timeline' }) },
+    { value: 'immediate', label: t({ es: '🚀 Inmediato (menos de 1 semana)', en: '🚀 Immediate (under 1 week)' }) },
+    { value: 'urgent', label: t({ es: '⚡ Urgente (1-2 semanas)', en: '⚡ Urgent (1-2 weeks)' }) },
+    { value: 'normal', label: t({ es: '📅 Normal (1-3 meses)', en: '📅 Normal (1-3 months)' }) },
+    { value: 'flexible', label: t({ es: '🎯 Flexible (3-6 meses)', en: '🎯 Flexible (3-6 months)' }) },
+    { value: 'planning', label: t({ es: '📋 En planificación (más de 6 meses)', en: '📋 Planning (over 6 months)' }) }
   ];
 
   // User range options
   const userRangeOptions = [
-    { value: '', label: 'Selecciona el rango de usuarios' },
-    { value: '1-10', label: '👤 1-10 usuarios' },
-    { value: '11-50', label: '👥 11-50 usuarios' },
-    { value: '51-200', label: '👥👥 51-200 usuarios' },
-    { value: '201-1000', label: '🏢 201-1000 usuarios' },
-    { value: '1000+', label: '🌍 Más de 1000 usuarios' }
+    { value: '', label: t({ es: 'Selecciona el rango de usuarios', en: 'Select the number of users' }) },
+    { value: '1-10', label: t({ es: '👤 1-10 usuarios', en: '👤 1-10 users' }) },
+    { value: '11-50', label: t({ es: '👥 11-50 usuarios', en: '👥 11-50 users' }) },
+    { value: '51-200', label: t({ es: '👥👥 51-200 usuarios', en: '👥👥 51-200 users' }) },
+    { value: '201-1000', label: t({ es: '🏢 201-1000 usuarios', en: '🏢 201-1000 users' }) },
+    { value: '1000+', label: t({ es: '🌍 Más de 1000 usuarios', en: '🌍 More than 1000 users' }) }
   ];
 
   const validateForm = () => {
     const newErrors = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = 'El nombre es obligatorio';
+      newErrors.name = t({ es: 'El nombre es obligatorio', en: 'Name is required' });
     } else if (formData.name.length < 2) {
-      newErrors.name = 'El nombre debe tener al menos 2 caracteres';
+      newErrors.name = t({ es: 'El nombre debe tener al menos 2 caracteres', en: 'Name must be at least 2 characters' });
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
-      newErrors.email = 'El correo electrónico es obligatorio';
+      newErrors.email = t({ es: 'El correo electrónico es obligatorio', en: 'Email is required' });
     } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = 'Ingresa un correo electrónico válido';
+      newErrors.email = t({ es: 'Ingresa un correo electrónico válido', en: 'Enter a valid email address' });
     }
 
     if (formData.phone) {
       const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,4}[-\s.]?[0-9]{1,9}$/;
       if (!phoneRegex.test(formData.phone)) {
-        newErrors.phone = 'Ingresa un número de teléfono válido';
+        newErrors.phone = t({ es: 'Ingresa un número de teléfono válido', en: 'Enter a valid phone number' });
       }
     }
 
     if (!formData.projectDescription.trim()) {
-      newErrors.projectDescription = 'La descripción del proyecto es obligatoria';
+      newErrors.projectDescription = t({ es: 'La descripción del proyecto es obligatoria', en: 'Project description is required' });
     } else if (formData.projectDescription.length < 20) {
-      newErrors.projectDescription = 'Descripción muy corta (mínimo 20 caracteres)';
+      newErrors.projectDescription = t({ es: 'Descripción muy corta (mínimo 20 caracteres)', en: 'Description too short (minimum 20 characters)' });
     } else if (formData.projectDescription.length > 2000) {
-      newErrors.projectDescription = 'Descripción muy larga (máximo 2000 caracteres)';
+      newErrors.projectDescription = t({ es: 'Descripción muy larga (máximo 2000 caracteres)', en: 'Description too long (maximum 2000 characters)' });
     }
 
     if (!formData.timeline) {
-      newErrors.timeline = 'Selecciona el plazo estimado';
+      newErrors.timeline = t({ es: 'Selecciona el plazo estimado', en: 'Select the estimated timeline' });
     }
 
     if (!formData.userRange) {
-      newErrors.userRange = 'Selecciona el rango de usuarios';
+      newErrors.userRange = t({ es: 'Selecciona el rango de usuarios', en: 'Select the number of users' });
     }
 
     setErrors(newErrors);
@@ -122,7 +124,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
     
     if (!validateForm()) {
       console.log('Validation failed:', errors);
-      toast.error('Por favor, corrige los errores en el formulario');
+      toast.error(t({ es: 'Por favor, corrige los errores en el formulario', en: 'Please fix the errors in the form' }));
       return;
     }
 
@@ -166,7 +168,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
       console.log('Response text:', response.text);
       
       setIsSuccess(true);
-      toast.success('¡Mensaje enviado con éxito! Te contactaremos pronto.');
+      toast.success(t({ es: '¡Mensaje enviado con éxito! Te contactaremos pronto.', en: 'Message sent! We will contact you soon.' }));
       
       setFormData({
         name: '',
@@ -197,13 +199,13 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
       });
       
       // Mostrar mensaje de error más específico
-      let errorMessage = 'Error al enviar el mensaje. ';
+      let errorMessage = t({ es: 'Error al enviar el mensaje. ', en: 'Could not send the message. ' });
       if (error.text) {
         errorMessage += error.text;
       } else if (error.message) {
         errorMessage += error.message;
       } else {
-        errorMessage += 'Por favor, intenta de nuevo.';
+        errorMessage += t({ es: 'Por favor, intenta de nuevo.', en: 'Please try again.' });
       }
       
       toast.error(errorMessage);
@@ -213,7 +215,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
   };
 
   const handleWhatsAppClick = () => {
-    const message = `Hola! Me gustaría obtener información sobre los servicios de CodeTree.`;
+    const message = t({ es: '¡Hola! Me gustaría obtener información sobre los servicios de CodeTree.', en: "Hi! I'd like to get information about CodeTree's services." });
     window.open(`https://wa.me/50557893565?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -247,7 +249,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.formGroup}>
             <label htmlFor="name">
               <FaUser className={styles.inputIcon} />
-              Nombre completo *
+              {t({ es: 'Nombre completo *', en: 'Full name *' })}
             </label>
             <input
               type="text"
@@ -255,7 +257,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Juan Pérez"
+              placeholder={t({ es: 'Juan Pérez', en: 'Jane Smith' })}
               className={errors.name ? styles.error : ''}
             />
             {errors.name && <span className={styles.errorMessage}>{errors.name}</span>}
@@ -264,7 +266,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.formGroup}>
             <label htmlFor="organization">
               <FaBuilding className={styles.inputIcon} />
-              Organización (opcional)
+              {t({ es: 'Organización (opcional)', en: 'Organization (optional)' })}
             </label>
             <input
               type="text"
@@ -272,7 +274,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
               name="organization"
               value={formData.organization}
               onChange={handleChange}
-              placeholder="Empresa XYZ"
+              placeholder={t({ es: 'Empresa XYZ', en: 'Company XYZ' })}
             />
           </div>
         </div>
@@ -281,7 +283,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.formGroup}>
             <label htmlFor="email">
               <FaEnvelope className={styles.inputIcon} />
-              Correo electrónico *
+              {t({ es: 'Correo electrónico *', en: 'Email *' })}
             </label>
             <input
               type="email"
@@ -289,7 +291,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="juan@ejemplo.com"
+              placeholder={t({ es: 'juan@ejemplo.com', en: 'jane@example.com' })}
               className={errors.email ? styles.error : ''}
             />
             {errors.email && <span className={styles.errorMessage}>{errors.email}</span>}
@@ -298,7 +300,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.formGroup}>
             <label htmlFor="phone">
               <FaPhone className={styles.inputIcon} />
-              Teléfono (opcional)
+              {t({ es: 'Teléfono (opcional)', en: 'Phone (optional)' })}
             </label>
             <input
               type="tel"
@@ -317,7 +319,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.formGroup}>
             <label htmlFor="timeline">
               <FaClock className={styles.inputIcon} />
-              Plazo estimado *
+              {t({ es: 'Plazo estimado *', en: 'Estimated timeline *' })}
             </label>
             <select
               id="timeline"
@@ -336,7 +338,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.formGroup}>
             <label htmlFor="userRange">
               <FaUsers className={styles.inputIcon} />
-              Rango de usuarios *
+              {t({ es: 'Rango de usuarios *', en: 'Number of users *' })}
             </label>
             <select
               id="userRange"
@@ -356,7 +358,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
         <div className={styles.formGroup}>
           <label htmlFor="projectDescription">
             <FaCommentDots className={styles.inputIcon} />
-            Descripción del proyecto *
+            {t({ es: 'Descripción del proyecto *', en: 'Project description *' })}
           </label>
           <textarea
             id="projectDescription"
@@ -364,11 +366,11 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
             rows={isModal ? 3 : 5}
             value={formData.projectDescription}
             onChange={handleChange}
-            placeholder="Cuéntanos sobre tu proyecto, objetivos y requisitos específicos..."
+            placeholder={t({ es: 'Cuéntanos sobre tu proyecto, objetivos y requisitos específicos...', en: 'Tell us about your project, goals and specific requirements...' })}
             className={errors.projectDescription ? styles.error : ''}
           />
           <div className={styles.charCount}>
-            {formData.projectDescription.length}/2000 caracteres
+            {formData.projectDescription.length}/2000 {t({ es: 'caracteres', en: 'characters' })}
           </div>
           {errors.projectDescription && <span className={styles.errorMessage}>{errors.projectDescription}</span>}
         </div>
@@ -380,9 +382,9 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
             disabled={isSubmitting}
           >
             {isSubmitting ? (
-              <>Enviando...</>
+              <>{t({ es: 'Enviando...', en: 'Sending...' })}</>
             ) : (
-              <>Enviar mensaje <FaPaperPlane /></>
+              <>{t({ es: 'Enviar mensaje', en: 'Send message' })} <FaPaperPlane /></>
             )}
           </button>
           <button 
@@ -390,7 +392,7 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
             className={styles.whatsappBtn}
             onClick={handleWhatsAppClick}
           >
-            <FaWhatsapp /> Contactar por WhatsApp
+            <FaWhatsapp /> {t({ es: 'Contactar por WhatsApp', en: 'Contact via WhatsApp' })}
           </button>
         </div>
 
@@ -398,8 +400,8 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
           <div className={styles.successMessage}>
             <FaCheckCircle />
             <div>
-              <strong>¡Mensaje enviado!</strong>
-              <p>Gracias por contactarnos. Te responderemos en menos de 24 horas.</p>
+              <strong>{t({ es: '¡Mensaje enviado!', en: 'Message sent!' })}</strong>
+              <p>{t({ es: 'Gracias por contactarnos. Te responderemos en menos de 24 horas.', en: 'Thanks for reaching out. We will reply within 24 hours.' })}</p>
             </div>
           </div>
         )}

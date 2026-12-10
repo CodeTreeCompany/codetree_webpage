@@ -1,8 +1,10 @@
 // src/components/ui/Modal.jsx
 import React, { useEffect, useRef } from 'react';
 import styles from './Modal.module.css';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const Modal = ({ isOpen, onClose, title, children, size = 'lg' }) => {
+  const { t } = useLang();
   const modalRef = useRef(null);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ const Modal = ({ isOpen, onClose, title, children, size = 'lg' }) => {
           <button 
             className={styles.modalClose} 
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={t({ es: 'Cerrar', en: 'Close' })}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>

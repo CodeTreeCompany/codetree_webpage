@@ -10,8 +10,10 @@ import {
 } from 'react-icons/fa';
 import styles from './ClientSay.module.css';
 import FloatingShapes from '../../common/shapes/FloatingShapes';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const ClientSay = () => {
+  const { t } = useLang();
   const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,26 +26,26 @@ const ClientSay = () => {
 
   // Testimonial messages (fallback if API fails)
   const testimonialMessages = [
-    "Excelente servicio, el equipo de CodeTree superó nuestras expectativas. La plataforma que desarrollaron transformó completamente nuestra operación.",
-    "Increíble la calidad del trabajo. Muy profesionales y siempre atentos a nuestras necesidades. 100% recomendados.",
-    "El mejor equipo de desarrollo con el que hemos trabajado. Cumplieron todos los plazos y el resultado fue espectacular.",
-    "Gracias a CodeTree, nuestra empresa logró la transformación digital que necesitábamos. El soporte post-venta es excepcional.",
-    "Profesionales comprometidos con la calidad. La app móvil que desarrollaron es intuitiva y nuestros usuarios están encantados.",
-    "La implementación del sistema IoT revolucionó nuestro monitoreo ambiental. Los dashboards en tiempo real son increíbles.",
-    "Excelente comunicación y entregas a tiempo. El software de gestión contable nos ha ahorrado horas de trabajo manual.",
-    "El equipo de CodeTree entendió perfectamente nuestras necesidades y nos entregó una solución escalable y segura."
+    { es: 'Excelente servicio, el equipo de CodeTree superó nuestras expectativas. La plataforma que desarrollaron transformó completamente nuestra operación.', en: 'Excellent service: the CodeTree team exceeded our expectations. The platform they built completely transformed our operation.' },
+    { es: 'Increíble la calidad del trabajo. Muy profesionales y siempre atentos a nuestras necesidades. 100% recomendados.', en: 'Incredible quality of work. Very professional and always attentive to our needs. 100% recommended.' },
+    { es: 'El mejor equipo de desarrollo con el que hemos trabajado. Cumplieron todos los plazos y el resultado fue espectacular.', en: 'The best development team we have worked with. They met every deadline and the result was spectacular.' },
+    { es: 'Gracias a CodeTree, nuestra empresa logró la transformación digital que necesitábamos. El soporte post-venta es excepcional.', en: 'Thanks to CodeTree, our company achieved the digital transformation we needed. Their after-sales support is exceptional.' },
+    { es: 'Profesionales comprometidos con la calidad. La app móvil que desarrollaron es intuitiva y nuestros usuarios están encantados.', en: 'Professionals committed to quality. The mobile app they built is intuitive and our users love it.' },
+    { es: 'La implementación del sistema IoT revolucionó nuestro monitoreo ambiental. Los dashboards en tiempo real son increíbles.', en: 'The IoT system revolutionised our environmental monitoring. The real-time dashboards are amazing.' },
+    { es: 'Excelente comunicación y entregas a tiempo. El software de gestión contable nos ha ahorrado horas de trabajo manual.', en: 'Excellent communication and on-time deliveries. The accounting software has saved us hours of manual work.' },
+    { es: 'El equipo de CodeTree entendió perfectamente nuestras necesidades y nos entregó una solución escalable y segura.', en: 'The CodeTree team understood our needs perfectly and delivered a scalable, secure solution.' }
   ];
 
   const ratings = [5, 5, 4.5, 5, 4.5, 5, 4, 5];
   const roles = [
     "CEO, AgroTech Solutions",
-    "Director de Tecnología, Innovación Corp",
-    "Gerente General, PYME Group",
+    { es: 'Director de Tecnología, Innovación Corp', en: 'Chief Technology Officer, Innovación Corp' },
+    { es: 'Gerente General, PYME Group', en: 'General Manager, PYME Group' },
     "CTO, Digital Factory",
     "Product Manager, StartupHub",
     "Operations Director, SmartFarm",
-    "Contador General, Contal SA",
-    "Gerente de TI, Logística Plus"
+    { es: 'Contador General, Contal SA', en: 'Chief Accountant, Contal SA' },
+    { es: 'Gerente de TI, Logística Plus', en: 'IT Manager, Logística Plus' }
   ];
 
   // Fallback data in case API fails
@@ -215,7 +217,7 @@ const ClientSay = () => {
         <div className={styles.container}>
           <div className={styles.loading}>
             <div className={styles.spinner}></div>
-            <p>Cargando testimonios...</p>
+            <p>{t({ es: 'Cargando testimonios...', en: 'Loading testimonials...' })}</p>
           </div>
         </div>
       </section>
@@ -228,7 +230,7 @@ const ClientSay = () => {
       <section className={styles.clientSay}>
         <div className={styles.container}>
           <div className={styles.error}>
-            <p>No hay testimonios disponibles en este momento.</p>
+            <p>{t({ es: 'No hay testimonios disponibles en este momento.', en: 'No testimonials available right now.' })}</p>
           </div>
         </div>
       </section>
@@ -243,13 +245,13 @@ const ClientSay = () => {
       <FloatingShapes layout="sparse" />
       <div className={styles.container}>
         <div className={`${styles.header} ${isVisible ? styles.animateIn : ''}`}>
-          <span className={styles.badge}>Testimonios</span>
+          <span className={styles.badge}>{t({ es: 'Testimonios', en: 'Testimonials' })}</span>
           <h2 className={styles.title}>
-            Lo que dicen 
-            <span className={styles.gradientText}> nuestros clientes</span>
+            {t({ es: 'Lo que dicen', en: 'What our' })}
+            <span className={styles.gradientText}> {t({ es: 'nuestros clientes', en: 'clients say' })}</span>
           </h2>
           <p className={styles.subtitle}>
-            Historias de éxito y experiencias reales de quienes confiaron en CodeTree
+            {t({ es: 'Historias de éxito y experiencias reales de quienes confiaron en CodeTree', en: 'Success stories and real experiences from people who trusted CodeTree' })}
           </p>
         </div>
 
@@ -257,7 +259,7 @@ const ClientSay = () => {
           <button 
             className={`${styles.navBtn} ${styles.prevBtn}`} 
             onClick={handlePrev}
-            aria-label="Anterior testimonio"
+            aria-label={t({ es: 'Anterior testimonio', en: 'Previous testimonial' })}
           >
             <FaChevronLeft />
           </button>
@@ -268,7 +270,7 @@ const ClientSay = () => {
             </div>
             
             <div className={styles.testimonialContent}>
-              <p className={styles.testimonialText}>"{currentTestimonial.message}"</p>
+              <p className={styles.testimonialText}>"{t(currentTestimonial.message)}"</p>
               
               <div className={styles.rating}>
                 {renderStars(currentTestimonial.rating)}
@@ -286,7 +288,7 @@ const ClientSay = () => {
               </div>
               <div className={styles.clientDetails}>
                 <h4>{currentTestimonial.name}</h4>
-                <p className={styles.clientRole}>{currentTestimonial.role}</p>
+                <p className={styles.clientRole}>{t(currentTestimonial.role)}</p>
                 <p className={styles.clientCompany}>{currentTestimonial.company}</p>
               </div>
             </div>
@@ -295,7 +297,7 @@ const ClientSay = () => {
           <button 
             className={`${styles.navBtn} ${styles.nextBtn}`} 
             onClick={handleNext}
-            aria-label="Siguiente testimonio"
+            aria-label={t({ es: 'Siguiente testimonio', en: 'Next testimonial' })}
           >
             <FaChevronRight />
           </button>
@@ -326,15 +328,15 @@ const ClientSay = () => {
         <div className={`${styles.statsContainer} ${isVisible ? styles.animateIn : ''}`}>
           <div className={styles.stat}>
             <span className={styles.statNumber}>50+</span>
-            <span className={styles.statLabel}>Clientes satisfechos</span>
+            <span className={styles.statLabel}>{t({ es: 'Clientes satisfechos', en: 'Happy clients' })}</span>
           </div>
           <div className={styles.stat}>
             <span className={styles.statNumber}>100%</span>
-            <span className={styles.statLabel}>Recomendación</span>
+            <span className={styles.statLabel}>{t({ es: 'Recomendación', en: 'Recommendation' })}</span>
           </div>
           <div className={styles.stat}>
             <span className={styles.statNumber}>4.9</span>
-            <span className={styles.statLabel}>Calificación promedio</span>
+            <span className={styles.statLabel}>{t({ es: 'Calificación promedio', en: 'Average rating' })}</span>
           </div>
         </div>
         

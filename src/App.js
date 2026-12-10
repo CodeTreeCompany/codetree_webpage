@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
+import { LanguageProvider } from './i18n/LanguageContext';
 import Projects from './pages/projects/index.jsx';
 import Careers from './pages/careers/index.jsx';
 import ServicesPage from './pages/services/index.jsx';
@@ -11,6 +12,7 @@ import './styles/motion.css';
 
 const App = () => {
   return (
+    <LanguageProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />} />
@@ -21,6 +23,7 @@ const App = () => {
         <Route path="faq" element={<Layout><FAQ /></Layout>} />
       </Routes>
     </BrowserRouter>
+    </LanguageProvider>
   );
 };
 

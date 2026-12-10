@@ -18,9 +18,11 @@ import Modal from '../ui/Modal';
 import TermsAndConditions from '../ui/TermsAndConditions';
 import PrivacyPolicy from '../ui/PrivacyPolicy';
 import CookiesPolicy from '../ui/CookiesPolicy';
+import { useLang } from '../../../i18n/LanguageContext';
 import styles from './Footer.module.css';
 
 const Footer = () => {
+  const { t } = useLang();
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [isCookiesModalOpen, setIsCookiesModalOpen] = useState(false);
@@ -41,7 +43,7 @@ const Footer = () => {
 
   const footerSections = [
     {
-      title: 'Contacto',
+      title: t({ es: 'Contacto', en: 'Contact' }),
       items: [
         { text: '+505 5789 3565', href: 'tel:+50557893565', icon: '📞' },
         { text: 'codetreecompany@gmail.com', href: 'mailto:codetreecompany@gmail.com', icon: '✉️' },
@@ -49,25 +51,25 @@ const Footer = () => {
       ]
     },
     {
-      title: 'Boletín VIP',
+      title: t({ es: 'Boletín VIP', en: 'VIP Newsletter' }),
       items: [
-        { text: 'Correo Electrónico', href: '#', isEmailInput: true, label: 'Correo Electrónico' },
-        { text: 'Regístrate', href: '#', isButton: true },
+        { text: t({ es: 'Correo Electrónico', en: 'Email address' }), href: '#', isEmailInput: true, label: t({ es: 'Correo Electrónico', en: 'Email address' }) },
+        { text: t({ es: 'Regístrate', en: 'Sign up' }), href: '#', isButton: true },
       ]
     },
     {
-      title: 'Enlaces Rápidos',
+      title: t({ es: 'Enlaces Rápidos', en: 'Quick Links' }),
       items: [
         { text: 'FAQ', href: '/faq' },
-        { text: 'Soporte', href: '/support' },
-        { text: 'Carreras', href: '/carreras' },
+        { text: t({ es: 'Soporte', en: 'Support' }), href: '/support' },
+        { text: t({ es: 'Carreras', en: 'Careers' }), href: '/carreras' },
       ]
     },
     {
       title: 'Legal',
       items: [
-        { text: 'Políticas de Privacidad', href: '/privacy', isModal: true, modalType: 'privacy' },
-        { text: 'Términos y Condiciones', href: '/terms', isModal: true, modalType: 'terms' },
+        { text: t({ es: 'Políticas de Privacidad', en: 'Privacy Policy' }), href: '/privacy', isModal: true, modalType: 'privacy' },
+        { text: t({ es: 'Términos y Condiciones', en: 'Terms and Conditions' }), href: '/terms', isModal: true, modalType: 'terms' },
         { text: 'Cookies', href: '/cookies', isModal: true, modalType: 'cookies' },
       ]
     }
@@ -80,12 +82,12 @@ const Footer = () => {
 
   const handleNewsletterSubmit = async () => {
     if (!newsletterEmail.trim()) {
-      toast.error('Por favor, ingresa tu correo electrónico');
+      toast.error(t({ es: 'Por favor, ingresa tu correo electrónico', en: 'Please enter your email address' }));
       return;
     }
     
     if (!validateEmail(newsletterEmail)) {
-      toast.error('Por favor, ingresa un correo electrónico válido');
+      toast.error(t({ es: 'Por favor, ingresa un correo electrónico válido', en: 'Please enter a valid email address' }));
       return;
     }
 
@@ -108,7 +110,7 @@ const Footer = () => {
         EMAILJS_PUBLIC_KEY
       );
       
-      toast.success('¡Suscripción exitosa! Gracias por unirte al boletín VIP.');
+      toast.success(t({ es: '¡Suscripción exitosa! Gracias por unirte al boletín VIP.', en: 'Subscribed! Thanks for joining the VIP newsletter.' }));
       setNewsletterEmail('');
       
     } catch (error) {
@@ -188,7 +190,7 @@ const Footer = () => {
                             onClick={handleNewsletterSubmit}
                             disabled={isSubscribing}
                           >
-                            {isSubscribing ? 'Enviando...' : item.text}
+                            {isSubscribing ? t({ es: 'Enviando...', en: 'Sending...' }) : item.text}
                           </button>
                         </li>
                       );
@@ -217,7 +219,7 @@ const Footer = () => {
           </div>
 
           <div className={styles.copyright}>
-            <p>&copy; {new Date().getFullYear()} CodeTree. Todos los derechos reservados.</p>
+            <p>&copy; {new Date().getFullYear()} CodeTree. {t({ es: 'Todos los derechos reservados.', en: 'All rights reserved.' })}</p>
           </div>
         </div>
       </footer>
@@ -226,7 +228,7 @@ const Footer = () => {
       <Modal
         isOpen={isTermsModalOpen}
         onClose={() => setIsTermsModalOpen(false)}
-        title="Términos y Condiciones"
+        title={t({ es: 'Términos y Condiciones', en: 'Terms and Conditions' })}
         size="lg"
       >
         <TermsAndConditions />
@@ -236,7 +238,7 @@ const Footer = () => {
       <Modal
         isOpen={isPrivacyModalOpen}
         onClose={() => setIsPrivacyModalOpen(false)}
-        title="Políticas de Privacidad"
+        title={t({ es: 'Políticas de Privacidad', en: 'Privacy Policy' })}
         size="lg"
       >
         <PrivacyPolicy />
@@ -246,7 +248,7 @@ const Footer = () => {
       <Modal
         isOpen={isCookiesModalOpen}
         onClose={() => setIsCookiesModalOpen(false)}
-        title="Política de Cookies"
+        title={t({ es: 'Política de Cookies', en: 'Cookie Policy' })}
         size="lg"
       >
         <CookiesPolicy />

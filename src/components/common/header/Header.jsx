@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Button from '../button/Button';
 import Modal from '../ui/Modal';
 import ContactForm from '../../sections/contact/ContactForm';
+import { useLang, LanguageToggle } from '../../../i18n/LanguageContext';
 import styles from './Header.module.css';
 
 const Header = () => {
@@ -9,13 +10,16 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
+  const { t } = useLang();
+
   const navItems = [
-    { label: 'Inicio', href: '/' },
-    { label: 'Acerca de nosotros', href: '#about' },
-    { label: 'Servicios', href: '/servicios' },
-    { label: 'Proyectos', href: '/proyectos' },
-    { label: '¿Por qué elegirnos?', href: '#why-us' },
+    { label: t({ es: 'Inicio', en: 'Home' }), href: '/' },
+    { label: t({ es: 'Acerca de nosotros', en: 'About us' }), href: '/#about' },
+    { label: t({ es: 'Servicios', en: 'Services' }), href: '/servicios' },
+    { label: t({ es: 'Proyectos', en: 'Projects' }), href: '/proyectos' },
+    { label: t({ es: '¿Por qué elegirnos?', en: 'Why us?' }), href: '/#why-us' },
   ];
+  const contactLabel = t({ es: 'Contáctanos', en: 'Contact us' });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,16 +75,18 @@ const Header = () => {
             ))}
           </ul>
 
+          <LanguageToggle className={styles.langToggle} />
+
           <div className={styles.contactBtn}>
             <Button variant="primary" size="md" onClick={openContactModal}>
-              Contáctanos
+              {contactLabel}
             </Button>
           </div>
 
           <button
             className={`${styles.hamburger} ${isMenuOpen ? styles.active : ''}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t({ es: 'Abrir menú', en: 'Toggle menu' })}
           >
             <span></span>
             <span></span>
@@ -103,14 +109,14 @@ const Header = () => {
             ))}
             <li className={styles.mobileBtnWrapper}>
               <Button variant="primary" size="lg" fullWidth onClick={openContactModal}>
-                Contáctanos
+                {contactLabel}
               </Button>
             </li>
           </ul>
         </div>
       </header>
 
-      <Modal isOpen={isContactModalOpen} onClose={closeContactModal} title="Contáctanos">
+      <Modal isOpen={isContactModalOpen} onClose={closeContactModal} title={contactLabel}>
         <ContactForm isModal={true} onSuccess={closeContactModal} />
       </Modal>
     </>

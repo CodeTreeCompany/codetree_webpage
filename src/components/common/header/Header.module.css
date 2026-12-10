@@ -207,3 +207,14 @@
     height: 32px;
   }
 }
+.langToggle {
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+}
+
+@media (max-width: 968px) {
+  .langToggle {
+    margin-left: auto;
+    margin-right: 0.75rem;
+  }
+}

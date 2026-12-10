@@ -8,13 +8,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaCheckCircle, FaTimesCircle, FaCubes, FaExclamationTriangle } from 'react-icons/fa';
 import styles from './ComparisonDuel.module.css';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const CYCLE_MS = 3600;
 const HEADLINE = [
   { text: 'CodeTree', accent: true },
   { text: 'vs.' },
-  { text: 'Otras' },
-  { text: 'opciones' },
+  { text: { es: 'Otras', en: 'Other' } },
+  { text: { es: 'opciones', en: 'options' } },
 ];
 // resting tilt and position of each dropped chip, around the pedestal
 const CHIP_SLOTS = [
@@ -27,6 +28,7 @@ const CHIP_SLOTS = [
 ];
 
 const ComparisonDuel = ({ comparisons }) => {
+  const { t } = useLang();
   const rootRef = useRef(null);
   const [seen, setSeen] = useState(false);
   const [inView, setInView] = useState(false);
@@ -69,19 +71,24 @@ const ComparisonDuel = ({ comparisons }) => {
       className={`${styles.duelWrap} ${seen ? styles.seen : ''}`}
       data-running={inView ? 'true' : 'false'}
     >
-      <h3 className={styles.headline} aria-label="CodeTree vs. Otras opciones">
+      <h3 className={styles.headline} aria-label={t({ es: 'CodeTree vs. Otras opciones', en: 'CodeTree vs. Other options' })}>
         {HEADLINE.map((w, i) => (
           <span
-            key={w.text}
+            key={i}
             aria-hidden="true"
             className={`${styles.word} ${w.accent ? styles.wordAccent : ''}`}
             style={{ '--w': i }}
           >
-            {w.text}
+            {t(w.text)}
           </span>
         ))}
       </h3>
-      <p className={styles.lead}>Partimos de los problemas reales de tu negocio y te mostramos cómo los resolvemos.</p>
+      <p className={styles.lead}>
+        {t({
+          es: 'Partimos de los problemas reales de tu negocio y te mostramos cómo los resolvemos.',
+          en: 'We start from your business’s real problems and show you how we solve them.',
+        })}
+      </p>
 
       {/* ---------- Duel stage ---------- */}
       <div className={styles.stage}>
@@ -131,7 +138,7 @@ const ComparisonDuel = ({ comparisons }) => {
               </div>
               <span className={`${styles.ring} ${styles.ringDull}`} />
             </div>
-            <span className={styles.sideName}>Otras opciones</span>
+            <span className={styles.sideName}>{t({ es: 'Otras opciones', en: 'Other options' })}</span>
           </div>
         </div>
 
@@ -139,7 +146,7 @@ const ComparisonDuel = ({ comparisons }) => {
         <div className={styles.problem} key={`pb-${active}`}>
           <span className={styles.problemIcon}><FaExclamationTriangle /></span>
           <div>
-            <span className={styles.problemKicker}>El problema</span>
+            <span className={styles.problemKicker}>{t({ es: 'El problema', en: 'The problem' })}</span>
             <p>{item.problem}</p>
           </div>
         </div>
@@ -148,7 +155,7 @@ const ComparisonDuel = ({ comparisons }) => {
         <div className={styles.cards}>
           <div className={`${styles.deck} ${styles.deckCt}`}>
             <article className={`${styles.card} ${styles.cardCt}`} key={`ct-${active}`}>
-              <span className={styles.cardKicker}>Cómo lo resolvemos</span>
+              <span className={styles.cardKicker}>{t({ es: 'Cómo lo resolvemos', en: 'How we solve it' })}</span>
               <p>
                 <FaCheckCircle className={styles.iconYes} />
                 {item.codetree}
@@ -157,7 +164,7 @@ const ComparisonDuel = ({ comparisons }) => {
           </div>
           <div className={`${styles.deck} ${styles.deckOt}`}>
             <article className={`${styles.card} ${styles.cardOt}`} key={`ot-${active}`}>
-              <span className={styles.cardKicker}>Lo que suele pasar</span>
+              <span className={styles.cardKicker}>{t({ es: 'Lo que suele pasar', en: 'What usually happens' })}</span>
               <p>
                 <FaTimesCircle className={styles.iconNo} />
                 {item.others}
@@ -167,7 +174,7 @@ const ComparisonDuel = ({ comparisons }) => {
         </div>
 
         {/* Swatch-like aspect picker */}
-        <div className={styles.swatches} role="tablist" aria-label="Aspectos">
+        <div className={styles.swatches} role="tablist" aria-label={t({ es: 'Aspectos', en: 'Aspects' })}>
           {comparisons.map((c, i) => (
             <button
               key={c.aspect}

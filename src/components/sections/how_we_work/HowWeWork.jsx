@@ -15,6 +15,7 @@ import {
   FaCheckCircle,
 } from 'react-icons/fa';
 import styles from './HowWeWork.module.css';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const STEP_MS = 5200;
 const DRIVE_MS = 1100;
@@ -28,46 +29,46 @@ const STEPS = [
   {
     id: 0,
     number: "01",
-    title: "Requisitos",
+    title: { es: 'Requisitos', en: 'Requirements' },
     icon: FaClipboardList,
     color: "#10B981",
     gradient: "linear-gradient(135deg, #10B981, #059669)",
-    description: "Definimos los requerimientos del proyecto",
-    longDescription: "Realizamos entrevistas detalladas, analizamos procesos actuales, identificamos necesidades específicas y documentamos cada requisito funcional y no funcional.",
-    keyPoints: ["Entrevistas detalladas", "Análisis de procesos", "Documentación completa"]
+    description: { es: 'Definimos los requerimientos del proyecto', en: 'We define the project requirements' },
+    longDescription: { es: 'Realizamos entrevistas detalladas, analizamos procesos actuales, identificamos necesidades específicas y documentamos cada requisito funcional y no funcional.', en: 'We run detailed interviews, analyse current processes, identify specific needs and document every functional and non-functional requirement.' },
+    keyPoints: [{ es: 'Entrevistas detalladas', en: 'Detailed interviews' }, { es: 'Análisis de procesos', en: 'Process analysis' }, { es: 'Documentación completa', en: 'Complete documentation' }]
   },
   {
     id: 1,
     number: "02",
-    title: "Diseño",
+    title: { es: 'Diseño', en: 'Design' },
     icon: FaProjectDiagram,
     color: "#2563EB",
     gradient: "linear-gradient(135deg, #2563EB, #1D4ED8)",
-    description: "Diseñamos la solución técnica",
-    longDescription: "Creamos la arquitectura del sistema, diseñamos diagramas UML, definimos la stack tecnológica y establecemos patrones de diseño.",
-    keyPoints: ["Arquitectura escalable", "Diagramas UML", "Stack tecnológica"]
+    description: { es: 'Diseñamos la solución técnica', en: 'We design the technical solution' },
+    longDescription: { es: 'Creamos la arquitectura del sistema, diseñamos diagramas UML, definimos la stack tecnológica y establecemos patrones de diseño.', en: 'We create the system architecture, draw UML diagrams, choose the technology stack and set the design patterns.' },
+    keyPoints: [{ es: 'Arquitectura escalable', en: 'Scalable architecture' }, { es: 'Diagramas UML', en: 'UML diagrams' }, { es: 'Stack tecnológica', en: 'Technology stack' }]
   },
   {
     id: 2,
     number: "03",
-    title: "Contrato",
+    title: { es: 'Contrato', en: 'Contract' },
     icon: FaFileSignature,
     color: "#7C3AED",
     gradient: "linear-gradient(135deg, #7C3AED, #6D28D9)",
-    description: "Acordamos términos y condiciones",
-    longDescription: "Establecemos términos claros, definimos entregables por módulo, acordamos fechas de entrega y montos de pago por módulo completado.",
-    keyPoints: ["Términos claros", "Entregables por módulo", "Pagos acordados"]
+    description: { es: 'Acordamos términos y condiciones', en: 'We agree on terms and conditions' },
+    longDescription: { es: 'Establecemos términos claros, definimos entregables por módulo, acordamos fechas de entrega y montos de pago por módulo completado.', en: 'We set clear terms, define deliverables per module and agree on delivery dates and payment amounts for each completed module.' },
+    keyPoints: [{ es: 'Términos claros', en: 'Clear terms' }, { es: 'Entregables por módulo', en: 'Deliverables per module' }, { es: 'Pagos acordados', en: 'Agreed payments' }]
   },
   {
     id: 3,
     number: "04",
-    title: "Desarrollo",
+    title: { es: 'Desarrollo', en: 'Development' },
     icon: FaCodeBranch,
     color: "#F59E0B",
     gradient: "linear-gradient(135deg, #F59E0B, #D97706)",
-    description: "Construimos módulo por módulo",
-    longDescription: "Desarrollamos incrementalmente, entregamos cada módulo en fecha acordada, recibimos pago por módulo completado. Para entregas urgentes aplicamos metodología 'functional first'.",
-    keyPoints: ["Desarrollo por módulos", "Entregas continuas", "Functional first"]
+    description: { es: 'Construimos módulo por módulo', en: 'We build module by module' },
+    longDescription: { es: 'Desarrollamos incrementalmente, entregamos cada módulo en fecha acordada, recibimos pago por módulo completado. Para entregas urgentes aplicamos metodología \'functional first\'.', en: 'We develop incrementally, deliver each module on the agreed date and get paid per completed module. For urgent deliveries we apply a \'functional first\' approach.' },
+    keyPoints: [{ es: 'Desarrollo por módulos', en: 'Modular development' }, { es: 'Entregas continuas', en: 'Continuous delivery' }, "Functional first"]
   },
   {
     id: 4,
@@ -76,26 +77,27 @@ const STEPS = [
     icon: FaVial,
     color: "#EF4444",
     gradient: "linear-gradient(135deg, #EF4444, #DC2626)",
-    description: "Aseguramos calidad total",
-    longDescription: "Realizamos pruebas unitarias, pruebas de integración, pruebas de interfaz, aseguramos que no haya breaking changes y garantizamos sistema 100% funcional.",
-    keyPoints: ["Pruebas unitarias", "Integración perfecta", "100% funcional"]
+    description: { es: 'Aseguramos calidad total', en: 'We ensure total quality' },
+    longDescription: { es: 'Realizamos pruebas unitarias, pruebas de integración, pruebas de interfaz, aseguramos que no haya breaking changes y garantizamos sistema 100% funcional.', en: 'We run unit, integration and interface tests, make sure there are no breaking changes and guarantee a 100% working system.' },
+    keyPoints: [{ es: 'Pruebas unitarias', en: 'Unit tests' }, { es: 'Integración perfecta', en: 'Seamless integration' }, { es: '100% funcional', en: '100% working' }]
   },
   {
     id: 5,
     number: "06",
-    title: "Entrega",
+    title: { es: 'Entrega', en: 'Delivery' },
     icon: FaRocket,
     color: "#EC4899",
     gradient: "linear-gradient(135deg, #EC4899, #DB2777)",
-    description: "Entregamos y escalamos",
-    longDescription: "Implementamos buenas prácticas, estándares de codificación, documentación técnica, aseguramos escalabilidad y facilitamos mantenimiento futuro.",
-    keyPoints: ["Código de calidad", "Buenas prácticas", "Escalabilidad"]
+    description: { es: 'Entregamos y escalamos', en: 'We deliver and scale' },
+    longDescription: { es: 'Implementamos buenas prácticas, estándares de codificación, documentación técnica, aseguramos escalabilidad y facilitamos mantenimiento futuro.', en: 'We apply best practices, coding standards and technical documentation, ensure scalability and make future maintenance easy.' },
+    keyPoints: [{ es: 'Código de calidad', en: 'Quality code' }, { es: 'Buenas prácticas', en: 'Best practices' }, { es: 'Escalabilidad', en: 'Scalability' }]
   }
 ];
 
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 const HowWeWork = () => {
+  const { t } = useLang();
   const sectionRef = useRef(null);
   const pathRef = useRef(null);
   const carRef = useRef(null);
@@ -175,15 +177,17 @@ const HowWeWork = () => {
     <section ref={sectionRef} className={styles.howWeWork} style={{ '--sc': step.color }}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.badge}>Metodología de Trabajo</span>
+          <span className={styles.badge}>{t({ es: 'Metodología de Trabajo', en: 'How We Work' })}</span>
           <h2 className={styles.title}>
-            Nuestro camino hacia el <span className={styles.gradientText}>éxito</span>
+            {t({ es: 'Nuestro camino hacia el', en: 'Our road to' })} <span className={styles.gradientText}>{t({ es: 'éxito', en: 'success' })}</span>
           </h2>
-          <p className={styles.subtitle}>Seis pasos claros, desde tu problema hasta el software funcionando</p>
+          <p className={styles.subtitle}>
+            {t({ es: 'Seis pasos claros, desde tu problema hasta el software funcionando', en: 'Six clear steps, from your problem to working software' })}
+          </p>
         </div>
 
         <div className={styles.road}>
-          <svg viewBox="0 0 1200 260" className={styles.roadSvg} role="img" aria-label="Pasos de nuestra metodología">
+          <svg viewBox="0 0 1200 260" className={styles.roadSvg} role="img" aria-label={t({ es: 'Pasos de nuestra metodología', en: 'Steps of our methodology' })}>
             <path d={ROAD} className={styles.roadEdge} />
             <path ref={pathRef} d={ROAD} className={styles.roadBody} />
             <path d={ROAD} className={styles.roadLine} />
@@ -199,7 +203,7 @@ const HowWeWork = () => {
                   onClick={() => go(i)}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Paso ${s.number}: ${s.title}`}
+                  aria-label={`${t({ es: 'Paso', en: 'Step' })} ${s.number}: ${t(s.title)}`}
                   onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && go(i)}
                   style={{ '--mc': s.color }}
                 >
@@ -210,7 +214,7 @@ const HowWeWork = () => {
                     {s.number}
                   </text>
                   <text y={m.y > 130 ? 50 : -38} textAnchor="middle" className={styles.markLabel}>
-                    {s.title}
+                    {t(s.title)}
                   </text>
                 </g>
               );
@@ -234,17 +238,19 @@ const HowWeWork = () => {
                 <Icon />
               </span>
               <div>
-                <span className={styles.cardStep}>Paso {step.number} de 06</span>
-                <h3 className={styles.cardTitle}>{step.title}</h3>
+                <span className={styles.cardStep}>
+                  {t({ es: 'Paso', en: 'Step' })} {step.number} {t({ es: 'de', en: 'of' })} 06
+                </span>
+                <h3 className={styles.cardTitle}>{t(step.title)}</h3>
               </div>
             </div>
             <div className={styles.cardBody}>
-              <p className={styles.cardLead}>{step.description}</p>
-              <p className={styles.cardText}>{step.longDescription}</p>
+              <p className={styles.cardLead}>{t(step.description)}</p>
+              <p className={styles.cardText}>{t(step.longDescription)}</p>
               <ul className={styles.points}>
                 {step.keyPoints.map((pt) => (
-                  <li key={pt}>
-                    <FaCheckCircle style={{ color: step.color }} /> {pt}
+                  <li key={pt.es}>
+                    <FaCheckCircle style={{ color: step.color }} /> {t(pt)}
                   </li>
                 ))}
               </ul>
@@ -265,17 +271,17 @@ const HowWeWork = () => {
                   >
                     <span className={styles.itemNum}>{s.number}</span>
                     <s.icon className={styles.itemIcon} />
-                    {s.title}
+                    {t(s.title)}
                   </button>
                 </li>
               ))}
             </ol>
             <div className={styles.nav}>
               <button type="button" className={styles.navBtn} onClick={() => go(active - 1)}>
-                <FaArrowLeft /> Anterior
+                <FaArrowLeft /> {t({ es: 'Anterior', en: 'Previous' })}
               </button>
               <button type="button" className={styles.navBtn} onClick={() => go(active + 1)}>
-                Siguiente <FaArrowRight />
+                {t({ es: 'Siguiente', en: 'Next' })} <FaArrowRight />
               </button>
             </div>
           </div>

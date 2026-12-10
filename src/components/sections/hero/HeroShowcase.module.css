@@ -460,34 +460,56 @@
 .phoneShot {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
+  overflow: hidden;
+  background: #0b0d12;
   opacity: 0;
-  transform: translateX(10%) scale(1.06);
+  transform: translateX(8%) scale(1.04);
   transition:
     opacity 0.7s ease,
     transform 1s var(--ease-fly);
 }
 
+/* Blurred copy fills any space the whole image leaves free */
+.shot::before,
+.phoneShot::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background: var(--img) center / cover no-repeat;
+  filter: blur(18px) brightness(0.45) saturate(1.2);
+}
+
+/* The real screen, always shown whole (never cropped) */
+.shot img,
+.phoneShot img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
 .shotActive {
   opacity: 1;
   transform: none;
-  animation: pan 2.6s ease-in-out both;
+}
+
+.shotActive img {
+  animation: settle 3s ease-out both;
 }
 
 .shotPrev {
   opacity: 0;
-  transform: translateX(-10%) scale(0.96);
+  transform: translateX(-8%) scale(0.97);
 }
 
-@keyframes pan {
+@keyframes settle {
   from {
-    object-position: 50% 0%;
+    transform: scale(1.035);
   }
   to {
-    object-position: 50% 30%;
+    transform: scale(1);
   }
 }
 
@@ -577,6 +599,16 @@
   border-radius: 12% / 5.6%;
   overflow: hidden;
   background: #0f1117;
+}
+
+/* Projects without a phone screen send the phone off stage */
+.stage[data-phase='devices'] .phone.phoneAway {
+  transform: perspective(1600px) translate3d(40%, 18%, -260px) rotateY(-38deg) rotateZ(8deg);
+  opacity: 0;
+  animation: none;
+  transition:
+    transform 0.8s var(--ease-fly),
+    opacity 0.5s ease;
 }
 
 /* Caption */

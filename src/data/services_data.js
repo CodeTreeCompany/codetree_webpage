@@ -198,3 +198,169 @@ export const SERVICES = [
 
 // Shown on the home page
 export const FEATURED_IDS = [1, 3, 9];
+
+// ---------- English copy, merged over SERVICES by id (see localizeServices) ----------
+const EN = {
+  1: {
+    title: 'Software Development',
+    problem: 'Your processes live in spreadsheets and systems that do not talk to each other.',
+    description: 'We build custom solutions tailored to the specific needs of your business.',
+    fullDescription: 'Our team of expert developers builds robust, scalable and secure web and desktop applications. We use modern technologies such as React, Node.js, Python and Java to deliver solutions that move your business forward.',
+    features: ['Custom software', 'Scalable architecture', 'Modern technologies', 'Continuous integration', 'Automated testing', 'Complete documentation'],
+    roadmap: [
+      ['Requirements analysis', 'We identify the specific needs of your business'],
+      ['Architecture design', 'We plan the technical structure of the system'],
+      ['Iterative development', 'We build the software in weekly sprints'],
+      ['Testing and QA', 'We make sure the product meets quality standards'],
+      ['Deployment and support', 'We launch and maintain the system'],
+    ],
+  },
+  2: {
+    title: 'IoT (Internet of Things)',
+    problem: 'You do not know what is happening with your equipment or stock until it is too late.',
+    description: 'We connect devices and sensors to create smart, automated solutions.',
+    fullDescription: 'We build IoT solutions that connect physical devices with digital systems. From environmental monitoring to industrial automation, we create smart ecosystems that collect, process and act on data in real time.',
+    features: ['Sensors and actuators', 'MQTT connectivity', 'Real-time dashboards', 'Automated alerts', 'Scalability', 'Data security'],
+    roadmap: [
+      ['Sensor definition', 'We choose the right sensors and actuators'],
+      ['Hardware prototype', 'We build the physical prototype'],
+      ['Firmware and connectivity', 'We program the devices and their communication'],
+      ['IoT platform', 'We set up the cloud to manage the data'],
+      ['Dashboard and monitoring', 'We create interfaces to visualise it'],
+    ],
+  },
+  3: {
+    title: 'Automation and AI',
+    problem: 'Your team loses hours on repetitive tasks a machine could do in seconds.',
+    description: 'Streamline your processes with smart solutions that cut costs and raise efficiency.',
+    fullDescription: 'We implement robotic process automation and artificial-intelligence solutions that learn and adapt to your business. From chatbots to forecasting systems, we turn data into smart decisions.',
+    features: ['RPA automation', 'Smart chatbots', 'Predictive analytics', 'Machine learning', 'Natural language processing', 'Computer vision'],
+    roadmap: [
+      ['Process analysis', 'We find the processes that can be automated'],
+      ['Flow design', 'We design the automation logic'],
+      ['Model training', 'We train the AI models'],
+      ['Implementation', 'We deploy the solutions'],
+      ['Monitoring and improvement', 'We keep optimising'],
+    ],
+  },
+  4: {
+    title: 'SaaS Solutions',
+    problem: 'You pay for licences of tools that do not fit the way you work.',
+    description: 'Scalable cloud platforms that grow with your company.',
+    fullDescription: 'We build SaaS products with multi-tenant architecture, built-in billing and automatic scaling. Your customers sign in from anywhere with full security and availability.',
+    features: ['Multi-tenant', 'Built-in billing', 'High availability', 'Automatic backups', 'RESTful API', '24/7 monitoring'],
+    roadmap: [
+      ['Product definition', 'We define the core features'],
+      ['Cloud architecture', 'We design the infrastructure'],
+      ['MVP development', 'We build the first version'],
+      ['Payments integration', 'We set up the billing system'],
+      ['Launch and scaling', 'We launch and scale the product'],
+    ],
+  },
+  5: {
+    title: 'Cybersecurity',
+    problem: 'An attack or a data leak could stop your business and hurt your reputation.',
+    description: 'We protect your infrastructure and data with advanced security solutions.',
+    fullDescription: 'We run security audits, penetration tests, data encryption and continuous monitoring, and we make sure you comply with regulations to protect your most valuable asset: information.',
+    features: ['Security audit', 'Penetration testing', 'Data encryption', '24/7 monitoring', 'Regulatory compliance', 'Incident response'],
+    roadmap: [
+      ['Initial assessment', 'We analyse vulnerabilities'],
+      ['Security plan', 'We design the protection strategy'],
+      ['Implementation', 'We put the security measures in place'],
+      ['Training', 'We train your staff'],
+      ['Continuous monitoring', 'Ongoing monitoring and improvement'],
+    ],
+  },
+  6: {
+    title: 'Mobile Apps',
+    problem: 'Your customers look for you on their phones and cannot find you.',
+    description: 'Native and hybrid apps for iOS and Android with outstanding experiences.',
+    fullDescription: 'We build mobile apps with React Native, Flutter or native development, depending on your needs. From e-commerce to business apps, we deliver smooth, fast and attractive experiences.',
+    features: ['iOS and Android', 'Professional UI/UX', 'Push notifications', 'Offline first', 'Built-in analytics', 'OTA updates'],
+    roadmap: [
+      ['Feature definition', 'We define the key features'],
+      ['UI/UX design', 'We design the user experience'],
+      ['Development', 'We build the app'],
+      ['Device testing', 'We test on many devices'],
+      ['Publishing', 'We publish it in the stores'],
+    ],
+  },
+  7: {
+    title: 'Digital Transformation',
+    problem: 'Your competitors are already digital and your business still runs on paper.',
+    description: 'We guide your company through its digital transformation with expert consulting.',
+    fullDescription: 'We analyse your current processes, find opportunities to improve and design a roadmap for your digital transformation. We train your team and stay with you every step of the way.',
+    features: ['Strategic consulting', 'Process digitalisation', 'Training', 'Ongoing support', 'Change management', 'Success metrics'],
+    roadmap: [
+      ['Digital diagnosis', 'We analyse where you are today'],
+      ['Digital strategy', 'We design the roadmap'],
+      ['Pilot projects', 'We run pilot projects'],
+      ['Scaling', 'We scale the solutions that work'],
+      ['Continuous optimisation', 'We keep improving'],
+    ],
+  },
+  8: {
+    title: 'DevOps',
+    problem: 'Every update is a risk and downtime costs you sales.',
+    description: 'We automate server delivery and maintenance with world-class DevOps practices.',
+    fullDescription: 'We set up CI/CD pipelines, Docker containers, Kubernetes orchestration and continuous monitoring. We optimise your cloud infrastructure for high availability and zero-downtime deployments.',
+    features: ['CI/CD pipelines', 'Docker containers', 'Kubernetes', 'Continuous monitoring', 'Infrastructure as code', 'Log management'],
+    roadmap: [
+      ['Infrastructure assessment', 'We analyse your current infrastructure'],
+      ['DevOps design', 'We design the DevOps strategy'],
+      ['CI/CD implementation', 'We configure the pipelines'],
+      ['Containerisation', 'We move to containers'],
+      ['Monitoring and optimisation', 'We keep optimising'],
+    ],
+  },
+  9: {
+    title: 'Data Analysis',
+    problem: 'You have data everywhere, yet you decide blindly.',
+    description: 'We turn your data into actionable insights with interactive dashboards and rich visualisations.',
+    fullDescription: 'We build custom dashboards, ETL pipelines, predictive analysis with machine learning and automated reporting. Turn complex data into strategic decisions with clear visualisations.',
+    features: ['Interactive dashboards', 'ETL pipelines', 'Predictive analytics', 'Automated reporting', 'Big Data', 'Data warehousing'],
+    roadmap: [
+      ['Data audit', 'We analyse your data sources'],
+      ['Dashboard design', 'We design the visualisations'],
+      ['ETL implementation', 'We build the pipelines'],
+      ['Predictive modelling', 'We create ML models'],
+      ['Final dashboard', 'We deliver complete dashboards'],
+    ],
+  },
+  10: {
+    title: 'Accounting Software',
+    problem: 'Closing the month takes days and invoice mistakes cost you money.',
+    description: 'Robust accounting systems that comply with current tax regulations.',
+    fullDescription: 'We build custom accounting software with e-invoicing, ledgers, bank reconciliation, tax reports and inventory management modules, compliant with each country’s tax rules.',
+    features: ['E-invoicing', 'Accounting ledgers', 'Bank reconciliation', 'Tax reports', 'Inventory management', 'Tax compliance'],
+    roadmap: [
+      ['Regulatory analysis', 'We analyse the tax requirements'],
+      ['System design', 'We design the accounting architecture'],
+      ['Module development', 'We build the specific modules'],
+      ['Tax validation', 'We validate against regulations'],
+      ['Implementation', 'We go live in production'],
+    ],
+  },
+};
+
+const enDuration = (d) =>
+  d === 'Continuo' ? 'Ongoing' : d.replace(/semanas/, 'weeks').replace(/semana/, 'week');
+
+// Returns SERVICES in the given language (Spanish is the source)
+export const localizeServices = (lang) =>
+  lang !== 'en'
+    ? SERVICES
+    : SERVICES.map((s) => {
+        const en = EN[s.id];
+        if (!en) return s;
+        return {
+          ...s,
+          ...en,
+          roadmap: s.roadmap.map((r, i) => ({
+            ...r,
+            phase: en.roadmap[i]?.[0] ?? r.phase,
+            description: en.roadmap[i]?.[1] ?? r.description,
+            duration: enDuration(r.duration),
+          })),
+        };
+      });

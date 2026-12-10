@@ -4,8 +4,10 @@ import styles from './AboutUs.module.css';
 import FloatingShapes from '../../common/shapes/FloatingShapes';
 import MissionVision from './MissionVision';
 import OurValues from './OurValues';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const AboutUs = () => {
+  const { t } = useLang();
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -36,15 +38,18 @@ const AboutUs = () => {
       <div className={styles.container}>
         {/* Slogan */}
         <div className={`${styles.slogan} ${isVisible ? styles.animateIn : ''}`}>
-          <span className={styles.sloganText}>"Sembramos software, cosechamos éxito."</span>
+          <span className={styles.sloganText}>
+            {t({ es: '"Sembramos software, cosechamos éxito."', en: '"We plant software, we harvest success."' })}
+          </span>
         </div>
 
         {/* Description */}
         <div className={`${styles.description} ${isVisible ? styles.animateIn : ''}`}>
           <p>
-            Empresa tecnológica especializada en el desarrollo de software personalizado, 
-            automatización e inteligencia artificial, que genera soluciones innovadoras, 
-            confiables y escalables.
+            {t({
+              es: 'Empresa tecnológica especializada en el desarrollo de software personalizado, automatización e inteligencia artificial, que genera soluciones innovadoras, confiables y escalables.',
+              en: 'A technology company specialised in custom software development, automation and artificial intelligence, creating innovative, reliable and scalable solutions.',
+            })}
           </p>
         </div>
 

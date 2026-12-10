@@ -6,18 +6,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaExclamationTriangle, FaCheckCircle } from 'react-icons/fa';
-import { SERVICES, FEATURED_IDS } from '../../../data/services_data';
+import { localizeServices, FEATURED_IDS } from '../../../data/services_data';
 import styles from './Services.module.css';
+import { useLang } from '../../../i18n/LanguageContext';
 
 const STEP_MS = 5600;
 
 const EXTRA = {
-  1: { screen: 'code', tags: ['Diseño', 'Desarrollo', 'Pruebas', 'Soporte'] },
-  3: { screen: 'flow', tags: ['Chatbots', 'RPA', 'Predicción', 'Flujos'] },
-  9: { screen: 'data', tags: ['Dashboards', 'ETL', 'KPIs', 'Reportes'] },
+  1: { screen: 'code', tags: { es: ['Diseño', 'Desarrollo', 'Pruebas', 'Soporte'], en: ['Design', 'Development', 'Testing', 'Support'] } },
+  3: { screen: 'flow', tags: { es: ['Chatbots', 'RPA', 'Predicción', 'Flujos'], en: ['Chatbots', 'RPA', 'Forecasting', 'Workflows'] } },
+  9: { screen: 'data', tags: { es: ['Dashboards', 'ETL', 'KPIs', 'Reportes'], en: ['Dashboards', 'ETL', 'KPIs', 'Reports'] } },
 };
 
-const FEATURED = FEATURED_IDS.map((id) => ({ ...SERVICES.find((s) => s.id === id), ...EXTRA[id] }));
+const getFeatured = (lang) => {
+  const list = localizeServices(lang);
+  return FEATURED_IDS.map((id) => ({ ...list.find((s) => s.id === id), ...EXTRA[id], tags: EXTRA[id].tags[lang] || EXTRA[id].tags.es }));
+};
 
 // Pixel grid on the tablet: shapes and a pseudo-random twinkle delay per cell
 const CELLS = Array.from({ length: 70 }, (_, i) => ({
@@ -77,6 +81,8 @@ const PhoneScreen = ({ type }) => {
 };
 
 const Services = () => {
+  const { t, lang } = useLang();
+  const FEATURED = getFeatured(lang);
   const ref = useRef(null);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
@@ -92,7 +98,7 @@ const Services = () => {
   // Endless loop through the featured services
   useEffect(() => {
     if (!inView) return undefined;
-    const id = setTimeout(() => setActive((a) => (a + 1) % FEATURED.length), STEP_MS);
+    const id = setTimeout(() => setActive((a) => (a + 1) % FEATURED_IDS.length), STEP_MS);
     return () => clearTimeout(id);
   }, [active, inView]);
 
@@ -108,17 +114,18 @@ const Services = () => {
     >
       <div className={styles.inner}>
         <div className={styles.top}>
-          <span className={styles.badge}>Nuestros Servicios</span>
+          <span className={styles.badge}>{t({ es: 'Nuestros Servicios', en: 'Our Services' })}</span>
           <p className={styles.lead}>
-            Somos el equipo de tecnología de tu negocio: <strong>detectamos el problema</strong> y lo resolvemos con
-            software a la medida.
+            {t({ es: 'Somos el equipo de tecnología de tu negocio: ', en: 'We are your business’s technology team: ' })}
+            <strong>{t({ es: 'detectamos el problema', en: 'we find the problem' })}</strong>
+            {t({ es: ' y lo resolvemos con software a la medida.', en: ' and solve it with custom software.' })}
           </p>
         </div>
 
         <div className={styles.main}>
           <div className={styles.stage} aria-hidden="true">
             <h2 className={styles.giant}>
-              <span>resolvemos</span>
+              <span>{t({ es: 'resolvemos', en: 'we solve' })}</span>
             </h2>
 
             <div className={styles.collage}>
@@ -152,14 +159,14 @@ const Services = () => {
               </div>
             </div>
 
-            {svc.tags.map((t, i) => (
+            {svc.tags.map((tag, i) => (
               <span
-                key={`${svc.id}-${t}`}
+                key={`${svc.id}-${tag}`}
                 className={styles.tag}
                 style={{ left: TAG_SPOTS[i].x, top: TAG_SPOTS[i].y, '--i': i }}
               >
                 <i />
-                {t}
+                {tag}
               </span>
             ))}
           </div>
@@ -193,7 +200,7 @@ const Services = () => {
             </ol>
 
             <Link to="/servicios" className={styles.cta}>
-              Ver los 10 servicios <FaArrowRight />
+              {t({ es: 'Ver los 10 servicios', en: 'See all 10 services' })} <FaArrowRight />
             </Link>
           </div>
         </div>

@@ -911,3 +911,41 @@
   color: var(--text-primary);
   line-height: 1.55;
 }
+
+/* ---------- "More projects" grid after the films ---------- */
+.more {
+  padding: 6rem 0 5rem;
+  background: var(--bg-primary);
+}
+
+.moreHead {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.moreKicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.moreTitle {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  color: var(--text-primary);
+}
+
+.featureList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.featureList strong {
+  color: var(--text-primary);
+}

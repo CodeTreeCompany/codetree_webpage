@@ -15,15 +15,15 @@ import {
 
 // The fruits are the business problems our software solves
 export const FRUITS = [
-  { label: 'Ventas online', Icon: FaShoppingCart, color: '#10B981' },
-  { label: 'Inventario', Icon: FaBoxes, color: '#F59E0B' },
-  { label: 'Reportes', Icon: FaChartLine, color: '#3B82F6' },
-  { label: 'Automatización', Icon: FaRobot, color: '#8B5CF6' },
-  { label: 'Facturación', Icon: FaFileInvoiceDollar, color: '#06B6D4' },
-  { label: 'Atención 24/7', Icon: FaHeadset, color: '#EC4899' },
-  { label: 'Reservas', Icon: FaCalendarCheck, color: '#14B8A6' },
-  { label: 'Seguridad', Icon: FaShieldAlt, color: '#EF4444' },
-  { label: 'App móvil', Icon: FaMobileAlt, color: '#22C55E' },
+  { label: { es: 'Ventas online', en: 'Online sales' }, Icon: FaShoppingCart, color: '#10B981' },
+  { label: { es: 'Inventario', en: 'Inventory' }, Icon: FaBoxes, color: '#F59E0B' },
+  { label: { es: 'Reportes', en: 'Reports' }, Icon: FaChartLine, color: '#3B82F6' },
+  { label: { es: 'Automatización', en: 'Automation' }, Icon: FaRobot, color: '#8B5CF6' },
+  { label: { es: 'Facturación', en: 'Invoicing' }, Icon: FaFileInvoiceDollar, color: '#06B6D4' },
+  { label: { es: 'Atención 24/7', en: '24/7 support' }, Icon: FaHeadset, color: '#EC4899' },
+  { label: { es: 'Reservas', en: 'Bookings' }, Icon: FaCalendarCheck, color: '#14B8A6' },
+  { label: { es: 'Seguridad', en: 'Security' }, Icon: FaShieldAlt, color: '#EF4444' },
+  { label: { es: 'App móvil', en: 'Mobile app' }, Icon: FaMobileAlt, color: '#22C55E' },
 ];
 
 const LEAF_TONES = ['#3f7a34', '#4d8f3a', '#6aab4b', '#8cc463'];

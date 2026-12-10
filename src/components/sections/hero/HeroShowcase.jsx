@@ -10,6 +10,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { showcaseScreens } from '../../../data/showcase_data';
 import { buildTree, shade, FRUITS } from './treeModel';
+import { useLang } from '../../../i18n/LanguageContext';
 import styles from './HeroShowcase.module.css';
 
 const TREE = buildTree();
@@ -71,6 +72,7 @@ const FruitLayer = () =>
   );
 
 const Fruit = ({ n, fruit }) => {
+  const { t } = useLang();
   const { Icon } = fruit;
   const cx = n.ex;
   const cy = n.ey + 40;
@@ -84,7 +86,7 @@ const Fruit = ({ n, fruit }) => {
       <circle cx={cx} cy={cy} r="25" fill={`url(#fruit-${fruit.index})`} />
       <ellipse cx={cx - 8} cy={cy - 10} rx="8" ry="5" className={styles.fruitShine} transform={`rotate(-30 ${cx - 8} ${cy - 10})`} />
       <Icon x={cx - 12} y={cy - 12} width="24" height="24" className={styles.fruitIcon} />
-      <text x={cx} y={cy + 48} className={styles.fruitLabel}>{fruit.label}</text>
+      <text x={cx} y={cy + 48} className={styles.fruitLabel}>{t(fruit.label)}</text>
     </g>
   );
 };
@@ -132,15 +134,16 @@ const TIMELINE = [
   { phase: 'fruit', ms: 1700 },
   { phase: 'formed', ms: 2800 },
   { phase: 'disperse', ms: 1000 },
-  { phase: 'devices', ms: 10400 },
+  { phase: 'devices', ms: 15000 },
   { phase: 'devicesOut', ms: 900 },
 ];
 const GROWN = ['grow', 'bloom', 'fruit', 'formed'];
 const BLOOMED = ['bloom', 'fruit', 'formed'];
 const FRUITED = ['fruit', 'formed'];
-const SCREEN_MS = 2600;
+const SCREEN_MS = 3000;
 
 const HeroShowcase = () => {
+  const { t } = useLang();
   const stageRef = useRef(null);
   const [step, setStep] = useState(0);
   const [screen, setScreen] = useState(0);
@@ -216,7 +219,7 @@ const HeroShowcase = () => {
   };
 
   const active = showcaseScreens[screen];
-  const phoneIndex = phoneScreens.length ? screen % phoneScreens.length : 0;
+  const phoneIndex = phoneScreens.findIndex((s) => s.id === active.id);
 
   return (
     <div
@@ -228,7 +231,10 @@ const HeroShowcase = () => {
       data-fruited={FRUITED.includes(phase)}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      aria-label="Animación: crece el árbol de CodeTree y sus frutos son los problemas que resolvemos; luego se muestran nuestros proyectos en una laptop y un teléfono"
+      aria-label={t({
+        es: 'Animación: crece el árbol de CodeTree y sus frutos son los problemas que resolvemos; luego se muestran nuestros proyectos en una laptop y un teléfono',
+        en: 'Animation: the CodeTree tree grows and its fruits are the problems we solve; then our projects appear on a laptop and a phone',
+      })}
       role="img"
     >
       <div className={styles.camera}>
@@ -238,7 +244,7 @@ const HeroShowcase = () => {
             <svg viewBox="0 -30 600 630" className={styles.treeSvg}>
               <defs>
                 {FRUITS.map((fr, i) => (
-                  <radialGradient key={fr.label} id={`fruit-${i}`} cx="0.35" cy="0.3" r="0.75">
+                  <radialGradient key={fr.color} id={`fruit-${i}`} cx="0.35" cy="0.3" r="0.75">
                     <stop offset="0" stopColor={shade(fr.color, 0.55)} />
                     <stop offset="0.45" stopColor={fr.color} />
                     <stop offset="1" stopColor={shade(fr.color, -0.45)} />
@@ -284,7 +290,7 @@ const HeroShowcase = () => {
               </span>
             ))}
           </div>
-          <p className={styles.tagline}>Tus problemas, resueltos con software</p>
+          <p className={styles.tagline}>{t({ es: 'Tus problemas, resueltos con software', en: 'Your problems, solved with software' })}</p>
         </div>
 
         {/* ---------- Act 2: devices with real project screens ---------- */}
@@ -295,20 +301,19 @@ const HeroShowcase = () => {
               <div className={styles.screen}>
                 <div className={styles.browserBar}>
                   <span /><span /><span />
-                  <em key={active.id}>{active.url}</em>
+                  <em key={active.id}>{t(active.url)}</em>
                 </div>
                 <div className={styles.screenStack}>
                   {showcaseScreens.map((s, i) => (
-                    <img
+                    <div
                       key={s.id}
-                      src={s.desktop}
-                      alt=""
                       className={`${styles.shot} ${i === screen ? styles.shotActive : ''} ${
                         i === (screen - 1 + showcaseScreens.length) % showcaseScreens.length ? styles.shotPrev : ''
                       }`}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                      style={{ '--img': `url("${s.desktop}")` }}
+                    >
+                      <img src={s.desktop} alt="" loading="lazy" decoding="async" />
+                    </div>
                   ))}
                   <div className={styles.glare} />
                 </div>
@@ -321,19 +326,18 @@ const HeroShowcase = () => {
           </div>
 
           {phoneScreens.length > 0 && (
-            <div className={styles.phone}>
+            <div className={`${styles.phone} ${phoneIndex < 0 ? styles.phoneAway : ''}`}>
               <div className={styles.phoneBody}>
                 <div className={styles.island} />
                 <div className={styles.phoneScreen}>
                   {phoneScreens.map((s, i) => (
-                    <img
+                    <div
                       key={s.id}
-                      src={s.mobile}
-                      alt=""
                       className={`${styles.phoneShot} ${i === phoneIndex ? styles.shotActive : ''}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                      style={{ '--img': `url("${s.mobile}")` }}
+                    >
+                      <img src={s.mobile} alt="" loading="lazy" decoding="async" />
+                    </div>
                   ))}
                   <div className={styles.glare} />
                 </div>
@@ -343,7 +347,7 @@ const HeroShowcase = () => {
 
           <div className={styles.caption} key={active.id}>
             <strong>{active.name}</strong>
-            <span>{active.tag}</span>
+            <span>{t(active.tag)}</span>
           </div>
         </div>
       </div>

@@ -3,9 +3,11 @@ import Button from '../../common/button/Button';
 import Modal from '../../common/ui/Modal';
 import ContactForm from '../contact/ContactForm';
 import HeroShowcase from './HeroShowcase';
+import { useLang } from '../../../i18n/LanguageContext';
 import styles from './Hero.module.css';
 
 const Hero = () => {
+  const { t } = useLang();
   const [isVisible, setIsVisible] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
@@ -53,38 +55,40 @@ const Hero = () => {
           <div className={`${styles.heroContent} ${isVisible ? styles.animateIn : ''}`}>
             
             <h1 className={styles.title}>
-              Transformamos tus ideas en 
-              <span className={`${styles.gradientText} gradient-flow`}> soluciones tecnológicas</span>
+              {t({ es: 'Transformamos tus ideas en', en: 'We turn your ideas into' })}
+              <span className={`${styles.gradientText} gradient-flow`}> {t({ es: 'soluciones tecnológicas', en: 'technology solutions' })}</span>
             </h1>
             
             <p className={styles.description}>
-              En CodeTree desarrollamos software a medida, aplicaciones web y móviles 
-              con las últimas tecnologías. Impulsamos tu negocio hacia la transformación digital.
+              {t({
+                es: 'En CodeTree desarrollamos software a medida, aplicaciones web y móviles con las últimas tecnologías. Impulsamos tu negocio hacia la transformación digital.',
+                en: 'At CodeTree we build custom software and web and mobile apps with modern technology. We move your business forward into the digital world.',
+              })}
             </p>
             
             <div className={styles.ctaButtons}>
               <Button variant="primary" size="lg" onClick={openContactModal}>
-                Comenzar Proyecto
+                {t({ es: 'Comenzar Proyecto', en: 'Start a Project' })}
               </Button>
               <Button variant="outline" size="lg" onClick={handleViewServices}>
-                Ver Servicios
+                {t({ es: 'Ver Servicios', en: 'View Services' })}
               </Button>
             </div>
             
             <div className={styles.stats}>
               <div className={styles.statItem}>
                 <span className={styles.statNumber}>50+</span>
-                <span className={styles.statLabel}>Proyectos Exitosos</span>
+                <span className={styles.statLabel}>{t({ es: 'Proyectos Exitosos', en: 'Successful Projects' })}</span>
               </div>
               <div className={styles.statDivider}></div>
               <div className={styles.statItem}>
                 <span className={styles.statNumber}>30+</span>
-                <span className={styles.statLabel}>Clientes Satisfechos</span>
+                <span className={styles.statLabel}>{t({ es: 'Clientes Satisfechos', en: 'Happy Clients' })}</span>
               </div>
               <div className={styles.statDivider}></div>
               <div className={styles.statItem}>
                 <span className={styles.statNumber}>5+</span>
-                <span className={styles.statLabel}>Años de Experiencia</span>
+                <span className={styles.statLabel}>{t({ es: 'Años de Experiencia', en: 'Years of Experience' })}</span>
               </div>
             </div>
           </div>
@@ -99,7 +103,7 @@ const Hero = () => {
       </section>
 
       {/* Contact Modal */}
-      <Modal isOpen={isContactModalOpen} onClose={closeContactModal} title="Contáctanos">
+      <Modal isOpen={isContactModalOpen} onClose={closeContactModal} title={t({ es: 'Contáctanos', en: 'Contact us' })}>
         <ContactForm isModal={true} onSuccess={closeContactModal} />
       </Modal>
     </>
