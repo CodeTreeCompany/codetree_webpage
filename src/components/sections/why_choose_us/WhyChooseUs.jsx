@@ -20,6 +20,7 @@ import Modal from '../../common/ui/Modal';
 import ContactForm from '../contact/ContactForm';
 import FloatingShapes from '../../common/shapes/FloatingShapes';
 import WhyScene from './WhyScene';
+import ComparisonDuel from './ComparisonDuel';
 
 const AUTO_MS = 5200; // time on each step while the visitor isn't interacting
 
@@ -30,18 +31,22 @@ const WhyChooseUs = () => {
 
   const advantages = {
     technology: {
+      problem: "Software lento, difícil de mantener y que no crece con tu negocio.",
+      solution: "Lo construimos con arquitecturas modernas y escalables, listas para crecer contigo.",
       title: "Tecnología de Vanguardia",
       icon: FaCode,
       color: "#10B981",
       points: [
         "Arquitecturas modernas y escalables (Microservicios, Serverless)",
-        "Tecnologías actualizadas (React, Node.js, Python, Go)",
+        "Tecnologías actualizadas (React, React Native, TypeScript, Astro, Node.js, Python, Go, Rust)",
         "Prácticas DevOps y CI/CD automatizados",
-        "Infraestructura cloud-native (AWS, Azure, GCP)",
+        "Infraestructura cloud-native con Docker (AWS, Azure, GCP)",
         "Seguridad implementada desde el diseño (DevSecOps)"
       ]
     },
     process: {
+      problem: "Proyectos que se alargan meses sin resultados visibles.",
+      solution: "Entregas semanales demostrables: ves y pruebas el avance cada semana.",
       title: "Metodología Probada",
       icon: FaChartLine,
       color: "#2563EB",
@@ -54,6 +59,8 @@ const WhyChooseUs = () => {
       ]
     },
     support: {
+      problem: "Te entregan el sistema y desaparecen cuando algo falla.",
+      solution: "Te acompañamos después del lanzamiento con SLA claros y soporte 24/7.",
       title: "Soporte y Confianza",
       icon: FaHeadset,
       color: "#7C3AED",
@@ -66,6 +73,8 @@ const WhyChooseUs = () => {
       ]
     },
     team: {
+      problem: "Un solo desarrollador que no cubre todo lo que tu proyecto necesita.",
+      solution: "Un equipo completo de desarrollo, QA, UX y DevOps dedicado a tu proyecto.",
       title: "Equipo Especializado",
       icon: FaUsers,
       color: "#F59E0B",
@@ -78,6 +87,8 @@ const WhyChooseUs = () => {
       ]
     },
     value: {
+      problem: "Costos ocultos y presupuestos que se disparan a mitad del proyecto.",
+      solution: "Precios claros, pagos flexibles y retorno medible desde las primeras entregas.",
       title: "Valor por tu Inversión",
       icon: FaTrophy,
       color: "#EC4899",
@@ -90,6 +101,8 @@ const WhyChooseUs = () => {
       ]
     },
     innovation: {
+      problem: "Procesos manuales que consumen el tiempo de tu equipo.",
+      solution: "Automatizamos con IA para que tu equipo se enfoque en lo importante.",
       title: "Innovación Constante",
       icon: FaLightbulb,
       color: "#06B6D4",
@@ -103,52 +116,67 @@ const WhyChooseUs = () => {
     }
   };
 
+  // Each aspect starts from a real client problem, then how we fix it
   const comparisons = [
     {
       aspect: "Tecnologías utilizadas",
-      codetree: "Modernas y actualizadas (React, Node, Python, Go)",
-      others: "Tecnologías obsoletas o desactualizadas"
+      problem: "Tu sistema quedó obsoleto y nadie quiere (ni puede) mantenerlo.",
+      codetree: "Tecnologías modernas y probadas: React, React Native, TypeScript, Astro, Node.js, Python, Go, Rust y Docker.",
+      others: "Tecnologías obsoletas que encarecen cada cambio.",
+      tags: ["React", "React Native", "TypeScript", "Astro", "Rust", "Docker"],
     },
     {
       aspect: "Metodología de trabajo",
-      codetree: "Ágil con entregas semanales demostrables",
-      others: "Cascada o ágil sin entregas regulares"
+      problem: "Pagas meses de desarrollo sin ver avances reales.",
+      codetree: "Entregas semanales demostrables: pruebas el avance cada semana.",
+      others: "Meses sin entregas y sorpresas al final.",
+      tags: ["Scrum", "Demos semanales", "Entregas continuas"],
     },
     {
       aspect: "Calidad de código",
-      codetree: "Pruebas automatizadas + revisiones de código",
-      others: "Testing mínimo o nulo"
+      problem: "Cada actualización rompe algo que antes funcionaba.",
+      codetree: "Pruebas automatizadas y revisiones de código en cada cambio.",
+      others: "Testing mínimo o nulo; los errores llegan a tus clientes.",
+      tags: ["Tests E2E", "Code review", "CI/CD"],
     },
     {
       aspect: "Documentación",
-      codetree: "Completa y actualizada (técnica + funcional)",
-      others: "Inexistente o desactualizada"
+      problem: "Si el desarrollador se va, nadie entiende el sistema.",
+      codetree: "Documentación técnica y funcional completa, siempre al día.",
+      others: "Inexistente o desactualizada.",
+      tags: ["Técnica", "Funcional", "Siempre al día"],
     },
     {
       aspect: "Soporte post-entrega",
-      codetree: "Acompañamiento garantizado + SLA claro",
-      others: "Soporte limitado o nulo"
+      problem: "Después de la entrega, nadie responde cuando algo falla.",
+      codetree: "Acompañamiento garantizado con SLA claro y soporte 24/7.",
+      others: "Soporte limitado o nulo después de cobrar.",
+      tags: ["SLA claro", "24/7", "Capacitación"],
     },
     {
       aspect: "Seguridad",
-      codetree: "DevSecOps + auditorías regulares",
-      others: "Seguridad como añadido, no como base"
+      problem: "Tus datos y los de tus clientes están expuestos.",
+      codetree: "DevSecOps, cifrado y auditorías regulares desde el diseño.",
+      others: "La seguridad se agrega al final, si se agrega.",
+      tags: ["DevSecOps", "Auditorías", "Cifrado"],
     },
     {
       aspect: "Escalabilidad",
-      codetree: "Arquitectura cloud-native desde el inicio",
-      others: "Escalamiento reactivo y costoso"
+      problem: "El sistema se cae justo cuando tu negocio crece.",
+      codetree: "Arquitectura cloud-native con Docker que escala sola.",
+      others: "Escalar es lento, costoso y reactivo.",
+      tags: ["Cloud-native", "Docker", "Auto-escalado"],
     },
     {
       aspect: "Plazos de entrega",
-      codetree: "Cumplimiento garantizado con buffer realista",
-      others: "Plazos irreales y entregas tardías"
-    }
+      problem: "Las fechas de entrega se mueven una y otra vez.",
+      codetree: "Hitos claros con un margen realista que sí se cumple.",
+      others: "Plazos irreales y entregas tardías.",
+      tags: ["Hitos claros", "Buffer realista", "Sin sorpresas"],
+    },
   ];
 
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const lastInteraction = useRef(0);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -171,23 +199,20 @@ const WhyChooseUs = () => {
     typeof window !== 'undefined' &&
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const autoPlaying = inView && !paused && !reduceMotion;
+  const autoPlaying = inView && !reduceMotion;
 
-  // Climb the staircase automatically; a click holds the chosen step for a while
+  // Endless loop: every step schedules the next one and the last wraps to the
+  // first. A click just restarts the countdown from the chosen step.
   useEffect(() => {
     if (!autoPlaying) return undefined;
     const id = setTimeout(() => {
-      if (Date.now() - lastInteraction.current < 12000) return;
       setActiveTab(keys[(activeIndex + 1) % keys.length]);
     }, AUTO_MS);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlaying, activeIndex]);
 
-  const selectTab = (key) => {
-    lastInteraction.current = Date.now();
-    setActiveTab(key);
-  };
+  const selectTab = (key) => setActiveTab(key);
 
   const openContactModal = () => {
         setIsContactModalOpen(true);
@@ -212,17 +237,11 @@ const WhyChooseUs = () => {
             Marcamos la <span className={styles.gradientText}>diferencia</span>
           </h2>
           <p className={styles.subtitle}>
-            No solo desarrollamos software, creamos soluciones que impulsan tu negocio al siguiente nivel
+            Identificamos los problemas que frenan tu negocio y los resolvemos con software que funciona
           </p>
         </div>
 
-        <div
-          className={styles.showcase}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
-        >
+        <div className={styles.showcase}>
         <div className={styles.showcaseText}>
         {/* Advantages Tabs */}
         <div className={`${styles.tabsContainer} ${isVisible ? styles.animateIn : ''}`}>
@@ -256,6 +275,17 @@ const WhyChooseUs = () => {
             </div>
             <h3>{currentAdvantage.title}</h3>
           </div>
+          <div className={styles.problemFix}>
+            <div className={styles.pfProblem}>
+              <span className={styles.pfKicker}>El problema</span>
+              <p>{currentAdvantage.problem}</p>
+            </div>
+            <span className={styles.pfArrow} style={{ color: currentAdvantage.color }} aria-hidden="true">→</span>
+            <div className={styles.pfFix} style={{ '--fix-c': currentAdvantage.color }}>
+              <span className={styles.pfKicker}>Cómo lo resolvemos</span>
+              <p>{currentAdvantage.solution}</p>
+            </div>
+          </div>
           <div className={styles.advantagePoints}>
             {currentAdvantage.points.map((point, idx) => (
               <div key={idx} className={styles.advantagePoint} style={{ '--d': `${idx * 70}ms` }}>
@@ -273,36 +303,8 @@ const WhyChooseUs = () => {
         </div>
         </div>
 
-        {/* Comparison Table */}
-        <div className={`${styles.comparisonSection} ${isVisible ? styles.animateIn : ''}`}>
-          <h3 className={styles.comparisonTitle}>
-            <FaChartLine className={styles.comparisonIcon} />
-            CodeTree vs. Otras opciones
-          </h3>
-          <div className={styles.comparisonTable}>
-            <div className={styles.tableHeader}>
-              <div className={styles.tableAspect}>Aspecto</div>
-              <div className={styles.tableCodeTree}>
-                <span className={styles.codeTreeBadge}>CodeTree</span>
-              </div>
-              <div className={styles.tableOthers}>
-                <span className={styles.othersBadge}>Otras opciones</span>
-              </div>
-            </div>
-            {comparisons.map((item, idx) => (
-              <div key={idx} className={styles.tableRow}>
-                <div className={styles.tableAspect}>{item.aspect}</div>
-                <div className={styles.tableCodeTree}>
-                  <FaCheckCircle className={styles.checkIconGreen} />
-                  <span>{item.codetree}</span>
-                </div>
-                <div className={styles.tableOthers}>
-                  <span className={styles.othersText}>{item.others}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Comparison: animated duel + full table */}
+        <ComparisonDuel comparisons={comparisons} />
 
         {/* Stats Section */}
         <div className={`${styles.statsSection} ${isVisible ? styles.animateIn : ''}`}>

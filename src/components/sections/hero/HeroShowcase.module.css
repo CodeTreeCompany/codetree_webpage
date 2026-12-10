@@ -1,6 +1,7 @@
 /* src/components/sections/hero/HeroShowcase.module.css
-   Phase is set on .stage[data-phase]: scatter -> float -> assemble -> formed ->
-   disperse -> devices -> devicesOut -> (loop). Sizes use container query units
+   Phase is set on .stage[data-phase]: seed -> grow -> bloom -> fruit -> formed ->
+   disperse -> devices -> devicesOut -> (loop); data-grown/bloomed/fruited flags
+   group the tree phases. Sizes use container query units
    (cqw = 1% of the stage width) so the whole scene scales as one piece. */
 
 .stage {
@@ -26,33 +27,239 @@
 }
 
 /* =========================================================
-   ACT 1 — pieces assemble into the CodeTree mark
+   ACT 1 — the CodeTree tree grows, blooms and bears tech fruit
    ========================================================= */
 .treeAct {
+  --bark: #6f4a2c;
+  --bark-light: #c79a6b;
+  --rock-hi: #f2f0ed;
+  --rock-mid: #d9d4ce;
+  --rock-low: #b5ada4;
+  --rock-side: #a39a90;
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateY(calc(-26deg + var(--px) * 14deg)) rotateX(calc(8deg + var(--py) * -10deg));
-  transition: transform 3.2s var(--ease-fly);
+  transform: rotateY(calc(-22deg + var(--px) * 14deg)) rotateX(calc(6deg + var(--py) * -10deg)) scale(0.94);
+  transition: transform 3.4s var(--ease-fly);
 }
 
-.stage[data-phase='assemble'] .treeAct,
-.stage[data-phase='formed'] .treeAct {
+@media (prefers-color-scheme: dark) {
+  .treeAct {
+    --bark: #9a6a3e;
+    --bark-light: #e3b98b;
+    --rock-hi: #9aa6b8;
+    --rock-mid: #6b7789;
+    --rock-low: #465163;
+    --rock-side: #3a4454;
+  }
+}
+
+.stage[data-phase='seed'] .treeAct {
+  transition: none;
+}
+
+.stage[data-grown='true'] .treeAct {
   transform: rotateY(calc(var(--px) * 14deg)) rotateX(calc(var(--py) * -10deg));
 }
 
 .treeBox {
   position: absolute;
-  left: 22%;
+  left: 19%;
   top: 0;
-  width: 56%;
-  aspect-ratio: 1;
-  transform-style: preserve-3d;
+  width: 62%;
+  aspect-ratio: 600 / 630;
 }
 
-/* Every piece and letter shares the same scatter -> assemble mechanics */
-.piece,
+.treeSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* stone block */
+.rockHi { stop-color: var(--rock-hi); }
+.rockMid { stop-color: var(--rock-mid); }
+.rockLow { stop-color: var(--rock-low); }
+.rockSide { fill: var(--rock-side); }
+
+.rockShadow {
+  fill: rgba(0, 0, 0, 0.28);
+  filter: blur(6px);
+}
+
+.rockCrack {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.18);
+  stroke-width: 1.5;
+}
+
+.root {
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.rock {
+  opacity: 0;
+  transform: translateY(16px);
+  transform-box: view-box;
+  transition: opacity 0.5s ease, transform 0.9s var(--ease-fly);
+}
+
+.stage[data-grown='true'] .rock {
+  opacity: 1;
+  transform: none;
+}
+
+/* branches: each segment draws itself, children wait for their parent */
+.bough {
+  transform-box: view-box;
+  animation: sway var(--t) ease-in-out infinite alternate;
+  animation-delay: calc(var(--d) * -0.9s);
+}
+
+@keyframes sway {
+  from { transform: rotate(calc(var(--a) * -1)); }
+  to { transform: rotate(var(--a)); }
+}
+
+.bark,
+.barkLight {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1.02;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.bark {
+  stroke: var(--bark);
+}
+
+.barkLight {
+  stroke: var(--bark-light);
+  mix-blend-mode: soft-light;
+}
+
+.stage[data-grown='true'] .bark,
+.stage[data-grown='true'] .barkLight {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.75s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--d) * 0.38s),
+    opacity 0.01s linear calc(var(--d) * 0.38s);
+}
+
+.stage[data-grown='true'] .barkLight {
+  opacity: 0.55;
+}
+
+/* leaves and blossoms pop open */
+.foliage {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+  transition: scale 0.25s ease;
+}
+
+.stage[data-bloomed='true'] .foliage {
+  scale: 1;
+  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) var(--ld);
+}
+
+.blossom {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+}
+
+/* tech fruits ripen and swing on their stems */
+.fruit {
+  transform-box: view-box;
+  scale: 0;
+  transition: scale 0.3s ease;
+}
+
+.stage[data-fruited='true'] .fruit {
+  scale: 1;
+  transition: scale 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--k) * 0.13s);
+  animation: swing 2.6s ease-in-out calc(var(--k) * -0.4s) infinite alternate;
+}
+
+@keyframes swing {
+  from { rotate: -7deg; }
+  to { rotate: 7deg; }
+}
+
+.stem {
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.fruitGlow {
+  fill: var(--c);
+  opacity: 0.45;
+  filter: blur(8px);
+}
+
+.fruitShine {
+  fill: rgba(255, 255, 255, 0.55);
+}
+
+.fruitIcon {
+  color: #fff;
+  opacity: 0.95;
+}
+
+.fruitLabel {
+  font-family: var(--font-primary);
+  font-size: 21px;
+  font-weight: 800;
+  text-anchor: middle;
+  fill: var(--text-primary);
+  stroke: var(--bg-primary);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* everything leaves: the tree fades back, the fruits fly toward the camera */
+.treeArt,
+.rock {
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.stage[data-phase='disperse'] .treeArt,
+.stage[data-phase='disperse'] .rock {
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+.stage[data-phase='disperse'] .fruit {
+  scale: 1.8;
+  translate: 0 -90px;
+  opacity: 0;
+  transition: scale 0.8s ease-in calc(var(--k) * 0.05s), translate 0.8s ease-in calc(var(--k) * 0.05s), opacity 0.7s ease calc(var(--k) * 0.05s);
+}
+
+.stage[data-phase='seed'] .treeArt,
+.stage[data-phase='seed'] .rock,
+.stage[data-phase='seed'] .fruit {
+  opacity: 0;
+  transition: none;
+}
+
+.stage[data-phase='seed'] .bark,
+.stage[data-phase='seed'] .barkLight,
+.stage[data-phase='seed'] .foliage {
+  transition: none;
+}
+
+/* Wordmark letters fly in from scattered 3D positions */
 .letter {
+  display: inline-block;
   transform: translate3d(var(--sx), var(--sy), var(--sz)) rotateX(var(--srx)) rotateY(var(--sry))
     rotateZ(var(--srz)) scale(0.85);
   opacity: 0;
@@ -61,184 +268,40 @@
     opacity 0.7s ease;
 }
 
-.piece {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-
-.stage[data-phase='scatter'] .piece,
-.stage[data-phase='scatter'] .letter {
+.stage[data-phase='seed'] .letter {
   transition: none;
 }
 
-.stage[data-phase='float'] .piece,
-.stage[data-phase='float'] .letter {
-  opacity: 0.9;
-  transition: opacity 0.9s ease calc(var(--i) * 0.04s);
-}
-
-.stage[data-phase='assemble'] .piece,
-.stage[data-phase='formed'] .piece {
+.stage[data-fruited='true'] .letter {
   transform: none;
   opacity: 1;
   transition:
-    transform 1.7s var(--ease-fly) calc(var(--i) * 0.11s),
-    opacity 0.6s ease calc(var(--i) * 0.11s);
+    transform 1.4s var(--ease-fly) calc(0.3s + (var(--i) - 8) * 0.07s),
+    opacity 0.5s ease calc(0.3s + (var(--i) - 8) * 0.07s);
 }
 
-.stage[data-phase='assemble'] .letter,
-.stage[data-phase='formed'] .letter {
-  transform: none;
-  opacity: 1;
-  transition:
-    transform 1.4s var(--ease-fly) calc(0.7s + (var(--i) - 8) * 0.07s),
-    opacity 0.5s ease calc(0.7s + (var(--i) - 8) * 0.07s);
-}
-
-.stage[data-phase='disperse'] .piece,
 .stage[data-phase='disperse'] .letter {
   transform: translate3d(calc(var(--sx) * 1.4), calc(var(--sy) * 1.4), calc(var(--sz) + 200px))
     rotateX(var(--srx)) rotateY(var(--sry)) rotateZ(var(--srz)) scale(1.2);
   opacity: 0;
   transition:
-    transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.3) calc(var(--i) * 0.02s),
-    opacity 0.7s ease calc(var(--i) * 0.02s);
+    transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.3) calc((var(--i) - 8) * 0.02s),
+    opacity 0.7s ease calc((var(--i) - 8) * 0.02s);
 }
 
-.pieceSvg,
-.pulseSvg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.branch {
-  stroke: #10b981;
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55));
-}
-
-.piece:nth-child(2) .branch,
-.piece:nth-child(3) .branch {
-  stroke: #3b82f6;
-  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.55));
-}
-
-.piece:nth-child(4) .branch,
-.piece:nth-child(5) .branch {
-  stroke: #8b5cf6;
-  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.55));
-}
-
-.piece:nth-child(8) .branch {
-  stroke-width: 3;
-  opacity: 0.6;
-}
-
-/* Leaves ride on their branch piece */
-.leaf {
-  --c-ui: color-mix(in srgb, var(--c) 72%, #000);
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6cqw;
-  transform: translate(-50%, -50%) translateZ(30px);
-}
-
-.leafIcon {
-  display: grid;
-  place-items: center;
-  width: clamp(28px, 6cqw, 72px);
-  aspect-ratio: 1;
-  border-radius: 24%;
-  background: var(--glass);
-  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
-  color: var(--c-ui);
-  font-size: clamp(13px, 2.8cqw, 32px);
-  box-shadow:
-    0 0 0 0.5cqw color-mix(in srgb, var(--c) 12%, transparent),
-    0 1.4cqw 3.6cqw -1cqw color-mix(in srgb, var(--c) 60%, transparent);
-  backdrop-filter: blur(10px);
-}
-
-.leafLabel {
-  padding: 0.15em 0.6em;
-  border-radius: 999px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  color: var(--text-primary);
-  font-size: clamp(9px, 1.45cqw, 16px);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Pulses/junctions only once formed */
-.pulseSvg {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  transform: translateZ(2px);
-}
-
-.stage[data-phase='formed'] .pulseSvg {
-  opacity: 1;
-}
-
-.pulse {
-  stroke: var(--c);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.08 1;
-  stroke-dashoffset: 0.08;
-  filter: drop-shadow(0 0 8px var(--c));
-  animation: pulseRun 1.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-  animation-delay: calc(var(--i) * 0.22s);
-}
-
-@keyframes pulseRun {
-  0% {
-    stroke-dashoffset: 0.08;
-  }
-  80%,
-  100% {
-    stroke-dashoffset: -1;
-  }
-}
-
-.junction {
-  fill: var(--bg-primary);
-  stroke: #10b981;
-  stroke-width: 3;
-}
-
-.seed {
-  fill: #10b981;
-  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.95));
-}
-
-/* Wordmark */
 .word {
   position: absolute;
   left: 0;
   right: 0;
-  top: 74%;
+  top: 84%;
   display: flex;
   justify-content: center;
   transform-style: preserve-3d;
-  font-size: clamp(30px, 8.6cqw, 120px);
+  font-size: clamp(32px, 8.4cqw, 124px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--text-primary);
-}
-
-.letter {
-  display: inline-block;
 }
 
 .letterAccent {
@@ -265,12 +328,12 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 89%;
+  top: 96%;
   margin: 0;
   text-align: center;
-  font-size: clamp(10px, 1.7cqw, 20px);
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: clamp(11px, 1.9cqw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
   opacity: 0;
@@ -290,7 +353,9 @@
 .deviceAct {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
+  /* flat on purpose: laptop and phone each get their own 3D space, so the
+     laptop can never slice through the phone; DOM order keeps the phone on top */
+  transform-style: flat;
   transform: rotateY(calc(var(--px) * 12deg)) rotateX(calc(var(--py) * -8deg));
   transition: transform 0.6s var(--ease-fly);
   pointer-events: none;
@@ -303,7 +368,7 @@
   width: 74%;
   transform-style: preserve-3d;
   transform-origin: 50% 100%;
-  transform: translate3d(-14%, 12%, -600px) rotateY(48deg) rotateX(22deg);
+  transform: perspective(1600px) translate3d(-14%, 12%, -600px) rotateY(48deg) rotateX(22deg);
   opacity: 0;
   transition:
     transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.3),
@@ -473,7 +538,8 @@
   bottom: 8%;
   width: 18.5%;
   transform-style: preserve-3d;
-  transform: translate3d(70%, 30%, -400px) rotateY(-60deg) rotateZ(12deg);
+  z-index: 2;
+  transform: perspective(1600px) translate3d(70%, 30%, -400px) rotateY(-60deg) rotateZ(12deg);
   opacity: 0;
   transition:
     transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.3),
@@ -544,7 +610,7 @@
 
 /* Devices on stage */
 .stage[data-phase='devices'] .laptop {
-  transform: rotateY(-14deg) rotateX(6deg);
+  transform: perspective(1600px) rotateY(-14deg) rotateX(6deg);
   opacity: 1;
   transition:
     transform 1.3s var(--ease-fly),
@@ -559,7 +625,7 @@
 }
 
 .stage[data-phase='devices'] .phone {
-  transform: translateZ(40px) rotateY(-16deg) rotateX(4deg) rotateZ(0deg);
+  transform: perspective(1600px) translateZ(40px) rotateY(-16deg) rotateX(4deg) rotateZ(0deg);
   opacity: 1;
   transition:
     transform 1.3s var(--ease-fly) 0.35s,
@@ -575,18 +641,18 @@
 
 /* Devices leave */
 .stage[data-phase='devicesOut'] .laptop {
-  transform: translate3d(-10%, -6%, -700px) rotateY(-55deg) rotateX(10deg);
+  transform: perspective(1600px) translate3d(-10%, -6%, -700px) rotateY(-55deg) rotateX(10deg);
   opacity: 0;
 }
 
 .stage[data-phase='devicesOut'] .phone {
-  transform: translate3d(60%, -10%, -500px) rotateY(40deg);
+  transform: perspective(1600px) translate3d(60%, -10%, -500px) rotateY(40deg);
   opacity: 0;
 }
 
-.stage[data-phase='scatter'] .laptop,
-.stage[data-phase='scatter'] .phone,
-.stage[data-phase='scatter'] .lid {
+.stage[data-phase='seed'] .laptop,
+.stage[data-phase='seed'] .phone,
+.stage[data-phase='seed'] .lid {
   transition: none;
 }
 
@@ -619,10 +685,6 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .leaf {
-    --c-ui: color-mix(in srgb, var(--c) 80%, #fff);
-  }
-
   .base {
     background: linear-gradient(180deg, #9ca3af, #4b5563 70%, #374151);
   }

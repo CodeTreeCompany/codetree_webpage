@@ -624,3 +624,90 @@
     transform: none;
   }
 }
+
+/* ---------- Problem -> solution strip in the advantage card ---------- */
+.problemFix {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  align-items: stretch;
+  margin-bottom: 1.25rem;
+}
+
+.pfProblem,
+.pfFix {
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border-color);
+}
+
+.pfProblem {
+  background: color-mix(in srgb, #f59e0b 8%, var(--bg-tertiary));
+  border-color: color-mix(in srgb, #f59e0b 35%, var(--border-color));
+}
+
+.pfFix {
+  background: color-mix(in srgb, var(--fix-c) 12%, var(--bg-tertiary));
+  border-color: color-mix(in srgb, var(--fix-c) 45%, var(--border-color));
+}
+
+.pfKicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pfProblem .pfKicker { color: #b45309; }
+
+.pfProblem p,
+.pfFix p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pfArrow {
+  align-self: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(4px); }
+}
+
+.showcase .advantageContent.animateIn .pfProblem {
+  animation: pointIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+
+.showcase .advantageContent.animateIn .pfFix {
+  animation: pointIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pfProblem .pfKicker { color: #fbbf24; }
+}
+
+@media (max-width: 640px) {
+  .problemFix {
+    grid-template-columns: 1fr;
+  }
+
+  .pfArrow {
+    justify-self: center;
+    transform: rotate(90deg);
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfArrow { animation: none; }
+}

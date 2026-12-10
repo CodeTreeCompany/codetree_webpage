@@ -1,0 +1,548 @@
+/* src/components/sections/about_us/OurValues.module.css
+   Dark "deep space" panel in both themes (as in the reference video).
+   --pc = active pillar color. */
+
+.panel {
+  --navy: #060a1c;
+  --navy-2: #0b1230;
+  --ink: #f1f5ff;
+  --ink-2: rgba(226, 232, 255, 0.72);
+  --line: rgba(148, 163, 255, 0.16);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 1rem 0 4rem;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-radius: 2rem;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-primary);
+  background:
+    radial-gradient(60% 70% at 78% 45%, color-mix(in srgb, var(--pc) 22%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 10% 100%, rgba(99, 102, 241, 0.18), transparent 70%),
+    linear-gradient(160deg, var(--navy-2), var(--navy));
+  box-shadow: 0 30px 80px -40px rgba(6, 10, 28, 0.7);
+  transition: background 1s ease;
+  isolation: isolate;
+}
+
+/* ---------- Copy column ---------- */
+.copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pc);
+  transition: color 0.6s ease;
+}
+
+.heading {
+  margin: 0.6rem 0 1.75rem;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+
+.tab {
+  padding: 0.75rem 0.4rem 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: 600 0.92rem var(--font-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.tab:hover,
+.tabOn {
+  color: var(--ink);
+}
+
+.tabOn {
+  color: var(--tc);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--tc);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / 3);
+  height: 2px;
+  background: var(--pc);
+  box-shadow: 0 0 12px var(--pc);
+  translate: calc(var(--n) * 100%) 0;
+  transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.6s ease;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  transition: background 0.4s ease, border-color 0.4s ease;
+  animation: itemIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--k) * 0.08s);
+}
+
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.itemOn {
+  border-color: color-mix(in srgb, var(--pc) 55%, transparent);
+  background: color-mix(in srgb, var(--pc) 10%, rgba(255, 255, 255, 0.03));
+}
+
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 1rem var(--font-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.itemHead:focus-visible {
+  outline: 2px solid var(--pc);
+  outline-offset: -2px;
+  border-radius: 1rem;
+}
+
+.itemIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.7rem;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.06);
+  transition: color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.itemOn .itemIcon {
+  color: #fff;
+  background: var(--pc);
+  box-shadow: 0 6px 18px -6px var(--pc);
+}
+
+.itemBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.itemBody > div {
+  overflow: hidden;
+  padding: 0 1rem 0 4.05rem;
+}
+
+.itemOn .itemBody {
+  grid-template-rows: 1fr;
+}
+
+.itemText {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.practice {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.practice strong {
+  color: var(--pc);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--pc);
+  transform-origin: left;
+  animation: grow var(--ms) linear both;
+}
+
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ---------- Isometric platform ---------- */
+.visual {
+  position: relative;
+  min-height: 500px;
+  padding-bottom: 64px;
+  display: grid;
+  place-items: center;
+  perspective: 2400px;
+  container-type: inline-size;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 80%;
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 35%, transparent), transparent);
+  filter: blur(20px);
+  transition: background 0.8s ease;
+}
+
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 22%;
+  width: clamp(18px, 5cqw, 34px);
+  translate: -50% 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85) 45%, rgba(255, 255, 255, 0.85) 55%, transparent),
+    linear-gradient(180deg, transparent, var(--pc) 60%, transparent);
+  background-blend-mode: screen;
+  mask-image: linear-gradient(180deg, transparent, #000 35%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000 80%, transparent);
+  opacity: 0.55;
+  filter: blur(1px);
+  z-index: 3;
+  pointer-events: none;
+  animation: beamPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes beamPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.iso {
+  --size: clamp(190px, 52cqw, 320px);
+  --thick: 14px;
+  --gap: clamp(110px, 30cqw, 150px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin-top: 30%;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-45deg);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* gaps open above the active layer so its values have room to stand */
+  transform: translateZ(
+    calc(var(--li) * 24px + max(var(--lift) - 1, 0) * var(--gap))
+  );
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease;
+  opacity: 0.4;
+}
+
+.layerBelow {
+  opacity: 0.75;
+}
+
+.layerOn {
+  opacity: 1;
+}
+
+.slabTop {
+  position: absolute;
+  inset: 0;
+  border-radius: 14%;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--lc) 70%, #ffffff) 0%, var(--lc) 45%, color-mix(in srgb, var(--lc) 55%, #0b1230) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.slabGrid {
+  position: absolute;
+  inset: 8%;
+  border-radius: 12%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 20% 20%;
+}
+
+.slabCore {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  height: 22%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, color-mix(in srgb, var(--lc) 60%, transparent) 55%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.layerOn .slabCore {
+  opacity: 1;
+}
+
+/* the two edges that face the viewer give the slab its thickness */
+.sideA,
+.sideB {
+  position: absolute;
+  background: color-mix(in srgb, var(--lc) 55%, #0b1230);
+}
+
+.sideA {
+  left: 7%;
+  right: 7%;
+  top: 100%;
+  height: var(--thick);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+.sideB {
+  top: 7%;
+  bottom: 7%;
+  left: 100%;
+  width: var(--thick);
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: color-mix(in srgb, var(--lc) 40%, #060a1c);
+}
+
+/* values standing on the active layer */
+.post {
+  position: absolute;
+  left: calc(26% + var(--pi) * 24%);
+  top: calc(26% + var(--pi) * 24%);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.billboard {
+  --tile: clamp(40px, 11cqw, 62px);
+  position: absolute;
+  left: calc(var(--tile) / -2);
+  bottom: 0;
+  width: var(--tile);
+  transform-origin: bottom center;
+  /* undo the platform rotation so the tile faces the viewer */
+  transform: rotateZ(45deg) rotateX(-58deg);
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 28%;
+  color: #fff;
+  font-size: calc(var(--tile) * 0.42);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 14px 30px -14px #000;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--pi) * 0.1s);
+  transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease, box-shadow 0.4s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+.postOn .tile {
+  translate: 0 -36px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--lc) 80%, #ffffff), var(--lc));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lc) 30%, transparent), 0 0 40px color-mix(in srgb, var(--lc) 80%, transparent);
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  text-align: center;
+  white-space: nowrap;
+  animation: capIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.caption span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pc);
+}
+
+.caption strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+@keyframes capIn {
+  from { opacity: 0; filter: blur(8px); transform: translateY(8px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+.dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  opacity: 0.5;
+  animation: twinkle 5s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: translateY(0); }
+  50% { opacity: 0.8; transform: translateY(-10px); }
+}
+
+/* ---------- Stats row ---------- */
+.stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.statN {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.statText {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* ---------- Paused off-screen ---------- */
+.panel[data-running='false'] .beam,
+.panel[data-running='false'] .dot {
+  animation-play-state: paused;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    order: -1;
+    min-height: 380px;
+  }
+
+  .copy {
+    order: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 1.5rem 1.1rem;
+    border-radius: 1.5rem;
+  }
+
+  .visual {
+    min-height: 330px;
+  }
+
+  .tab {
+    font-size: 0.8rem;
+  }
+
+  .itemBody > div {
+    padding-left: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel *,
+  .panel *::before,
+  .panel *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
