@@ -134,8 +134,8 @@ const Projects = () => {
           </h1>
           <p className={intro.lead}>
             {t({
-              es: 'Fincas, barberías, cocinas y salones. Tres historias de productos que estamos construyendo y negocios a los que ya les servimos cada día.',
-              en: 'Farms, barbershops, kitchens and salons. Three stories of products we are building and businesses we already serve every day.',
+              es: 'Fincas, barberías, cocinas, inteligencia artificial y sitios web. Cinco historias de productos que estamos construyendo y clientes a los que ya les servimos cada día.',
+              en: 'Farms, barbershops, kitchens, artificial intelligence and websites. Five stories of products we are building and clients we already serve every day.',
             })}
           </p>
           <ol className={intro.index}>
@@ -173,7 +173,7 @@ const Projects = () => {
           <header className={styles.moreHead} data-reveal="up">
             <span className={styles.moreKicker}>{t({ es: 'Más proyectos', en: 'More projects' })}</span>
             <h2 className={styles.moreTitle}>
-              {t({ es: 'Inteligencia artificial, escritorio, web e IoT', en: 'AI, desktop, web and IoT' })}
+              {t({ es: 'Escritorio e IoT', en: 'Desktop and IoT' })}
             </h2>
           </header>
 

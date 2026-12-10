@@ -134,7 +134,7 @@ const TIMELINE = [
   { phase: 'fruit', ms: 1700 },
   { phase: 'formed', ms: 2800 },
   { phase: 'disperse', ms: 1000 },
-  { phase: 'devices', ms: 15000 },
+  { phase: 'devices', ms: showcaseScreens.length * 3000 },
   { phase: 'devicesOut', ms: 900 },
 ];
 const GROWN = ['grow', 'bloom', 'fruit', 'formed'];

@@ -73,8 +73,9 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
     };
   }, [n]);
 
-  const deskIdx = Math.min(chapter, film.desktop.length - 1);
-  const phoneIdx = chapter % film.mobile.length;
+  const deskIdx = film.deskFor ? film.deskFor[chapter] : Math.min(chapter, film.desktop.length - 1);
+  const hasPhone = film.mobile.length > 0;
+  const phoneIdx = !hasPhone ? -1 : film.phoneFor ? film.phoneFor[chapter] : chapter % film.mobile.length;
   const showServer = project.server && chapter === n - 1;
   const num = String(index + 1).padStart(2, '0');
 
@@ -83,7 +84,7 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
       ref={ref}
       id={project.slug}
       className={styles.film}
-      style={{ '--accent-c': project.accent }}
+      style={{ '--accent-c': project.accent, '--n': n }}
       aria-label={project.name}
     >
       <div className={styles.stage}>
@@ -123,7 +124,7 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
                     decoding="async"
                     onLoad={(e) => {
                       const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-                      if (h / w > 0.8) setTall((m) => ({ ...m, [src]: true }));
+                      if (h / w > 1) setTall((m) => ({ ...m, [src]: true }));
                     }}
                   />
                 </div>
@@ -132,6 +133,7 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
             </div>
           </div>
 
+          {hasPhone && (
           <div className={`${styles.phone} ${showServer ? styles.phoneAway : ''}`}>
             <div className={styles.phoneScreen}>
               {film.mobile.map((src, i) => (
@@ -146,6 +148,7 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
               ))}
             </div>
           </div>
+          )}
 
           {project.server && (
             <div className={`${styles.serverSlot} ${showServer ? styles.serverOn : ''}`}>

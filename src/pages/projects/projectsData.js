@@ -24,14 +24,14 @@ export const projectsData = [
     launch: { es: 'Lanzamiento: enero 2027', en: 'Launch: January 2027' },
     client: 'HatoMaster',
     url: 'app.hatomaster.online',
-    tagline: { es: 'Tu finca, en un solo lugar.', en: 'Your whole farm, in one place.' },
+    tagline: { es: 'Pensado en el campo, para el campo.', en: 'Designed in the field, for the field.' },
     shortDescription: {
-      es: 'Plataforma de gestión ganadera que funciona sin internet: leche, alimentación, salud, costos y contabilidad. Lanzamiento en enero de 2027.',
-      en: 'Livestock management platform that works offline: milk, feeding, health, costs and accounting. Launching January 2027.',
+      es: 'Gestión ganadera diseñada para las necesidades reales del productor nicaragüense y probada en fincas: leche, alimentación, salud, costos y contabilidad, incluso sin internet. Lanzamiento en enero de 2027.',
+      en: 'Livestock management designed for the real needs of Nicaraguan farmers and tested on real farms: milk, feeding, health, costs and accounting, even offline. Launching January 2027.',
     },
     longDescription: {
-      es: 'HatoMaster es una plataforma SaaS para ganaderos que funciona incluso sin conexión a internet y sincroniza sola cuando vuelve la señal. Lleva el registro de cada animal, la producción de leche por semana y por mes, las raciones y el inventario de la bodega, la salud y la reproducción, los gastos y la contabilidad completa de la finca, con estados de resultados y reportes en PDF. Incluye a Brisa, una asistente a la que el productor le puede preguntar por cualquier animal. El lanzamiento oficial será en enero de 2027.',
-      en: 'HatoMaster is a SaaS platform for cattle farmers that works even without an internet connection and syncs on its own when the signal returns. It tracks every animal, weekly and monthly milk production, feed rations and warehouse stock, health and breeding, expenses and the farm’s full accounting, with income statements and PDF reports. It includes Brisa, an assistant the farmer can ask about any animal. The official launch is January 2027.',
+      es: 'HatoMaster no nació en una oficina: lo diseñamos junto a ganaderos nicaragüenses, recorriendo fincas y corrales para entender cómo se trabaja de verdad, con poca señal, jornadas largas y cuentas que tienen que cuadrar. Cada pantalla responde a una necesidad real del productor y se ha probado en el campo antes de llegar a la versión final. Es una plataforma SaaS que funciona incluso sin conexión a internet y sincroniza sola cuando vuelve la señal. Lleva el registro de cada animal, la producción de leche por semana y por mes, las raciones y el inventario de la bodega, la salud y la reproducción, los gastos y la contabilidad completa de la finca, con estados de resultados y reportes en PDF. Incluye a Brisa, una asistente a la que el productor le puede preguntar por cualquier animal. El lanzamiento oficial será en enero de 2027.',
+      en: 'HatoMaster was not born in an office: we designed it alongside Nicaraguan cattle farmers, visiting farms and corrals to understand how the work is really done, with weak signal, long days and books that have to balance. Every screen answers a real need of the farmer and has been tested in the field before reaching its final version. It is a SaaS platform that works even without an internet connection and syncs on its own when the signal returns. It tracks every animal, weekly and monthly milk production, feed rations and warehouse stock, health and breeding, expenses and the farm’s full accounting, with income statements and PDF reports. It includes Brisa, an assistant the farmer can ask about any animal. The official launch is January 2027.',
     },
     partnership: {
       es: 'CodeTree es parte de HatoMaster. Todo el desarrollo, la guía técnica y la logística del proyecto vienen de nuestro equipo.',
@@ -39,12 +39,12 @@ export const projectsData = [
     },
     technologies: ['Django', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'TailwindCSS', 'PWA'],
     challenge: {
-      es: 'Que una finca sin señal pueda trabajar todo el día sin perder un solo registro.',
-      en: 'Letting a farm with no signal work all day without losing a single record.',
+      es: 'Crear una herramienta que el ganadero nicaragüense de verdad use: sencilla, en su lenguaje y capaz de trabajar todo el día en una finca sin señal sin perder un solo registro.',
+      en: 'Building a tool Nicaraguan farmers will actually use: simple, in their own language, and able to work all day on a farm with no signal without losing a single record.',
     },
     solution: {
-      es: 'Aplicación web progresiva con almacenamiento local y una cola de sincronización que envía los cambios en cuanto hay conexión.',
-      en: 'A progressive web app with local storage and a sync queue that sends changes as soon as there is a connection.',
+      es: 'Visitas al campo, pruebas con productores y ajustes constantes, sobre una aplicación web progresiva con almacenamiento local y una cola de sincronización que envía los cambios en cuanto hay conexión.',
+      en: 'Field visits, testing with farmers and constant adjustments, on top of a progressive web app with local storage and a sync queue that sends changes as soon as there is a connection.',
     },
     impact: {
       es: 'El productor ve en minutos cuánto produce, cuánto gasta y cuánto gana cada semana.',
@@ -52,6 +52,10 @@ export const projectsData = [
     },
     images: [
       `${HM}/leche-semana.webp`,
+      `${HM}/campo-toro.webp`,
+      `${HM}/equipo-hackathon.webp`,
+      `${HM}/campo-corral.webp`,
+      `${HM}/campo-camino.webp`,
       `${HM}/leche-graficos.webp`,
       `${HM}/alimentacion.webp`,
       `${HM}/contabilidad.webp`,
@@ -67,8 +71,10 @@ export const projectsData = [
     videos: [],
     demoUrl: 'https://www.hatomaster.online/',
     film: {
-      desktop: [`${HM}/leche-semana.webp`, `${HM}/alimentacion.webp`, `${HM}/contabilidad.webp`],
-      mobile: [`${HM}/movil-animal.webp`, `${HM}/movil-costos.webp`, `${HM}/movil-mas.webp`],
+      desktop: [`${HM}/leche-semana.webp`, `${HM}/alimentacion.webp`, `${HM}/contabilidad.webp`, `${HM}/campo-toro.webp`, `${HM}/equipo-hackathon.webp`],
+      mobile: [`${HM}/movil-animal.webp`, `${HM}/movil-costos.webp`, `${HM}/movil-mas.webp`, `${HM}/campo-corral.webp`, `${HM}/campo-camino.webp`],
+      deskFor: [0, 1, 2, 2, 3, 4], // which desktop screen each chapter shows
+      phoneFor: [0, 1, 2, 0, 3, 4], // which phone screen each chapter shows
       chapters: [
         {
           title: { es: 'Cada litro, contado', en: 'Every litre, counted' },
@@ -96,6 +102,20 @@ export const projectsData = [
           text: {
             es: 'Ficha de cada animal, vacunas y enfermedades desde el teléfono, y Brisa para responder tus preguntas.',
             en: 'Each animal’s record, vaccines and illnesses from the phone, and Brisa to answer your questions.',
+          },
+        },
+        {
+          title: { es: 'Diseñado en el campo', en: 'Designed in the field' },
+          text: {
+            es: 'Recorrimos fincas y corrales junto a ganaderos nicaragüenses. Cada función responde a una necesidad real del productor, no a una suposición.',
+            en: 'We walked farms and corrals alongside Nicaraguan cattle farmers. Every feature answers a real need of the farmer, not a guess.',
+          },
+        },
+        {
+          title: { es: 'Probado antes de lanzarse', en: 'Tested before launch' },
+          text: {
+            es: 'Probado con productores y presentado en Hackathon Nicaragua. Lo afinamos con cada prueba para llegar sólido al lanzamiento de enero de 2027.',
+            en: 'Tested with farmers and presented at Hackathon Nicaragua. We refine it with every test so it arrives solid at its January 2027 launch.',
           },
         },
       ],
@@ -286,9 +306,11 @@ export const projectsData = [
     accent: '#8b5cf6',
     launch: { es: 'Estimado: octubre 2027', en: 'Estimated: October 2027' },
     client: 'Inclusify Foundation',
+    url: { es: 'Demo en vivo · IA + visión por computadora', en: 'Live demo · AI + computer vision' },
+    tagline: { es: 'Inteligencia artificial que escucha con los ojos.', en: 'Artificial intelligence that listens with its eyes.' },
     shortDescription: {
-      es: 'Traductor bidireccional de lenguaje de señas con IA y visión por computadora, presentado en vivo.',
-      en: 'Two-way sign-language translator using AI and computer vision, demonstrated live.',
+      es: 'IA que funciona: traductor bidireccional de lenguaje de señas con visión por computadora, ya presentado en vivo.',
+      en: 'AI that works: a two-way sign-language translator with computer vision, already demonstrated live.',
     },
     longDescription: {
       es: 'SignBridge es un sistema de inteligencia artificial que permite la comunicación en ambos sentidos entre personas oyentes y personas sordas. Usa aprendizaje automático y visión por computadora para detectar e interpretar el lenguaje de señas en tiempo real, y ya se ha presentado en demostraciones en vivo.',
@@ -314,6 +336,45 @@ export const projectsData = [
       '/assets/projects/sign_bridge/img3.jpg',
     ],
     videos: [],
+    film: {
+      desktop: [
+        '/assets/projects/sign_bridge/demo-presentation.webp',
+        '/assets/projects/sign_bridge/img2.jpg',
+        '/assets/projects/sign_bridge/presentation.jpg',
+        '/assets/projects/sign_bridge/img3.jpg',
+      ],
+      mobile: [],
+      chapters: [
+        {
+          title: { es: 'IA que ya funciona', en: 'AI that already works' },
+          text: {
+            es: 'No es un concepto: SignBridge se ha presentado en vivo, traduciendo señas frente al público en tiempo real.',
+            en: 'Not a concept: SignBridge has been shown live, translating signs in front of an audience in real time.',
+          },
+        },
+        {
+          title: { es: 'Visión por computadora', en: 'Computer vision' },
+          text: {
+            es: 'La cámara detecta las manos y sus puntos de referencia con MediaPipe y OpenCV, cuadro por cuadro.',
+            en: 'The camera detects hands and their landmarks with MediaPipe and OpenCV, frame by frame.',
+          },
+        },
+        {
+          title: { es: 'Señas convertidas en texto', en: 'Signs turned into text' },
+          text: {
+            es: 'Un modelo entrenado con TensorFlow interpreta cada seña y la muestra como texto para quien escucha.',
+            en: 'A model trained with TensorFlow interprets each sign and shows it as text for the hearing person.',
+          },
+        },
+        {
+          title: { es: 'Comunicación en ambos sentidos', en: 'Two-way communication' },
+          text: {
+            es: 'Personas sordas y oyentes conversan sin intérprete. La misma tecnología sirve para tu negocio: IA aplicada a problemas reales.',
+            en: 'Deaf and hearing people talk without an interpreter. The same technology can serve your business: AI applied to real problems.',
+          },
+        },
+      ],
+    },
   },
   {
     id: 6,
@@ -360,17 +421,19 @@ export const projectsData = [
     category: 'Web',
     status: 'done',
     accent: '#22c55e',
-    launch: { es: '2026', en: '2026' },
+    launch: { es: 'En línea desde 2026', en: 'Live since 2026' },
     client: 'Comunidad Evangélica La Cosecha',
+    url: 'comunidadlacosecha.com',
+    tagline: { es: 'Sitios web que trabajan por ti.', en: 'Websites that work for you.' },
     shortDescription: {
-      es: 'Sitio web oficial de la Comunidad Evangélica La Cosecha en Juigalpa, Chontales.',
-      en: 'Official website of the La Cosecha Evangelical Community in Juigalpa, Chontales.',
+      es: 'Sitio web profesional con panel administrativo propio y métricas de visitas. Así construimos sitios para negocios, organizaciones e iglesias.',
+      en: 'A professional website with its own admin panel and visitor metrics. This is how we build sites for businesses, organisations and churches.',
     },
     longDescription: {
-      es: 'Sitio web institucional para la Comunidad Evangélica La Cosecha (Asambleas de Dios). Presenta la identidad de la iglesia, sus ministerios, células, horarios de culto con agenda semanal dinámica, eventos, prédicas, peticiones de oración y ubicación, con acceso directo a WhatsApp y redes sociales.',
-      en: 'Institutional website for the La Cosecha Evangelical Community (Assemblies of God). It presents the church’s identity, ministries, small groups, service times with a dynamic weekly schedule, events, sermons, prayer requests and location, with direct access to WhatsApp and social media.',
+      es: 'Sitio web institucional para la Comunidad Evangélica La Cosecha (Asambleas de Dios). Presenta la identidad de la iglesia, sus ministerios, células, horarios de culto con agenda semanal dinámica, eventos, prédicas, peticiones de oración y ubicación, con acceso directo a WhatsApp y redes sociales. Incluye un panel administrativo donde la iglesia actualiza su información cuando quiere —horarios, ministerios, células, eventos, anuncios, galería y prédicas— y ve métricas de visitantes, páginas más visitadas y clics en WhatsApp, mapa y redes. Es el mismo tipo de sitio que creamos para negocios y organizaciones.',
+      en: 'Institutional website for the La Cosecha Evangelical Community (Assemblies of God). It presents the church’s identity, ministries, small groups, service times with a dynamic weekly schedule, events, sermons, prayer requests and location, with direct access to WhatsApp and social media. It includes an admin panel where the church updates its information whenever it wants —service times, ministries, small groups, events, announcements, gallery and sermons— and sees visitor metrics, the most visited pages and clicks on WhatsApp, the map and social media. It is the same kind of site we build for businesses and organisations.',
     },
-    technologies: ['Astro', 'JavaScript', 'CSS', 'SEO / Open Graph', { es: 'Diseño responsive', en: 'Responsive design' }],
+    technologies: ['Astro', 'JavaScript', 'CSS', 'SEO / Open Graph', { es: 'Panel administrativo', en: 'Admin panel' }, { es: 'Diseño responsive', en: 'Responsive design' }],
     challenge: {
       es: 'Que cualquier visitante encuentre horarios, ubicación y contacto en segundos desde su teléfono.',
       en: 'Letting any visitor find service times, location and contact in seconds from their phone.',
@@ -383,9 +446,48 @@ export const projectsData = [
       es: 'Presencia digital profesional que facilita que nuevas familias conozcan y visiten la iglesia.',
       en: 'A professional online presence that makes it easier for new families to find and visit the church.',
     },
-    images: ['/assets/projects/la_cosecha/desktop.webp', '/assets/projects/la_cosecha/mobile.webp'],
+    images: [
+      '/assets/projects/la_cosecha/desktop.webp',
+      '/assets/projects/la_cosecha/admin-metricas.webp',
+      '/assets/projects/la_cosecha/mobile.webp',
+    ],
     videos: [],
     demoUrl: 'https://www.comunidadlacosecha.com/',
+    film: {
+      desktop: ['/assets/projects/la_cosecha/desktop.webp', '/assets/projects/la_cosecha/admin-metricas.webp'],
+      deskFor: [0, 0, 1, 1], // which desktop screen each chapter shows
+      mobile: ['/assets/projects/la_cosecha/mobile.webp'],
+      chapters: [
+        {
+          title: { es: 'Una presencia que inspira confianza', en: 'A presence that builds trust' },
+          text: {
+            es: 'Diseño profesional, rápido y optimizado para Google y redes sociales. Ideal para negocios, organizaciones e iglesias.',
+            en: 'Professional, fast design optimised for Google and social media. Ideal for businesses, organisations and churches.',
+          },
+        },
+        {
+          title: { es: 'Pensado para el teléfono', en: 'Built for the phone' },
+          text: {
+            es: 'Horarios del día, ubicación, WhatsApp y redes a un toque, porque ahí es donde te buscan.',
+            en: 'Today’s schedule, location, WhatsApp and social media one tap away, because that is where people look for you.',
+          },
+        },
+        {
+          title: { es: 'Tú actualizas tu información', en: 'You update your own content' },
+          text: {
+            es: 'Un panel administrativo propio para cambiar horarios, eventos, anuncios, galería y prédicas cada vez que quieras, sin depender de nadie.',
+            en: 'Your own admin panel to change schedules, events, announcements, gallery and sermons whenever you want, without depending on anyone.',
+          },
+        },
+        {
+          title: { es: 'Métricas que se entienden', en: 'Metrics you can understand' },
+          text: {
+            es: 'Visitantes por día, páginas más visitadas y clics en WhatsApp, mapa y redes, para saber qué funciona.',
+            en: 'Visitors per day, most visited pages and clicks on WhatsApp, the map and social media, so you know what works.',
+          },
+        },
+      ],
+    },
   },
   {
     id: 1,

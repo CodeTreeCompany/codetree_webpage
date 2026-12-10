@@ -9,7 +9,7 @@
   --end: clamp(0, calc((var(--p, 0) - 0.945) / 0.055), 1); /* fade to black */
   --shift: 27%;
   position: relative;
-  height: 440vh;
+  height: calc(200vh + var(--n, 4) * 60vh);
   background: #04060a;
   color: #f1f5f9;
 }
@@ -577,7 +577,7 @@
 @media (max-width: 900px) {
   .film {
     --shift: 0%;
-    height: 400vh;
+    height: calc(160vh + var(--n, 4) * 60vh);
   }
 
   .rig {

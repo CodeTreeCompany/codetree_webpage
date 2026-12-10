@@ -37,8 +37,16 @@ export const showcaseScreens = [
   {
     id: 'sign-bridge',
     name: 'SignBridge',
-    tag: { es: 'IA · Demo en vivo de lenguaje de señas', en: 'AI · Live sign-language demo' },
-    url: { es: 'Presentación en vivo', en: 'Live presentation' },
+    tag: { es: 'IA que funciona · Visión por computadora', en: 'AI that works · Computer vision' },
+    url: { es: 'Demo en vivo · IA + visión por computadora', en: 'Live demo · AI + computer vision' },
     desktop: '/assets/projects/sign_bridge/demo-presentation.webp',
+  },
+  {
+    id: 'la-cosecha',
+    name: 'La Cosecha',
+    tag: { es: 'Sitio web profesional con panel administrativo', en: 'Professional website with admin panel' },
+    url: 'comunidadlacosecha.com',
+    desktop: '/assets/projects/la_cosecha/desktop.webp',
+    mobile: '/assets/projects/la_cosecha/mobile.webp',
   },
 ];
