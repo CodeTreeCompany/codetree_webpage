@@ -1,356 +1,201 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { 
-  FaArrowRight,
-  FaEye
-} from 'react-icons/fa';
-import Button from '../../common/button/Button';
+// src/components/sections/services/Services.jsx
+// Home services: a giant headline with a tilted collage of illustrated cards and
+// devices in front of it (page, tablet with a lit pixel grid, phone). The phone
+// swaps for each service, its tags pop around the collage, and the services loop
+// endlessly. Each service shows the problem it solves first.
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FaArrowRight, FaExclamationTriangle, FaCheckCircle } from 'react-icons/fa';
+import { SERVICES, FEATURED_IDS } from '../../../data/services_data';
 import styles from './Services.module.css';
 
+const STEP_MS = 5600;
+
+const EXTRA = {
+  1: { screen: 'code', tags: ['Diseño', 'Desarrollo', 'Pruebas', 'Soporte'] },
+  3: { screen: 'flow', tags: ['Chatbots', 'RPA', 'Predicción', 'Flujos'] },
+  9: { screen: 'data', tags: ['Dashboards', 'ETL', 'KPIs', 'Reportes'] },
+};
+
+const FEATURED = FEATURED_IDS.map((id) => ({ ...SERVICES.find((s) => s.id === id), ...EXTRA[id] }));
+
+// Pixel grid on the tablet: shapes and a pseudo-random twinkle delay per cell
+const CELLS = Array.from({ length: 70 }, (_, i) => ({
+  shape: ['sq', 'ci', 'tr', 'sq', 'ci'][(i * 7) % 5],
+  d: ((i * 37) % 23) / 6,
+}));
+
+const TAG_SPOTS = [
+  { x: '6%', y: '24%' },
+  { x: '78%', y: '8%' },
+  { x: '84%', y: '66%' },
+  { x: '0%', y: '78%' },
+];
+
+const PhoneScreen = ({ type }) => {
+  if (type === 'code') {
+    return (
+      <div className={styles.scrCode}>
+        {[78, 52, 66, 40, 72, 58, 34, 62].map((w, i) => (
+          <span key={i} style={{ '--w': `${w}%`, '--i': i, '--in': `${(i % 3) * 10}%` }} />
+        ))}
+        <b className={styles.scrBtn} />
+      </div>
+    );
+  }
+  if (type === 'flow') {
+    return (
+      <div className={styles.scrFlow}>
+        <svg viewBox="0 0 100 170">
+          <path className={styles.flowPath} d="M50 22 V62 M50 62 C50 85 22 85 22 108 M50 62 C50 85 78 85 78 108 M22 108 C22 132 50 132 50 150 M78 108 C78 132 50 132 50 150" />
+          <circle className={styles.flowDot} r="4">
+            <animateMotion dur="2.6s" repeatCount="indefinite" path="M50 22 V62 C50 85 78 85 78 108 C78 132 50 132 50 150" />
+          </circle>
+          {[
+            [50, 22],
+            [50, 62],
+            [22, 108],
+            [78, 108],
+            [50, 150],
+          ].map(([cx, cy], i) => (
+            <circle key={i} className={styles.flowNode} cx={cx} cy={cy} r="9" style={{ '--i': i }} />
+          ))}
+        </svg>
+      </div>
+    );
+  }
+  return (
+    <div className={styles.scrData}>
+      <div className={styles.donut} />
+      <div className={styles.bars}>
+        {[46, 72, 58, 90, 66, 80].map((h, i) => (
+          <span key={i} style={{ '--h': `${h}%`, '--i': i }} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const Services = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [expandedCard, setExpandedCard] = useState(null);
-  const sectionRef = useRef(null);
-
-  const services = [
-    {
-      id: 1,
-      title: "Desarrollo de Software",
-      description: "Creamos soluciones personalizadas adaptadas a las necesidades específicas de tu negocio.",
-      fullDescription: "Nuestro equipo de desarrolladores expertos crea aplicaciones web y de escritorio robustas, escalables y seguras. Utilizamos tecnologías modernas como React, Node.js, Python y Java para ofrecer soluciones que impulsan tu negocio.",
-      color: "#10B981",
-      gradient: "linear-gradient(135deg, #10B981, #059669)"
-    },
-    {
-      id: 2,
-      title: "Automatización e IA",
-      description: "Optimiza tus procesos con soluciones inteligentes que reducen costos y aumentan la eficiencia.",
-      fullDescription: "Implementamos sistemas de automatización de procesos robóticos (RPA) y soluciones de inteligencia artificial que aprenden y se adaptan a tu negocio. Desde chatbots hasta sistemas de predicción, transformamos datos en decisiones inteligentes.",
-      color: "#2563EB",
-      gradient: "linear-gradient(135deg, #2563EB, #1D4ED8)"
-    },
-    {
-      id: 8,
-      title: "Data Analysis",
-      description: "Transformamos tus datos en insights accionables con dashboards interactivos y visualizaciones avanzadas.",
-      fullDescription: "Desarrollamos dashboards personalizados con Power BI, Tableau y Looker Studio. Implementamos ETL pipelines, análisis predictivo con machine learning y reporting automatizado. Convierte datos complejos en decisiones estratégicas con visualizaciones claras y en tiempo real.",
-      color: "#8B5CF6",
-      gradient: "linear-gradient(135deg, #8B5CF6, #7C3AED)"
-    },
-  ];
-
-  // SVG Components for each service
-  const SoftwareDevSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad1)"/>
-      <defs>
-        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#10B981" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#059669" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <rect x="100" y="80" width="200" height="20" rx="4" fill="white"/>
-        <rect x="120" y="110" width="160" height="4" rx="2" fill="white"/>
-        <rect x="120" y="122" width="140" height="4" rx="2" fill="white"/>
-        <rect x="120" y="134" width="180" height="4" rx="2" fill="white"/>
-        <rect x="120" y="146" width="150" height="4" rx="2" fill="white"/>
-      </g>
-      <g opacity="0.4">
-        <path d="M160 170 L180 185 L160 200" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
-        <path d="M240 170 L220 185 L240 200" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
-      </g>
-    </svg>
-  );
-
-  const AutomationSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad2)"/>
-      <defs>
-        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#2563EB" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <circle cx="160" cy="120" r="30" stroke="white" strokeWidth="3" fill="none"/>
-        <circle cx="240" cy="120" r="30" stroke="white" strokeWidth="3" fill="none"/>
-        <circle cx="200" cy="160" r="30" stroke="white" strokeWidth="3" fill="none"/>
-        <line x1="160" y1="120" x2="200" y2="145" stroke="white" strokeWidth="2"/>
-        <line x1="240" y1="120" x2="200" y2="145" stroke="white" strokeWidth="2"/>
-      </g>
-    </svg>
-  );
-
-  const SaasSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad3)"/>
-      <defs>
-        <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <rect x="140" y="80" width="120" height="80" rx="8" fill="white" fillOpacity="0.3"/>
-        <rect x="150" y="90" width="100" height="15" rx="4" fill="white" fillOpacity="0.5"/>
-        <rect x="150" y="115" width="80" height="4" rx="2" fill="white"/>
-        <rect x="150" y="125" width="90" height="4" rx="2" fill="white"/>
-        <rect x="150" y="135" width="70" height="4" rx="2" fill="white"/>
-        <rect x="160" y="170" width="80" height="20" rx="4" fill="white" fillOpacity="0.4"/>
-      </g>
-    </svg>
-  );
-
-  const CybersecuritySVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad4)"/>
-      <defs>
-        <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EF4444" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#DC2626" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <path d="M200 70 L250 90 L250 140 C250 170 200 190 200 190 C200 190 150 170 150 140 L150 90 L200 70Z" stroke="white" strokeWidth="3" fill="none"/>
-        <circle cx="200" cy="130" r="15" stroke="white" strokeWidth="2" fill="none"/>
-        <line x1="200" y1="145" x2="200" y2="155" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-      </g>
-    </svg>
-  );
-
-  const MobileAppsSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad5)"/>
-      <defs>
-        <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#D97706" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <rect x="170" y="60" width="60" height="120" rx="10" fill="white" fillOpacity="0.3"/>
-        <rect x="180" y="70" width="40" height="80" rx="5" fill="white" fillOpacity="0.5"/>
-        <circle cx="200" cy="165" r="5" fill="white"/>
-        <rect x="175" y="55" width="50" height="8" rx="4" fill="white" fillOpacity="0.4"/>
-      </g>
-    </svg>
-  );
-
-  const DigitalTransformationSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad6)"/>
-      <defs>
-        <linearGradient id="grad6" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EC4899" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#DB2777" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <path d="M120 180 L160 100 L200 140 L240 90 L280 160" stroke="white" strokeWidth="3" fill="none"/>
-        <circle cx="160" cy="100" r="8" fill="white"/>
-        <circle cx="200" cy="140" r="8" fill="white"/>
-        <circle cx="240" cy="90" r="8" fill="white"/>
-        <circle cx="120" cy="180" r="8" fill="white"/>
-        <circle cx="280" cy="160" r="8" fill="white"/>
-      </g>
-    </svg>
-  );
-
-  const DevOpsSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad7)"/>
-      <defs>
-        <linearGradient id="grad7" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#0891B2" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <rect x="100" y="80" width="200" height="15" rx="4" fill="white" fillOpacity="0.3"/>
-        <rect x="100" y="105" width="200" height="15" rx="4" fill="white" fillOpacity="0.3"/>
-        <rect x="100" y="130" width="200" height="15" rx="4" fill="white" fillOpacity="0.3"/>
-        <path d="M130 95 L150 87.5 L150 102.5 Z" fill="white" fillOpacity="0.5"/>
-        <path d="M130 120 L150 112.5 L150 127.5 Z" fill="white" fillOpacity="0.5"/>
-        <path d="M130 145 L150 137.5 L150 152.5 Z" fill="white" fillOpacity="0.5"/>
-        <circle cx="250" cy="87" r="8" fill="white" fillOpacity="0.4"/>
-        <circle cx="250" cy="112" r="8" fill="white" fillOpacity="0.4"/>
-        <circle cx="250" cy="137" r="8" fill="white" fillOpacity="0.4"/>
-        <path d="M258 87 L280 95 M258 112 L280 120 M258 137 L280 145" stroke="white" strokeWidth="2" fill="none"/>
-      </g>
-    </svg>
-  );
-
-  const DataAnalysisSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad8)"/>
-      <defs>
-        <linearGradient id="grad8" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <rect x="100" y="100" width="40" height="80" rx="4" fill="white" fillOpacity="0.4"/>
-        <rect x="150" y="130" width="40" height="50" rx="4" fill="white" fillOpacity="0.4"/>
-        <rect x="200" y="80" width="40" height="100" rx="4" fill="white" fillOpacity="0.4"/>
-        <rect x="250" y="110" width="40" height="70" rx="4" fill="white" fillOpacity="0.4"/>
-        <path d="M120 180 L120 100 M170 180 L170 130 M220 180 L220 80 M270 180 L270 110" stroke="white" strokeWidth="2" fill="none"/>
-        <circle cx="120" cy="100" r="4" fill="white"/>
-        <circle cx="170" cy="130" r="4" fill="white"/>
-        <circle cx="220" cy="80" r="4" fill="white"/>
-        <circle cx="270" cy="110" r="4" fill="white"/>
-      </g>
-    </svg>
-  );
-
-  const AccountingSVG = () => (
-    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="400" height="240" rx="16" fill="url(#grad9)"/>
-      <defs>
-        <linearGradient id="grad9" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#14B8A6" stopOpacity="0.9"/>
-          <stop offset="100%" stopColor="#0D9488" stopOpacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <g opacity="0.15">
-        <circle cx="200" cy="120" r="80" fill="white"/>
-      </g>
-      <g opacity="0.3">
-        <rect x="120" y="70" width="160" height="100" rx="8" fill="white" fillOpacity="0.3"/>
-        <rect x="135" y="85" width="130" height="15" rx="4" fill="white" fillOpacity="0.5"/>
-        <rect x="135" y="110" width="130" height="4" rx="2" fill="white"/>
-        <rect x="135" y="120" width="100" height="4" rx="2" fill="white"/>
-        <rect x="135" y="130" width="110" height="4" rx="2" fill="white"/>
-        <rect x="135" y="140" width="80" height="4" rx="2" fill="white"/>
-        <line x1="160" y1="180" x2="240" y2="180" stroke="white" strokeWidth="2"/>
-        <circle cx="200" cy="180" r="15" fill="white" fillOpacity="0.2" stroke="white" strokeWidth="2"/>
-        <text x="196" y="185" fill="white" fontSize="12" fontWeight="bold">$</text>
-      </g>
-    </svg>
-  );
-
-  const serviceSVGs = {
-    1: SoftwareDevSVG,
-    2: AutomationSVG,
-    3: SaasSVG,
-    4: CybersecuritySVG,
-    5: MobileAppsSVG,
-    6: DigitalTransformationSVG,
-    7: DevOpsSVG,
-    8: DataAnalysisSVG,
-    9: AccountingSVG
-  };
+  const ref = useRef(null);
+  const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    const el = ref.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
-  const toggleExpand = (id) => {
-    setExpandedCard(expandedCard === id ? null : id);
-  };
+  // Endless loop through the featured services
+  useEffect(() => {
+    if (!inView) return undefined;
+    const id = setTimeout(() => setActive((a) => (a + 1) % FEATURED.length), STEP_MS);
+    return () => clearTimeout(id);
+  }, [active, inView]);
+
+  const svc = FEATURED[active];
 
   return (
-    <section ref={sectionRef} className={styles.services}>
-      <div className={styles.container}>
-        <div className={`${styles.header} ${isVisible ? styles.animateIn : ''}`}>
+    <section
+      ref={ref}
+      className={styles.services}
+      data-running={inView ? 'true' : 'false'}
+      data-screen={svc.screen}
+      style={{ '--svc': svc.color }}
+    >
+      <div className={styles.inner}>
+        <div className={styles.top}>
           <span className={styles.badge}>Nuestros Servicios</span>
-          <h2 className={styles.title}>
-            Soluciones tecnológicas para 
-            <span className={styles.gradientText}> impulsar tu negocio</span>
-          </h2>
-          <p className={styles.subtitle}>
-            Ofrecemos servicios de alta calidad adaptados a las necesidades específicas de cada cliente
+          <p className={styles.lead}>
+            Somos el equipo de tecnología de tu negocio: <strong>detectamos el problema</strong> y lo resolvemos con
+            software a la medida.
           </p>
         </div>
 
-        <div className={styles.servicesGrid}>
-          {services.map((service, index) => {
-            const isExpanded = expandedCard === service.id;
-            const ServiceSVG = serviceSVGs[service.id];
-            
-            return (
-              <div 
-                key={service.id}
-                className={`${styles.serviceCard} ${isVisible ? styles.animateIn : ''} ${isExpanded ? styles.expanded : ''}`}
-                data-spotlight
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className={styles.cardImageWrapper}>
-                  <ServiceSVG />
-                  <div className={styles.imageOverlay}></div>
-                  <div className={styles.cardBadge} style={{ '--svc': service.color }}>
-                    {service.title.split(' ')[0]}
-                  </div>
-                </div>
-                
-                <div className={styles.cardContent}>
-                  <h3 className={styles.serviceTitle}>{service.title}</h3>
-                  <p className={styles.serviceDescription}>
-                    {isExpanded ? service.fullDescription : service.description}
-                  </p>
-                  
-                  <div className={styles.cardActions}>
-                    <button 
-                      className={styles.seeMoreBtn}
-                      onClick={() => toggleExpand(service.id)}
-                      style={{ '--svc': service.color }}
-                    >
-                      {isExpanded ? 'Ver menos' : 'Ver más'}
-                      <FaArrowRight className={`${styles.arrowIcon} ${isExpanded ? styles.rotated : ''}`} />
-                    </button>
-                  </div>
+        <div className={styles.main}>
+          <div className={styles.stage} aria-hidden="true">
+            <h2 className={styles.giant}>
+              <span>resolvemos</span>
+            </h2>
+
+            <div className={styles.collage}>
+              <div className={styles.page}>
+                <span className={styles.pageBar} />
+                <span className={styles.pageHero} />
+                <span className={styles.pageLine} style={{ '--w': '70%' }} />
+                <span className={styles.pageLine} style={{ '--w': '48%' }} />
+                <span className={styles.pageLine} style={{ '--w': '60%' }} />
+                <span className={styles.pageDots}>
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={styles.pageWave} />
+              </div>
+
+              <div className={styles.tablet}>
+                <div className={styles.grid}>
+                  {CELLS.map((c, i) => (
+                    <i key={i} className={styles[c.shape]} style={{ '--d': `${c.d}s` }} />
+                  ))}
                 </div>
               </div>
-            );
-          })}
-        </div>
 
-        <div className={`${styles.footerActions} ${isVisible ? styles.animateIn : ''}`}>
-          <Button variant="outline" size="lg">
-            Ver Todos los Servicios
-            <FaEye style={{ marginLeft: '0.5rem' }} />
-          </Button>
+              <div className={styles.phone} key={svc.id}>
+                <div className={styles.phoneScreen}>
+                  <span className={styles.notch} />
+                  <PhoneScreen type={svc.screen} />
+                </div>
+              </div>
+            </div>
+
+            {svc.tags.map((t, i) => (
+              <span
+                key={`${svc.id}-${t}`}
+                className={styles.tag}
+                style={{ left: TAG_SPOTS[i].x, top: TAG_SPOTS[i].y, '--i': i }}
+              >
+                <i />
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <div className={styles.side}>
+            <ol className={styles.list}>
+              {FEATURED.map((s, i) => {
+                const on = i === active;
+                return (
+                  <li key={s.id} className={`${styles.item} ${on ? styles.itemOn : ''}`} style={{ '--c': s.color }}>
+                    <button type="button" className={styles.itemHead} aria-expanded={on} onClick={() => setActive(i)}>
+                      <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
+                      <span className={styles.itemTitle}>
+                        <s.icon /> {s.title}
+                      </span>
+                    </button>
+                    <div className={styles.itemBody}>
+                      <div>
+                        <p className={styles.problem}>
+                          <FaExclamationTriangle /> {s.problem}
+                        </p>
+                        <p className={styles.fix}>
+                          <FaCheckCircle /> {s.description}
+                        </p>
+                      </div>
+                    </div>
+                    {on && inView && <i key={`p-${active}`} className={styles.progress} style={{ '--ms': `${STEP_MS}ms` }} />}
+                  </li>
+                );
+              })}
+            </ol>
+
+            <Link to="/servicios" className={styles.cta}>
+              Ver los 10 servicios <FaArrowRight />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
