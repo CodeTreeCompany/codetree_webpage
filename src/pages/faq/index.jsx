@@ -15,6 +15,7 @@ import {
   FaEnvelope
 } from 'react-icons/fa';
 import styles from './FAQ.module.css';
+import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 
 const FAQ = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -166,7 +167,8 @@ const FAQ = () => {
 
   return (
     <div className={styles.faqPage}>
-      <div className={styles.hero}>
+      <div className={`${styles.hero} shape-host`}>
+        <FloatingShapes layout="hero" />
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
             Preguntas <span className={styles.gradientText}>Frecuentes</span>

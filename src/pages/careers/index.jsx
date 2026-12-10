@@ -23,6 +23,7 @@ import {
 import { toast, Toaster } from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
 import styles from './Careers.module.css';
+import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 
 const Careers = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -206,7 +207,8 @@ const Careers = () => {
       <Toaster position="top-right" />
       
       {/* Hero Section */}
-      <div className={styles.hero}>
+      <div className={`${styles.hero} shape-host`}>
+        <FloatingShapes layout="hero" />
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
             Programa de 

@@ -14,6 +14,7 @@ import {
   FaTerminal
 } from 'react-icons/fa';
 import styles from './AboutUs.module.css';
+import FloatingShapes from '../../common/shapes/FloatingShapes';
 
 const AboutUs = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -198,7 +199,8 @@ const AboutUs = () => {
   }
 
   return (
-    <section ref={sectionRef} className={styles.aboutUs}>
+    <section ref={sectionRef} className={`${styles.aboutUs} shape-host`}>
+      <FloatingShapes layout="section" />
       <div className={styles.container}>
         {/* Slogan */}
         <div className={`${styles.slogan} ${isVisible ? styles.animateIn : ''}`}>

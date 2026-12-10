@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Button from '../../common/button/Button';
 import Modal from '../../common/ui/Modal';
 import ContactForm from '../contact/ContactForm';
-import HeroVisual from './HeroVisual';
+import HeroShowcase from './HeroShowcase';
 import styles from './Hero.module.css';
 
 const Hero = () => {
@@ -29,6 +29,25 @@ const Hero = () => {
   return (
     <>
       <section className={styles.hero}>
+        {/* Full-bleed 3D backdrop: perspective grid floor, light orbs, particles */}
+        <div className={styles.heroBg} aria-hidden="true">
+          <div className={styles.floor} />
+          <div className={`${styles.orb} ${styles.orbA}`} />
+          <div className={`${styles.orb} ${styles.orbB}`} />
+          <div className={`${styles.orb} ${styles.orbC}`} />
+          {Array.from({ length: 18 }).map((_, i) => (
+            <span
+              key={i}
+              className={styles.particle}
+              style={{
+                left: `${5 + ((i * 53) % 90)}%`,
+                width: `${2 + (i % 3)}px`,
+                animationDuration: `${9 + (i % 5) * 2}s`,
+                animationDelay: `${i * -0.9}s`,
+              }}
+            />
+          ))}
+        </div>
         <div className={styles.heroContainer}>
           {/* Left Content */}
           <div className={`${styles.heroContent} ${isVisible ? styles.animateIn : ''}`}>
@@ -72,15 +91,9 @@ const Hero = () => {
           
           {/* Right Content - Animated code tree */}
           <div className={`${styles.heroMedia} ${isVisible ? styles.animateIn : ''}`}>
-            <HeroVisual />
-          </div>
-        </div>
-        
-        {/* Scroll indicator */}
-        <div className={styles.scrollIndicator}>
-          <span className={styles.scrollText}>Desplázate</span>
-          <div className={styles.scrollMouse}>
-            <div className={styles.scrollWheel}></div>
+            <div className={styles.stageWrap}>
+              <HeroShowcase />
+            </div>
           </div>
         </div>
       </section>

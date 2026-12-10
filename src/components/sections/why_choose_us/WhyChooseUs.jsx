@@ -18,6 +18,10 @@ import styles from './WhyChooseUs.module.css';
 import Button from '../../common/button/Button';
 import Modal from '../../common/ui/Modal';
 import ContactForm from '../contact/ContactForm';
+import FloatingShapes from '../../common/shapes/FloatingShapes';
+import WhyScene from './WhyScene';
+
+const AUTO_MS = 5200; // time on each step while the visitor isn't interacting
 
 const WhyChooseUs = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -142,27 +146,48 @@ const WhyChooseUs = () => {
     }
   ];
 
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const lastInteraction = useRef(0);
+
   useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setIsVisible(true);
       },
       { threshold: 0.1 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
+  const keys = Object.keys(advantages);
+  const steps = keys.map((key) => ({ key, ...advantages[key] }));
+  const activeIndex = keys.indexOf(activeTab);
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoPlaying = inView && !paused && !reduceMotion;
+
+  // Climb the staircase automatically; a click holds the chosen step for a while
+  useEffect(() => {
+    if (!autoPlaying) return undefined;
+    const id = setTimeout(() => {
+      if (Date.now() - lastInteraction.current < 12000) return;
+      setActiveTab(keys[(activeIndex + 1) % keys.length]);
+    }, AUTO_MS);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlaying, activeIndex]);
+
+  const selectTab = (key) => {
+    lastInteraction.current = Date.now();
+    setActiveTab(key);
+  };
 
   const openContactModal = () => {
         setIsContactModalOpen(true);
@@ -178,7 +203,8 @@ const WhyChooseUs = () => {
 
     return (
   <>
-            <section ref={sectionRef} className={styles.whyChooseUs}>
+            <section ref={sectionRef} className={`${styles.whyChooseUs} shape-host`}>
+              <FloatingShapes layout="sparse" />
       <div className={styles.container}>
         <div className={`${styles.header} ${isVisible ? styles.animateIn : ''}`}>
           <span className={styles.badge}>¿Por qué elegirnos?</span>
@@ -190,6 +216,14 @@ const WhyChooseUs = () => {
           </p>
         </div>
 
+        <div
+          className={styles.showcase}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+        <div className={styles.showcaseText}>
         {/* Advantages Tabs */}
         <div className={`${styles.tabsContainer} ${isVisible ? styles.animateIn : ''}`}>
           {Object.entries(advantages).map(([key, value]) => {
@@ -198,18 +232,24 @@ const WhyChooseUs = () => {
               <button
                 key={key}
                 className={`${styles.tab} ${activeTab === key ? styles.active : ''}`}
-                onClick={() => setActiveTab(key)}
+                onClick={() => selectTab(key)}
+                aria-pressed={activeTab === key}
+                style={{ '--tab-c': value.color }}
               >
                 <TabIcon className={styles.tabIcon} style={{ color: activeTab === key ? value.color : 'var(--text-secondary)' }} />
                 <span>{value.title}</span>
-                <div className={styles.tabIndicator} style={{ background: value.color }}></div>
+                <div
+                  key={activeTab === key ? `on-${activeIndex}-${autoPlaying}` : 'off'}
+                  className={`${styles.tabIndicator} ${activeTab === key && autoPlaying ? styles.tabProgress : ''}`}
+                  style={{ background: value.color, '--auto-ms': `${AUTO_MS}ms` }}
+                ></div>
               </button>
             );
           })}
         </div>
 
         {/* Active Advantage Content */}
-        <div className={`${styles.advantageContent} ${isVisible ? styles.animateIn : ''}`}>
+        <div className={`${styles.advantageContent} ${isVisible ? styles.animateIn : ''}`} key={activeTab}>
           <div className={styles.advantageHeader}>
             <div className={styles.advantageIcon} style={{ background: currentAdvantage.color }}>
               <AdvantageIcon />
@@ -218,12 +258,19 @@ const WhyChooseUs = () => {
           </div>
           <div className={styles.advantagePoints}>
             {currentAdvantage.points.map((point, idx) => (
-              <div key={idx} className={styles.advantagePoint}>
+              <div key={idx} className={styles.advantagePoint} style={{ '--d': `${idx * 70}ms` }}>
                 <FaCheckCircle className={styles.checkIcon} style={{ color: currentAdvantage.color }} />
                 <span>{point}</span>
               </div>
             ))}
           </div>
+        </div>
+
+        </div>
+
+        <div className={`${styles.sceneCol} ${isVisible ? styles.animateIn : ''}`}>
+          <WhyScene steps={steps} activeIndex={activeIndex} onSelect={selectTab} running={inView} />
+        </div>
         </div>
 
         {/* Comparison Table */}

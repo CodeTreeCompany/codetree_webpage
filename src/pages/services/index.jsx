@@ -20,6 +20,7 @@ import Button from '../../components/common/button/Button';
 import Modal from '../../components/common/ui/Modal';
 import HowWeWork from '../../components/sections/how_we_work/HowWeWork';
 import styles from './Services.module.css';
+import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 
 const Services = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -468,7 +469,8 @@ const Services = () => {
 
   return (
     <>
-      <section ref={sectionRef} className={styles.services}>
+      <section ref={sectionRef} className={`${styles.services} shape-host`}>
+        <FloatingShapes layout="section" />
         <div className={styles.container}>
           <div className={`${styles.header} ${isVisible ? styles.animateIn : ''}`}>
             <span className={styles.badge}>Nuestros Servicios</span>

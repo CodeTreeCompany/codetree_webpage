@@ -2,7 +2,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { FaGithub, FaExternalLinkAlt, FaTimes, FaChevronLeft, FaChevronRight, FaVideo, FaPlay, FaPause, FaWhatsapp } from 'react-icons/fa';
 import { projectsData, categories } from './projectsData';
+import MediaStage from '../../components/common/media/MediaStage';
+import CardGallery from '../../components/common/media/CardGallery';
 import styles from './Projects.module.css';
+import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 
 
 const Projects = () => {
@@ -140,7 +143,8 @@ const Projects = () => {
 
   return (
     <div className={styles.projectsPage}>
-      <div className={`${styles.hero} ambient-glow`}>
+      <div className={`${styles.hero} ambient-glow shape-host`}>
+        <FloatingShapes layout="hero" />
         <div className={styles.heroContent} data-reveal="blur">
           <h1 className={styles.heroTitle}>Nuestros <span className={`${styles.gradientText} gradient-flow`}>Proyectos</span></h1>
           <p className={styles.heroSubtitle}>
@@ -172,13 +176,13 @@ const Projects = () => {
               <div 
                 key={`${selectedCategory}-${project.id}`}
                 className={styles.projectCard}
-                data-reveal="up"
+                data-reveal="flip"
                 data-spotlight
                 style={{ '--reveal-delay': `${(index % 4) * 0.08}s` }}
               >
                 <div className={`${styles.cardImage} shine`}>
                   {cardMedia.type === 'image' ? (
-                    <img src={cardMedia.src} alt={project.name} loading="lazy" />
+                    <CardGallery images={project.images.filter(Boolean)} alt={project.name} />
                   ) : (
                     <div className={styles.videoPlaceholder}>
                       <FaVideo className={styles.videoIcon} />
@@ -225,7 +229,12 @@ const Projects = () => {
               <div className={styles.carouselContainer}>
                 <div className={styles.carousel}>
                   {currentMedia?.type === 'image' ? (
-                    <img src={currentMedia.src} alt={selectedProject.name} className={styles.carouselImage} />
+                    <MediaStage
+                      key={currentMedia.src}
+                      src={currentMedia.src}
+                      alt={selectedProject.name}
+                      label={selectedProject.demoUrl ? selectedProject.demoUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : selectedProject.name}
+                    />
                   ) : currentMedia?.type === 'video' ? (
                     <video
                       ref={videoRef}
@@ -283,6 +292,18 @@ const Projects = () => {
               </div>
               
               <p className={styles.modalDescription}>{selectedProject.longDescription}</p>
+
+              {selectedProject.partnership && (
+                <div className={styles.partnership}>
+                  <span className={styles.partnershipIcon}>
+                    <img src="/assets/logo.svg" alt="" />
+                  </span>
+                  <div>
+                    <strong>Socio tecnológico</strong>
+                    <p>{selectedProject.partnership}</p>
+                  </div>
+                </div>
+              )}
               
               <div className={styles.modalDetails}>
                 <div className={styles.detailSection}>

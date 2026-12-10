@@ -9,6 +9,7 @@ import {
   FaUserCircle
 } from 'react-icons/fa';
 import styles from './ClientSay.module.css';
+import FloatingShapes from '../../common/shapes/FloatingShapes';
 
 const ClientSay = () => {
   const [testimonials, setTestimonials] = useState([]);
@@ -238,7 +239,8 @@ const ClientSay = () => {
   console.log('✨ Rendering testimonial:', currentTestimonial?.name);
 
   return (
-    <section ref={sectionRef} className={styles.clientSay}>
+    <section ref={sectionRef} className={`${styles.clientSay} shape-host`}>
+      <FloatingShapes layout="sparse" />
       <div className={styles.container}>
         <div className={`${styles.header} ${isVisible ? styles.animateIn : ''}`}>
           <span className={styles.badge}>Testimonios</span>

@@ -52,6 +52,10 @@
 .motion-ready [data-reveal='zoom'] {
   transform: scale(0.94);
 }
+.motion-ready [data-reveal='flip'] {
+  transform: perspective(1000px) rotateX(32deg) translateY(50px) scale(0.96);
+  transform-origin: 50% 100%;
+}
 .motion-ready [data-reveal='blur'] {
   transform: translateY(16px);
   filter: blur(10px);
@@ -76,6 +80,12 @@
 
 .motion-ready [data-reveal].is-revealed[data-spotlight]:hover {
   transform: translateY(-8px);
+}
+
+/* Containers that host a <FloatingShapes/> scene behind their content */
+.shape-host {
+  position: relative;
+  isolation: isolate;
 }
 
 /* ---------- Scroll progress ---------- */
@@ -194,7 +204,7 @@
   animation: driftB 22s ease-in-out infinite alternate;
 }
 
-.ambient-glow > * {
+.ambient-glow > *:not([data-parallax-scene]) {
   position: relative;
   z-index: 1;
 }

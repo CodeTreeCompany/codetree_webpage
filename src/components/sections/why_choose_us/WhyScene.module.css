@@ -1,0 +1,543 @@
+/* src/components/sections/why_choose_us/WhyScene.module.css
+   Light theme = warm sunlit room with a gold coin; dark theme = blue light
+   portal with a silver coin. All sizes are in cqw so the scene scales as a unit. */
+
+.scene {
+  /* geometry */
+  --W: 21cqw;            /* step width (x) */
+  --D: 9.4cqw;           /* step depth (y) */
+  --base: 2.8cqw;        /* first step height */
+  --rise: 3.7cqw;        /* height added per step */
+  --coin: 12cqw;
+  --thick: 0.32cqw;      /* per edge layer */
+  --yaw: calc(45deg + var(--px, 0) * 12deg);
+  --tilt: calc(57deg - var(--py, 0) * 6deg);
+
+  /* palette (light) */
+  --bg-a: #fbf7f1;
+  --bg-b: #efe5da;
+  --glow: #fff6e6;
+  --step-top: #ffffff;
+  --step-front: #e9e4dd;
+  --step-side: #f5f0e9;
+  --step-line: rgba(120, 90, 60, 0.12);
+  --metal: radial-gradient(circle at 34% 28%, #fffbea 0%, #f9de86 28%, #d6a52a 58%, #8c6413 100%);
+  --metal-edge: linear-gradient(90deg, #8c6413, #e8c25a 45%, #fff1b8 55%, #a57a1c);
+  --emboss: rgba(92, 62, 8, 0.72);
+  --emboss-hi: rgba(255, 249, 220, 0.85);
+  --ribbon: radial-gradient(circle, #d9d3ea 60%, #ffffff 64%, #ece8f6 70%);
+  --label-bg: rgba(255, 255, 255, 0.72);
+  --label-fg: #1f2937;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid var(--border-color);
+  background:
+    radial-gradient(ellipse 60% 50% at 78% 8%, color-mix(in srgb, var(--tone) 22%, var(--glow)) 0%, transparent 70%),
+    linear-gradient(170deg, var(--bg-a), var(--bg-b));
+  perspective: 1700px;
+  perspective-origin: 50% 30%;
+  isolation: isolate;
+  transition: background 0.8s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .scene {
+    --bg-a: #0b1036;
+    --bg-b: #04061a;
+    --glow: #9fb4ff;
+    --step-top: #1a2258;
+    --step-front: #0b1138;
+    --step-side: #121a4a;
+    --step-line: rgba(160, 180, 255, 0.16);
+    --metal: radial-gradient(circle at 34% 28%, #ffffff 0%, #dfe6ff 26%, #9aa8dc 58%, #4a5694 100%);
+    --metal-edge: linear-gradient(90deg, #4a5694, #b8c4f0 45%, #ffffff 55%, #5d6aa8);
+    --emboss: rgba(30, 40, 96, 0.78);
+    --emboss-hi: rgba(255, 255, 255, 0.8);
+    --ribbon: radial-gradient(circle, #1a2366 60%, #4d5fd0 64%, #222c78 70%);
+    --label-bg: rgba(8, 12, 40, 0.62);
+    --label-fg: #e6ebff;
+  }
+}
+
+/* ---------- Light portal (back) ---------- */
+.portal {
+  position: absolute;
+  right: 9%;
+  top: -6%;
+  width: 26%;
+  height: 58%;
+  z-index: 0;
+  pointer-events: none;
+  translate: calc(var(--px, 0) * -1.2cqw) calc(var(--py, 0) * -1cqw);
+  transition: translate 0.6s var(--ease-smooth, ease);
+}
+
+.portalCore {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 1.2cqw 1.2cqw;
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--tone) 25%, #ffffff) 70%, transparent 100%);
+  box-shadow:
+    0 0 6cqw 2cqw color-mix(in srgb, var(--tone) 35%, var(--glow)),
+    0 0 16cqw 6cqw color-mix(in srgb, var(--tone) 18%, transparent);
+  opacity: 0.85;
+  transform: skewX(-8deg);
+  transition: box-shadow 0.8s ease, background 0.8s ease;
+}
+
+.rays {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 220%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--glow) 55%, transparent) 0deg 4deg, transparent 4deg 18deg);
+  mask: radial-gradient(circle, #000 0%, transparent 62%);
+  filter: blur(6px);
+  opacity: 0.5;
+  animation: raysSpin 40s linear infinite;
+}
+
+@keyframes raysSpin {
+  to { rotate: 360deg; }
+}
+
+/* ---------- Ribbon ring (lives in the 3D world, around the stairs) ---------- */
+.ribbon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(1cqw) rotateX(9deg) rotateY(-6deg);
+  pointer-events: none;
+}
+
+.ribbon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ribbon);
+  mask: radial-gradient(circle, transparent 59.5%, #000 60%, #000 69.5%, transparent 70%);
+  opacity: 0.95;
+}
+
+.rollerTrack {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: orbit 16s linear infinite;
+}
+
+@keyframes orbit {
+  to { transform: rotateZ(360deg); }
+}
+
+/* coin sits on the band (radius ~65% of half-size) and rolls */
+.roller {
+  --coin: 7cqw;
+  --thick: 0.22cqw;
+  position: absolute;
+  left: 50%;
+  top: 17.5%;
+  margin-left: calc(var(--coin) / -2);
+  margin-top: calc(var(--coin) * -1);
+  transform-origin: 50% 100%;
+  animation: roll 1.15s linear infinite;
+}
+
+@keyframes roll {
+  from { transform: rotateX(-90deg) rotateZ(0deg); }
+  to { transform: rotateX(-90deg) rotateZ(-360deg); }
+}
+
+/* ---------- Camera + world ---------- */
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: dolly 18s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes dolly {
+  from { transform: translate3d(-1.2cqw, 0.4cqw, 0) rotateY(-4deg); }
+  to { transform: translate3d(1.2cqw, -0.4cqw, 2cqw) rotateY(4deg); }
+}
+
+.world {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: var(--W);
+  height: calc(var(--count) * var(--D));
+  margin-left: calc(var(--W) / -2);
+  margin-top: calc(var(--count) * var(--D) / -2);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt)) rotateZ(var(--yaw));
+  transition: transform 0.7s var(--ease-smooth, ease);
+}
+
+.floorGrid {
+  position: absolute;
+  left: -60cqw;
+  top: -50cqw;
+  width: calc(var(--W) + 120cqw);
+  height: calc(var(--count) * var(--D) + 100cqw);
+  background:
+    linear-gradient(var(--step-line) 1px, transparent 1px) 0 0 / 6cqw 6cqw,
+    linear-gradient(90deg, var(--step-line) 1px, transparent 1px) 0 0 / 6cqw 6cqw;
+  mask: radial-gradient(ellipse 45% 45% at 50% 50%, #000 20%, transparent 70%);
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  left: -50%;
+  top: -90%;
+  width: 200%;
+  height: 230%;
+  background: radial-gradient(ellipse 38% 55% at 55% 30%, color-mix(in srgb, var(--tone) 25%, var(--glow)) 0%, transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+/* ---------- Steps ---------- */
+.step {
+  --h: calc(var(--base) + var(--i) * var(--rise));
+  position: absolute;
+  left: 0;
+  top: calc((var(--count) - 1 - var(--i)) * var(--D));
+  width: var(--W);
+  height: var(--D);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-smooth, ease);
+}
+
+.step:focus-visible {
+  outline: none;
+}
+
+.step:focus-visible .top {
+  outline: 0.4cqw solid var(--c);
+  outline-offset: -0.4cqw;
+}
+
+.top,
+.front,
+.side {
+  position: absolute;
+  box-shadow: inset 0 0 0 1px var(--step-line);
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+.top {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateZ(var(--h));
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 60%),
+    var(--step-top);
+}
+
+.front {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--h);
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: linear-gradient(180deg, var(--step-front), color-mix(in srgb, var(--step-front) 80%, #000));
+}
+
+.side {
+  left: 100%;
+  top: 0;
+  width: var(--h);
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, var(--step-side), color-mix(in srgb, var(--step-side) 85%, #000));
+}
+
+.stepIcon {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  color: var(--c);
+  opacity: 0.45;
+  transform: rotate(-45deg);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.step:hover .top {
+  box-shadow: inset 0 0 0 0.25cqw color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.step:hover .stepIcon {
+  opacity: 0.9;
+}
+
+.stepPassed .top {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 60%),
+    color-mix(in srgb, var(--c) 14%, var(--step-top));
+}
+
+.stepActive .top {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 65%),
+    color-mix(in srgb, var(--c) 38%, var(--step-top));
+  box-shadow:
+    inset 0 0 0 0.25cqw color-mix(in srgb, var(--c) 85%, #fff),
+    0 0 4cqw 0.6cqw color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.stepActive .front {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, var(--step-front)), var(--step-front));
+}
+
+.stepActive .side {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, var(--step-side)), var(--step-side));
+}
+
+.stepActive .stepIcon {
+  opacity: 0;
+}
+
+/* ---------- Hero coin ---------- */
+.coinSlot {
+  --ha: calc(var(--base) + var(--active) * var(--rise));
+  position: absolute;
+  left: calc(var(--W) / 2);
+  top: calc((var(--count) - 1 - var(--active)) * var(--D) + var(--D) / 2);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--ha));
+  transition:
+    top 0.9s cubic-bezier(0.5, 0, 0.3, 1),
+    transform 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+  pointer-events: none;
+}
+
+.hop {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.coinShadow {
+  position: absolute;
+  left: calc(var(--coin) * -0.55);
+  top: calc(var(--coin) * -0.25);
+  width: calc(var(--coin) * 1.1);
+  height: calc(var(--coin) * 0.5);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.38), transparent);
+  animation: shadowHop 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.coinUpright {
+  position: absolute;
+  left: calc(var(--coin) / -2);
+  bottom: 0;
+  width: var(--coin);
+  height: var(--coin);
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: rotateZ(calc(var(--yaw) * -1)) rotateX(-96deg);
+  transition: transform 0.7s var(--ease-smooth, ease);
+  animation: hop 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes hop {
+  0% { translate: 0 0 0; }
+  45% { translate: 0 0 12cqw; }
+  100% { translate: 0 0 0; }
+}
+
+@keyframes shadowHop {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(0.55); opacity: 0.4; }
+}
+
+/* ---------- Coin construction ---------- */
+.coin {
+  position: relative;
+  width: var(--coin);
+  height: var(--coin);
+  transform-style: preserve-3d;
+}
+
+.heroCoin {
+  animation: spinWobble 6s linear infinite;
+}
+
+@keyframes spinWobble {
+  0% { transform: rotateY(0deg) rotateZ(-5deg); }
+  50% { transform: rotateY(180deg) rotateZ(5deg); }
+  100% { transform: rotateY(360deg) rotateZ(-5deg); }
+}
+
+.coinEdge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--metal-edge);
+  transform: translateZ(calc((var(--z) - 3.5) * var(--thick)));
+}
+
+.coinFace {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--metal);
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 calc(var(--coin) * 0.05) rgba(255, 255, 255, 0.35),
+    inset 0 0 0 calc(var(--coin) * 0.075) rgba(0, 0, 0, 0.12),
+    inset 0 calc(var(--coin) * -0.06) calc(var(--coin) * 0.12) rgba(0, 0, 0, 0.25);
+}
+
+.coinFront {
+  transform: translateZ(calc(4.5 * var(--thick)));
+}
+
+.coinBack {
+  transform: rotateY(180deg) translateZ(calc(4.5 * var(--thick)));
+}
+
+.coinFace svg,
+.coinFace img {
+  width: 46%;
+  height: 46%;
+  color: var(--emboss);
+  filter: drop-shadow(0 calc(var(--coin) * 0.012) 0 var(--emboss-hi));
+}
+
+.coinFace img {
+  filter: grayscale(1) brightness(0.55) drop-shadow(0 calc(var(--coin) * 0.012) 0 var(--emboss-hi));
+  opacity: 0.85;
+}
+
+/* moving specular highlight */
+.coinFace::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%);
+  animation: glint 3s ease-in-out infinite;
+}
+
+@keyframes glint {
+  0%, 30% { transform: translateX(-60%); }
+  70%, 100% { transform: translateX(60%); }
+}
+
+/* ---------- Foreground depth ---------- */
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  filter: blur(2.2cqw);
+  background: color-mix(in srgb, var(--tone) 45%, var(--glow));
+  opacity: 0.35;
+  translate: calc(var(--px, 0) * 4cqw) calc(var(--py, 0) * 3cqw);
+  transition: translate 0.5s var(--ease-smooth, ease), background 0.8s ease;
+}
+
+.b1 { width: 14cqw; height: 14cqw; left: -4cqw; bottom: -5cqw; }
+.b2 { width: 7cqw; height: 7cqw; right: 6cqw; bottom: 6cqw; opacity: 0.25; }
+.b3 { width: 4cqw; height: 4cqw; left: 18cqw; top: 8cqw; opacity: 0.3; }
+
+/* ---------- Label ---------- */
+.label {
+  position: absolute;
+  left: 3cqw;
+  bottom: 3cqw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--label-bg);
+  color: var(--label-fg);
+  border: 1px solid var(--step-line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-primary);
+  animation: labelIn 0.6s var(--ease-smooth, ease) both;
+}
+
+.label strong {
+  font-size: clamp(0.85rem, 2.2cqw, 1.1rem);
+}
+
+.labelStep {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--tone);
+  filter: brightness(0.85);
+}
+
+@keyframes labelIn {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Paused when off-screen ---------- */
+.scene[data-running='false'] *,
+.scene[data-running='false'] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::after {
+    animation: none !important;
+  }
+
+  .coinSlot,
+  .world {
+    transition: none;
+  }
+}
+
+/* Compact label when the scene itself is narrow (phones) */
+@container (max-width: 480px) {
+  .label {
+    left: 2.5cqw;
+    bottom: 2.5cqw;
+    padding: 0.4rem 0.65rem;
+    border-radius: 0.6rem;
+  }
+
+  .label strong {
+    font-size: 0.78rem;
+  }
+
+  .labelStep {
+    font-size: 0.6rem;
+  }
+}

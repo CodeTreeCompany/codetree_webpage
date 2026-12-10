@@ -309,7 +309,7 @@
 }
 
 .carousel {
-  height: 400px;
+  height: clamp(260px, 56vh, 560px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -814,7 +814,7 @@
   }
 
   .carousel {
-    height: 250px;
+    height: 300px;
   }
 
   .modal {
@@ -858,7 +858,7 @@
   }
 
   .carousel {
-    height: 200px;
+    height: 260px;
   }
 
   .carouselBtnPrev,
@@ -866,4 +866,48 @@
     width: 30px;
     height: 30px;
   }
+}
+
+/* Partnership callout (e.g. CodeTree is part of HatoMaster) */
+.partnership {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--link-blue) 8%, transparent));
+}
+
+.partnershipIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.partnershipIcon img {
+  width: 28px;
+  height: 28px;
+}
+
+.partnership strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.partnership p {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.55;
 }

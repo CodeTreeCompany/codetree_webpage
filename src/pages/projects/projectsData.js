@@ -67,12 +67,13 @@ export const projectsData = [
     id: 4,
     name: "HatoMaster",
     category: "SaaS",
-    shortDescription: "Sistema inteligente de gestión ganadera con soporte offline.",
-    longDescription: "HatoMaster es una plataforma SaaS completa para gestión ganadera que funciona incluso sin conexión a internet. Permite llevar control de inventario de animales, producción de leche, salud animal, reproducción y finanzas. Con sincronización automática cuando hay conectividad.",
+    shortDescription: "Sistema inteligente de gestión ganadera con soporte offline. CodeTree es parte de HatoMaster.",
+    longDescription: "HatoMaster es una plataforma SaaS completa para gestión ganadera que funciona incluso sin conexión a internet. Permite llevar control de inventario de animales, producción de leche, salud animal, reproducción y finanzas. Con sincronización automática cuando hay conectividad. CodeTree es parte de HatoMaster: todo el desarrollo, la guía técnica y la logística del proyecto vienen de nuestro equipo.",
     technologies: ["Django", "PostgreSQL", "React", "TypeScript", "Vite", "TailwindCSS", "PWA"],
     status: "En Desarrollo",
     completionDate: "Estimate: Diciembre 2026",
-    client: "HatoMaster Inc.",
+    client: "HatoMaster",
+    partnership: "CodeTree es parte de HatoMaster. Todo el desarrollo, la guía técnica y la logística del proyecto vienen de nuestro equipo.",
     challenge: "Mantener funcionalidad offline completa con sincronización robusta.",
     solution: "Implementación de PWA con IndexedDB y sistema de colas para sincronización.",
     impact: "Optimización esperada del 40% en gestión ganadera para productores rurales.",
@@ -171,7 +172,8 @@ export const projectsData = [
     solution: "Sitio estático rápido con Astro, agenda semanal que resalta la reunión del día, secciones de ministerios y eventos, y accesos directos a WhatsApp, mapa y redes sociales.",
     impact: "Presencia digital profesional que acerca a la comunidad y facilita que nuevas familias conozcan y visiten la iglesia.",
     images: [
-      "/assets/projects/la_cosecha/home.webp"
+      "/assets/projects/la_cosecha/desktop.webp",
+      "/assets/projects/la_cosecha/mobile.webp"
     ],
     videos: [],
     demoUrl: "https://www.comunidadlacosecha.com/"

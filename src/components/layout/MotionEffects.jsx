@@ -63,6 +63,9 @@ const MotionEffects = () => {
       if (progressRef.current) {
         progressRef.current.style.setProperty('--scroll-progress', value.toFixed(4));
       }
+      // Scroll offset for scroll-linked parallax, set only on the scenes that use it
+      const y = String(Math.round(window.scrollY));
+      document.querySelectorAll('[data-parallax-scene]').forEach((el) => el.style.setProperty('--scroll-y', y));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

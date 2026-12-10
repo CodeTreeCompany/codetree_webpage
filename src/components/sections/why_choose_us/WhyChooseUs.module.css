@@ -518,3 +518,109 @@
     width: 100%;
   }
 }
+/* ---------- Showcase: tabs + content beside the 3D staircase ---------- */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.showcaseText {
+  min-width: 0;
+}
+
+.showcase .tabsContainer {
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.showcase .tab.active {
+  border-color: var(--tab-c);
+  box-shadow: 0 6px 20px -10px var(--tab-c);
+}
+
+.showcase .advantageContent {
+  margin-bottom: 0;
+  perspective: 1200px;
+}
+
+/* every step change flips the card in, like the coin landing */
+.showcase .advantageContent.animateIn {
+  animation: contentSwap 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: 50% 0;
+}
+
+@keyframes contentSwap {
+  from { opacity: 0; transform: rotateX(-18deg) translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.showcase .advantageContent.animateIn .advantagePoint {
+  animation: pointIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.15s + var(--d, 0ms));
+}
+
+@keyframes pointIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* auto-play countdown on the active tab */
+.tabProgress {
+  transform-origin: left;
+  animation: tabCountdown var(--auto-ms, 5s) linear both;
+}
+
+@keyframes tabCountdown {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.sceneCol {
+  min-width: 0;
+  opacity: 0;
+}
+
+.sceneCol.animateIn {
+  animation: sceneIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+
+@keyframes sceneIn {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-14deg) translateX(40px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1100px) {
+  .showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .sceneCol {
+    order: -1;
+    width: min(100%, 680px);
+    margin: 0 auto;
+  }
+
+  .showcase .tabsContainer {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .showcase .advantagePoints {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabProgress,
+  .sceneCol.animateIn,
+  .showcase .advantageContent.animateIn,
+  .showcase .advantageContent.animateIn .advantagePoint {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

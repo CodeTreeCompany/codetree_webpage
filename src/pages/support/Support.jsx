@@ -16,6 +16,7 @@ import {
 import { toast, Toaster } from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
 import styles from './Support.module.css';
+import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 
 const Support = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -141,7 +142,8 @@ const Support = () => {
     <div className={styles.supportPage}>
       <Toaster position="top-right" />
       
-      <div className={styles.hero}>
+      <div className={`${styles.hero} shape-host`}>
+        <FloatingShapes layout="hero" />
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
             Centro de <span className={styles.gradientText}>Soporte</span>
