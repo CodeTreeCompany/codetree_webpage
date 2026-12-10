@@ -383,8 +383,10 @@ export const projectsData = [
     category: 'Desktop',
     status: 'done',
     accent: '#06b6d4',
-    launch: { es: 'Marzo 2024', en: 'March 2024' },
+    launch: { es: 'Entregado · marzo 2024', en: 'Delivered · March 2024' },
     client: 'PYME Solutions',
+    url: { es: 'Aplicación de escritorio · Windows', en: 'Desktop application · Windows' },
+    tagline: { es: 'Tu tienda, bajo control.', en: 'Your store, under control.' },
     shortDescription: {
       es: 'Sistema integral de gestión empresarial para PYMES.',
       en: 'All-in-one business management system for small businesses.',
@@ -413,6 +415,45 @@ export const projectsData = [
       '/assets/projects/negocio+/orders.jpg',
     ],
     videos: [],
+    film: {
+      desktop: [
+        '/assets/projects/negocio+/sells.jpg',
+        '/assets/projects/negocio+/stock_validation.jpg',
+        '/assets/projects/negocio+/orders.jpg',
+        '/assets/projects/negocio+/graph.jpg',
+      ],
+      mobile: [],
+      chapters: [
+        {
+          title: { es: 'Vender en segundos', en: 'Sell in seconds' },
+          text: {
+            es: 'Carrito de venta con IVA, descuentos y precio final calculados al instante. Venta de contado, a crédito o proforma.',
+            en: 'A sales cart with tax, discounts and final price worked out instantly. Cash sales, credit sales or quotes.',
+          },
+        },
+        {
+          title: { es: 'Nunca vendes lo que no tienes', en: 'Never sell what you don’t have' },
+          text: {
+            es: 'El sistema revisa las existencias antes de cada venta, avisa cuando el stock no alcanza y descuenta el inventario solo.',
+            en: 'The system checks stock before every sale, warns when there isn’t enough and deducts inventory on its own.',
+          },
+        },
+        {
+          title: { es: 'Pedidos y proveedores', en: 'Orders and suppliers' },
+          text: {
+            es: 'Historial de pedidos por proveedor, umbral de stock mínimo y órdenes de compra en PDF con un clic.',
+            en: 'Order history by supplier, a minimum stock threshold and purchase orders as PDF in one click.',
+          },
+        },
+        {
+          title: { es: 'Reportes que deciden', en: 'Reports that drive decisions' },
+          text: {
+            es: 'Productos más y menos vendidos, rentabilidad y ventas en el tiempo, para saber qué comprar y qué promover.',
+            en: 'Best and worst sellers, profitability and sales over time, so you know what to buy and what to promote.',
+          },
+        },
+      ],
+    },
   },
   {
     id: 8,

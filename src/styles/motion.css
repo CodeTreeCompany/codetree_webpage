@@ -3,7 +3,6 @@
    - [data-reveal]            scroll-triggered entrance (up | left | right | zoom | blur)
    - style="--reveal-delay"   per-element stagger
    - [data-spotlight]         cursor-following glow + subtle 3D tilt on cards
-   - .scroll-progress         reading progress bar under the header
    All motion is disabled under prefers-reduced-motion. */
 
 /* ---------- Page entrance ---------- */
@@ -86,21 +85,6 @@
 .shape-host {
   position: relative;
   isolation: isolate;
-}
-
-/* ---------- Scroll progress ---------- */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 1100;
-  pointer-events: none;
-  background: var(--gradient-primary, linear-gradient(90deg, #10b981, #2563eb));
-  transform-origin: 0 50%;
-  transform: scaleX(var(--scroll-progress, 0));
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
 }
 
 /* ---------- Card spotlight + tilt ---------- */
@@ -251,10 +235,6 @@
     transform: none !important;
     filter: none !important;
     transition: none !important;
-  }
-
-  .scroll-progress {
-    display: none;
   }
 
   [data-spotlight].is-tilting {

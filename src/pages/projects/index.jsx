@@ -134,8 +134,8 @@ const Projects = () => {
           </h1>
           <p className={intro.lead}>
             {t({
-              es: 'Fincas, barberías, cocinas, inteligencia artificial y sitios web. Cinco historias de productos que estamos construyendo y clientes a los que ya les servimos cada día.',
-              en: 'Farms, barbershops, kitchens, artificial intelligence and websites. Five stories of products we are building and clients we already serve every day.',
+              es: 'Fincas, barberías, cocinas, tiendas, inteligencia artificial y sitios web. Seis historias de productos que estamos construyendo y clientes a los que ya les servimos cada día.',
+              en: 'Farms, barbershops, kitchens, stores, artificial intelligence and websites. Six stories of products we are building and clients we already serve every day.',
             })}
           </p>
           <ol className={intro.index}>
@@ -173,10 +173,11 @@ const Projects = () => {
           <header className={styles.moreHead} data-reveal="up">
             <span className={styles.moreKicker}>{t({ es: 'Más proyectos', en: 'More projects' })}</span>
             <h2 className={styles.moreTitle}>
-              {t({ es: 'Escritorio e IoT', en: 'Desktop and IoT' })}
+              {t({ es: 'Internet de las cosas (IoT)', en: 'Internet of Things (IoT)' })}
             </h2>
           </header>
 
+          {visibleCategories.length > 2 && (
           <div className={styles.categories} data-reveal="up">
             {visibleCategories.map((cat) => (
               <button
@@ -189,6 +190,7 @@ const Projects = () => {
               </button>
             ))}
           </div>
+          )}
 
           <div className={styles.projectsGrid}>
             {filteredProjects.map((project, index) => {

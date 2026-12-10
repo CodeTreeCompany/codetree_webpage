@@ -1,8 +1,8 @@
 // src/components/layout/MotionEffects.jsx
 // Wires up the site-wide motion system defined in src/styles/motion.css:
-// scroll reveal for [data-reveal], a scroll progress bar, and the
+// scroll reveal for [data-reveal], scroll-linked parallax, and the
 // cursor spotlight / tilt for [data-spotlight] cards.
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -10,8 +10,6 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const MotionEffects = () => {
-  const progressRef = useRef(null);
-
   // Scroll reveal (also picks up elements added later, e.g. after filtering)
   useEffect(() => {
     const root = document.documentElement;
@@ -53,17 +51,12 @@ const MotionEffects = () => {
     };
   }, []);
 
-  // Scroll progress bar
+  // Scroll offset for scroll-linked parallax
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.setProperty('--scroll-progress', value.toFixed(4));
-      }
-      // Scroll offset for scroll-linked parallax, set only on the scenes that use it
+      // Set only on the scenes that use it
       const y = String(Math.round(window.scrollY));
       document.querySelectorAll('[data-parallax-scene]').forEach((el) => el.style.setProperty('--scroll-y', y));
     };
@@ -126,7 +119,7 @@ const MotionEffects = () => {
     };
   }, []);
 
-  return <div ref={progressRef} className="scroll-progress" aria-hidden="true" />;
+  return null;
 };
 
 export default MotionEffects;
