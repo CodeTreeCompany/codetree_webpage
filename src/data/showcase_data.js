@@ -23,7 +23,7 @@ export const showcaseScreens = [
     id: 'sabores',
     name: 'Sabores del Cielo',
     tag: { es: 'Negocio activo · Pedidos y entregas en su propio servidor', en: 'Live business · Orders and delivery on its own server' },
-    url: { es: 'Servidor propio · Ubuntu + Docker', en: 'Own server · Ubuntu + Docker' },
+    url: 'saboresdelcielo.org',
     desktop: '/assets/projects/sabores/web-catalogo.webp',
     mobile: '/assets/projects/sabores/movil-catalogo.webp',
   },

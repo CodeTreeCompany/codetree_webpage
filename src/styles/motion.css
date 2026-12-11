@@ -221,6 +221,63 @@
 }
 
 /* ---------- Reduced motion ---------- */
+/* ---------- Off-screen sections ---------- */
+/* MotionEffects.jsx marks sections outside the viewport; their looping
+   animations wait there instead of repainting while nobody can see them. */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Phones and touch tablets: lighter effects ---------- */
+/* Blur filters, frosted glass and permanent will-change layers are cheap on a
+   laptop GPU but make phones stutter or freeze. Same look, cheaper effects. */
+@media (hover: none), (max-width: 900px) {
+  :where(*, *::before, *::after) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .page-enter {
+    animation-name: pageEnterLite;
+  }
+
+  .motion-ready [data-reveal] {
+    transition:
+      opacity 0.6s var(--ease-smooth),
+      transform 0.6s var(--ease-smooth);
+    transition-delay: var(--reveal-delay, 0s);
+    will-change: auto;
+  }
+
+  .motion-ready [data-reveal='blur'] {
+    filter: none;
+  }
+
+  .motion-ready [data-reveal='flip'] {
+    transform: translateY(40px);
+  }
+
+  /* The glows are already soft radial gradients; the extra blur only costs */
+  .ambient-glow::before,
+  .ambient-glow::after {
+    filter: none;
+  }
+}
+
+@keyframes pageEnterLite {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .gradient-flow,

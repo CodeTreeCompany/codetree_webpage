@@ -5,6 +5,7 @@
 // - hovering an object flips it to show a short phrase
 // - Misión / Visión alternate in an endless loop (a click restarts the countdown)
 import React, { useEffect, useRef, useState } from 'react';
+import { subscribeScrollFrame } from '../../../utils/scrollFrame';
 import {
   FaBullseye,
   FaRocket,
@@ -73,27 +74,25 @@ const MissionVision = () => {
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return undefined;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      // 0 when the stage top touches the bottom of the screen, 1 once it is well in view
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
-      el.style.setProperty('--spread', p.toFixed(3));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    let last = '';
+    const unsubscribe = subscribeScrollFrame(
+      () => {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        // 0 when the stage top touches the bottom of the screen, 1 once it is well in view
+        return Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+      },
+      (p) => {
+        const v = p.toFixed(3);
+        if (v === last) return;
+        last = v;
+        el.style.setProperty('--spread', v);
+      }
+    );
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.15 });
     io.observe(el);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      unsubscribe();
       io.disconnect();
     };
   }, []);

@@ -3,7 +3,7 @@
 .intro {
   position: relative;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--tabbar-h, 0px));
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -231,6 +231,13 @@
 
   .meta {
     width: 100%;
+  }
+}
+
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .beam {
+    filter: none;
   }
 }
 

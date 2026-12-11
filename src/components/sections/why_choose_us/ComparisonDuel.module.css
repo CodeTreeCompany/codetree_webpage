@@ -642,6 +642,13 @@
   }
 }
 
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .word {
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .duelWrap *,
   .duelWrap *::before,

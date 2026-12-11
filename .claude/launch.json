@@ -4,9 +4,28 @@
     {
       "name": "codetree-dev",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["react-scripts", "start"],
-      "env": { "BROWSER": "none", "PORT": "3000" },
+      "runtimeArgs": [
+        "react-scripts",
+        "start"
+      ],
+      "env": {
+        "BROWSER": "none",
+        "PORT": "3000"
+      },
       "port": 3000
+    },
+    {
+      "name": "codetree-dev-3005",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "react-scripts",
+        "start"
+      ],
+      "env": {
+        "BROWSER": "none",
+        "PORT": "3005"
+      },
+      "port": 3005
     }
   ]
 }

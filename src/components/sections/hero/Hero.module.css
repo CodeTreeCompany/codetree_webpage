@@ -2,7 +2,7 @@
 
 .hero {
   /* Fill exactly one screen under the 80px fixed header */
-  --hero-h: calc(100svh - 80px);
+  --hero-h: calc(100svh - 80px - var(--tabbar-h, 0px));
   --hero-pad: clamp(1.25rem, 4vh, 3.5rem);
   position: relative;
   min-height: var(--hero-h);
@@ -133,6 +133,13 @@
   100% {
     transform: translateY(calc(-100svh - 40px));
     opacity: 0;
+  }
+}
+
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .orb {
+    filter: none;
   }
 }
 

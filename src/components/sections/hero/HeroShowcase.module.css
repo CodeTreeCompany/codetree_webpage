@@ -727,6 +727,19 @@
 }
 
 /* Reduced motion: one still frame of the devices, no flying or panning */
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .shot::before,
+  .phoneShot::before {
+    display: none;
+  }
+
+  .stage[data-phase='disperse'] .treeArt,
+  .stage[data-phase='disperse'] .rock {
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage *,
   .stage *::before,

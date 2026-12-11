@@ -420,6 +420,14 @@
   }
 }
 
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .ringContent > * {
+    filter: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .ring,

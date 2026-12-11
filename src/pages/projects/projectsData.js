@@ -219,7 +219,8 @@ export const projectsData = [
     accent: '#f59e0b',
     launch: { es: 'En producción · cliente activo', en: 'In production · active client' },
     client: 'Sabores del Cielo',
-    url: { es: 'Servidor propio · Ubuntu + Docker', en: 'Own server · Ubuntu + Docker' },
+    url: 'saboresdelcielo.org',
+    demoUrl: 'https://saboresdelcielo.org/',
     tagline: { es: 'Del fogón a tu puerta.', en: 'From the stove to your door.' },
     shortDescription: {
       es: 'Trabajamos con Sabores del Cielo, un negocio activo de comida: catálogo, pedidos, entregas y panel de logística, en un servidor propio con Docker y Ubuntu.',

@@ -1,8 +1,9 @@
 // src/components/layout/MotionEffects.jsx
 // Wires up the site-wide motion system defined in src/styles/motion.css:
-// scroll reveal for [data-reveal], scroll-linked parallax, and the
-// cursor spotlight / tilt for [data-spotlight] cards.
+// scroll reveal for [data-reveal], scroll-linked parallax, pausing off-screen
+// animations, and the cursor spotlight / tilt for [data-spotlight] cards.
 import { useEffect } from 'react';
+import { subscribeScrollFrame } from '../../utils/scrollFrame';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -53,23 +54,40 @@ const MotionEffects = () => {
 
   // Scroll offset for scroll-linked parallax
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      // Set only on the scenes that use it
-      const y = String(Math.round(window.scrollY));
-      document.querySelectorAll('[data-parallax-scene]').forEach((el) => el.style.setProperty('--scroll-y', y));
+    let last = '';
+    return subscribeScrollFrame(
+      () => String(Math.round(window.scrollY)),
+      (y) => {
+        if (y === last) return;
+        last = y;
+        // Set only on the scenes that use it
+        document.querySelectorAll('[data-parallax-scene]').forEach((el) => el.style.setProperty('--scroll-y', y));
+      }
+    );
+  }, []);
+
+  // Pause the CSS animations of sections that are off screen. Looping decorations
+  // (glows, floating shapes, gradients) otherwise keep repainting while invisible.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)),
+      { rootMargin: '200px 0px' }
+    );
+    const watched = new WeakSet();
+    const observeAll = () => {
+      document.querySelectorAll('main section, main > div, footer').forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        io.observe(el);
+      });
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    observeAll();
+    const mo = new MutationObserver(observeAll);
+    mo.observe(document.body, { childList: true, subtree: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      io.disconnect();
+      mo.disconnect();
     };
   }, []);
 

@@ -10,12 +10,17 @@ import {
   FaUsers, 
   FaPaperPlane,
   FaCheckCircle,
-  FaWhatsapp
+  FaWhatsapp,
+  FaChevronRight
 } from 'react-icons/fa';
 import { toast, Toaster } from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
 import styles from './ContactForm.module.css';
 import { useLang } from '../../../i18n/LanguageContext';
+
+const PHONE_WA = '50557893565';
+const PHONE_DISPLAY = '+505 5789 3565';
+const EMAIL = 'codetreecompany@gmail.com';
 
 const ContactForm = ({ isModal = false, onSuccess }) => {
   const { t } = useLang();
@@ -214,10 +219,20 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
     }
   };
 
-  const handleWhatsAppClick = () => {
-    const message = t({ es: '¡Hola! Me gustaría obtener información sobre los servicios de CodeTree.', en: "Hi! I'd like to get information about CodeTree's services." });
-    window.open(`https://wa.me/50557893565?text=${encodeURIComponent(message)}`, '_blank');
-  };
+  // Direct channels shown above the form
+  const whatsappMessage = t({ es: '¡Hola! Me gustaría obtener información sobre los servicios de CodeTree.', en: "Hi! I'd like to get information about CodeTree's services." });
+  const channels = [
+    {
+      key: 'whatsapp',
+      href: `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(whatsappMessage)}`,
+      Icon: FaWhatsapp,
+      title: 'WhatsApp',
+      detail: t({ es: 'Escríbenos, respondemos rápido', en: 'Message us, we reply fast' }),
+      external: true,
+    },
+    { key: 'phone', href: `tel:+${PHONE_WA}`, Icon: FaPhone, title: t({ es: 'Llámanos', en: 'Call us' }), detail: PHONE_DISPLAY },
+    { key: 'email', href: `mailto:${EMAIL}`, Icon: FaEnvelope, title: t({ es: 'Correo', en: 'Email' }), detail: EMAIL },
+  ];
 
   return (
     <>
@@ -244,6 +259,32 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
         }}
       />
       
+      <div className={styles.quickContact}>
+        <ul className={styles.channels}>
+          {channels.map(({ key, href, Icon, title, detail, external }) => (
+            <li key={key}>
+              <a
+                href={href}
+                className={`${styles.channel} ${styles[`channel_${key}`]}`}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <span className={styles.channelIcon}>
+                  <Icon aria-hidden="true" />
+                </span>
+                <span className={styles.channelText}>
+                  <strong>{title}</strong>
+                  <span>{detail}</span>
+                </span>
+                <FaChevronRight className={styles.channelArrow} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.divider}>
+          <span>{t({ es: 'o envíanos un mensaje', en: 'or send us a message' })}</span>
+        </p>
+      </div>
+
       <form ref={formRef} className={`${styles.contactForm} ${isModal ? styles.modalForm : ''}`} onSubmit={handleSubmit}>
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
@@ -386,13 +427,6 @@ const ContactForm = ({ isModal = false, onSuccess }) => {
             ) : (
               <>{t({ es: 'Enviar mensaje', en: 'Send message' })} <FaPaperPlane /></>
             )}
-          </button>
-          <button 
-            type="button" 
-            className={styles.whatsappBtn}
-            onClick={handleWhatsAppClick}
-          >
-            <FaWhatsapp /> {t({ es: 'Contactar por WhatsApp', en: 'Contact via WhatsApp' })}
           </button>
         </div>
 

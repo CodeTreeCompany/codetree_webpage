@@ -487,3 +487,20 @@ a:focus-visible {
 .lang-toggle__thumb[data-pos='en'] {
   transform: translateX(100%);
 }
+
+/* ---------- Bottom tab bar space (phones and tablets) ---------- */
+/* The app-style bar in Header.jsx is fixed to the bottom of the screen.
+   --tabbar-h lets full-screen scenes keep their controls above it. */
+:root {
+  --tabbar-h: 0px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --tabbar-h: 64px;
+  }
+
+  body {
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  }
+}

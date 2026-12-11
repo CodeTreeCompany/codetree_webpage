@@ -14,7 +14,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: calc(100svh - var(--tabbar-h, 0px));
   overflow: hidden;
   isolation: isolate;
 }
@@ -538,6 +538,14 @@
 
   .ghost {
     display: none;
+  }
+}
+
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .outro,
+  .sky span {
+    filter: none;
   }
 }
 

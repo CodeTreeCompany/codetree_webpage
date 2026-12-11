@@ -342,6 +342,26 @@
   }
 }
 
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  /* Soft gradients instead of a 70px blur over moving blobs */
+  .aurora {
+    filter: none;
+  }
+
+  .blobA {
+    background: radial-gradient(closest-side, var(--hue), transparent);
+  }
+
+  .blobB {
+    background: radial-gradient(closest-side, var(--hue2), transparent);
+  }
+
+  .blobC {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--hue) 40%, #ffffff), transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage *,
   .stage *::before,

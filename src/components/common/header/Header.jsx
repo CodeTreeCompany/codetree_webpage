@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { FaHome, FaLayerGroup, FaFolderOpen, FaUsers, FaCommentDots } from 'react-icons/fa';
 import Button from '../button/Button';
 import Modal from '../ui/Modal';
 import ContactForm from '../../sections/contact/ContactForm';
@@ -6,11 +8,11 @@ import { useLang, LanguageToggle } from '../../../i18n/LanguageContext';
 import styles from './Header.module.css';
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const { t } = useLang();
+  const { pathname, hash } = useLocation();
 
   const navItems = [
     { label: t({ es: 'Inicio', en: 'Home' }), href: '/' },
@@ -21,24 +23,22 @@ const Header = () => {
   ];
   const contactLabel = t({ es: 'Contáctanos', en: 'Contact us' });
 
+  // App-style bottom bar on phones and tablets (replaces the hamburger menu)
+  const tabs = [
+    { label: t({ es: 'Inicio', en: 'Home' }), href: '/', Icon: FaHome, on: pathname === '/' && hash !== '#about' },
+    { label: t({ es: 'Servicios', en: 'Services' }), href: '/servicios', Icon: FaLayerGroup, on: pathname.startsWith('/servicios') },
+    { contact: true },
+    { label: t({ es: 'Proyectos', en: 'Projects' }), href: '/proyectos', Icon: FaFolderOpen, on: pathname.startsWith('/proyectos') },
+    { label: t({ es: 'Nosotros', en: 'About' }), href: '/#about', Icon: FaUsers, on: pathname === '/' && hash === '#about' },
+  ];
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMenuOpen]);
 
   const openContactModal = () => {
     setIsContactModalOpen(true);
@@ -83,38 +83,32 @@ const Header = () => {
             </Button>
           </div>
 
-          <button
-            className={`${styles.hamburger} ${isMenuOpen ? styles.active : ''}`}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={t({ es: 'Abrir menú', en: 'Toggle menu' })}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
         </nav>
 
-        <div className={`${styles.mobileMenu} ${isMenuOpen ? styles.open : ''}`}>
-          <ul className={styles.mobileNavLinks}>
-            {navItems.map((item, index) => (
-              <li key={index}>
-                <a
-                  href={item.href}
-                  className={styles.mobileNavLink}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li className={styles.mobileBtnWrapper}>
-              <Button variant="primary" size="lg" fullWidth onClick={openContactModal}>
-                {contactLabel}
-              </Button>
-            </li>
-          </ul>
-        </div>
       </header>
+
+      <nav className={styles.tabBar} aria-label={t({ es: 'Navegación principal', en: 'Main navigation' })}>
+        {tabs.map((tab) =>
+          tab.contact ? (
+            <button key="contact" type="button" className={styles.tabContact} onClick={openContactModal}>
+              <span className={styles.tabContactIcon}>
+                <FaCommentDots aria-hidden="true" />
+              </span>
+              <span className={styles.tabLabel}>{t({ es: 'Contacto', en: 'Contact' })}</span>
+            </button>
+          ) : (
+            <a
+              key={tab.href}
+              href={tab.href}
+              className={`${styles.tab} ${tab.on ? styles.tabOn : ''}`}
+              aria-current={tab.on ? 'page' : undefined}
+            >
+              <tab.Icon className={styles.tabIcon} aria-hidden="true" />
+              <span className={styles.tabLabel}>{tab.label}</span>
+            </a>
+          )
+        )}
+      </nav>
 
       <Modal isOpen={isContactModalOpen} onClose={closeContactModal} title={contactLabel}>
         <ContactForm isModal={true} onSuccess={closeContactModal} />

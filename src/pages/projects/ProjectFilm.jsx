@@ -7,10 +7,11 @@
 //   0.93–1.00  fade to black before the next film
 // Under prefers-reduced-motion the stage is shown settled on its first chapter.
 import React, { useEffect, useRef, useState } from 'react';
-import { FaArrowRight, FaWhatsapp, FaUbuntu, FaDocker, FaServer } from 'react-icons/fa';
+import { FaArrowRight, FaWhatsapp, FaUbuntu, FaDocker, FaServer, FaExternalLinkAlt } from 'react-icons/fa';
 import { useLang } from '../../i18n/LanguageContext';
 import { STATUS } from './projectsData';
 import styles from './ProjectFilm.module.css';
+import { subscribeScrollFrame } from '../../utils/scrollFrame';
 
 const CH_START = 0.46;
 const CH_END = 0.93;
@@ -49,28 +50,24 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
     const el = ref.current;
     if (!el) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = reduce ? 0.5 : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
-      el.style.setProperty('--p', p.toFixed(4));
-      el.dataset.open = p > 0.45 ? '1' : '0';
-      const c = Math.floor(((p - CH_START) / (CH_END - CH_START)) * n);
-      setChapter(Math.min(n - 1, Math.max(0, c)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
+    let last = '';
+    return subscribeScrollFrame(
+      () => {
+        const r = el.getBoundingClientRect();
+        const span = r.height - window.innerHeight;
+        return reduce ? 0.5 : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+      },
+      (p) => {
+        // Films above or below the screen sit at 0 or 1: skip their writes entirely
+        const v = p.toFixed(4);
+        if (v === last) return;
+        last = v;
+        el.style.setProperty('--p', v);
+        el.dataset.open = p > 0.45 ? '1' : '0';
+        const c = Math.floor(((p - CH_START) / (CH_END - CH_START)) * n);
+        setChapter(Math.min(n - 1, Math.max(0, c)));
+      }
+    );
   }, [n]);
 
   const deskIdx = film.deskFor ? film.deskFor[chapter] : Math.min(chapter, film.desktop.length - 1);
@@ -189,6 +186,11 @@ const ProjectFilm = ({ project, index, total, onOpen, onRequest }) => {
             <button type="button" className={styles.ghost} onClick={() => onRequest(project.name)}>
               <FaWhatsapp /> {t({ es: 'Quiero uno así', en: 'I want one like this' })}
             </button>
+            {project.demoUrl && (
+              <a className={styles.siteLink} href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                <FaExternalLinkAlt /> {project.demoUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+              </a>
+            )}
           </div>
         </div>
       </div>

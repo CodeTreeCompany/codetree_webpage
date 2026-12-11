@@ -512,6 +512,14 @@
   animation-play-state: paused !important;
 }
 
+/* Phones and touch tablets: skip expensive blur filters (see styles/motion.css) */
+@media (hover: none), (max-width: 900px) {
+  .bokeh {
+    filter: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 45%, var(--glow)), transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene *,
   .scene *::after {

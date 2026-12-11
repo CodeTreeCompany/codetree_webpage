@@ -4,6 +4,7 @@
 //   z: 0→1  the big leaf grows until it fills the screen (zoom through)
 //   c: 0→1  the sky behind it shows the closing statement
 import React, { useEffect, useRef } from 'react';
+import { subscribeScrollFrame } from '../../utils/scrollFrame';
 import { FaArrowDown, FaArrowRight } from 'react-icons/fa';
 import Leaf from './Leaf';
 import styles from './ServicesHero.module.css';
@@ -18,27 +19,22 @@ const ServicesHero = ({ onExplore, onContact }) => {
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return undefined;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const span = Math.max(1, r.height - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -r.top / span));
-      el.style.setProperty('--a', (0.35 + 0.65 * ramp(p, 0, 0.22)).toFixed(3));
-      el.style.setProperty('--z', ramp(p, 0.28, 0.72).toFixed(3));
-      el.style.setProperty('--c', ramp(p, 0.68, 0.9).toFixed(3));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    let last = -1;
+    return subscribeScrollFrame(
+      () => {
+        const r = el.getBoundingClientRect();
+        const span = Math.max(1, r.height - window.innerHeight);
+        return Math.min(1, Math.max(0, -r.top / span));
+      },
+      (p) => {
+        const k = Math.round(p * 1000);
+        if (k === last) return; // nothing changed, skip the style write
+        last = k;
+        el.style.setProperty('--a', (0.35 + 0.65 * ramp(p, 0, 0.22)).toFixed(3));
+        el.style.setProperty('--z', ramp(p, 0.28, 0.72).toFixed(3));
+        el.style.setProperty('--c', ramp(p, 0.68, 0.9).toFixed(3));
+      }
+    );
   }, []);
 
   return (
