@@ -11,7 +11,8 @@
     "start": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "services": "docker compose up -d --build api db"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

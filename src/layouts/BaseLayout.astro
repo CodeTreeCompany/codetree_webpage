@@ -62,7 +62,9 @@ const pathname = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\
     <AppToaster client:idle />
     <script>
       import { initMotion } from '../utils/motion';
+      import { initMetrics } from '../utils/metrics';
       initMotion();
+      initMetrics();
     </script>
   </body>
 </html>

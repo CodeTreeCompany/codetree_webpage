@@ -21,6 +21,7 @@ import {
 import styles from './Careers.module.css';
 import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 import { useLang } from '../../i18n/lang';
+import { track } from '../../utils/metrics';
 
 const Careers = () => {
   const { t } = useLang();
@@ -53,11 +54,13 @@ const Careers = () => {
 
   const handleApply = () => {
     const subject = t({ es: 'Postulación al programa de CodeTree', en: 'Application to the CodeTree programme' });
+    track('email');
     window.location.href = `mailto:codetreecompany@gmail.com?subject=${encodeURIComponent(subject)}`;
   };
 
   const handleWhatsApp = () => {
     const message = `Hola! Me interesa el programa de desarrollo profesional de CodeTree. ¿Podrían darme más información?`;
+    track('whatsapp');
     window.open(`https://wa.me/50577966272?text=${encodeURIComponent(message)}`, '_blank');
   };
 

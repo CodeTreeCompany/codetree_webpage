@@ -16,6 +16,7 @@ import { toast } from 'react-hot-toast';
 import { sendEmail } from '../../../utils/email';
 import styles from './ContactForm.module.css';
 import { useLang } from '../../../i18n/lang';
+import { track } from '../../../utils/metrics';
 
 const PHONE_WA = '50557893565';
 const PHONE_DISPLAY = '+505 5789 3565';
@@ -151,8 +152,7 @@ const ContactForm = ({ isModal = false, onSuccess }: ContactFormProps) => {
 
 
       await sendEmail('contact', templateParams);
-      
-      
+      track('contact_sent');
       setIsSuccess(true);
       toast.success(t({ es: '¡Mensaje enviado con éxito! Te contactaremos pronto.', en: 'Message sent! We will contact you soon.' }));
       

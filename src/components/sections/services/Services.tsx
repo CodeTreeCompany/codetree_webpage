@@ -2,7 +2,7 @@
 // devices in front of it (page, tablet with a lit pixel grid, phone). The phone
 // swaps for each service, its tags pop around the collage, and the services loop
 // endlessly. Each service shows the problem it solves first.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { FaArrowRight, FaExclamationTriangle, FaCheckCircle } from 'react-icons/fa';
 import { localizeServices, FEATURED_IDS } from '../../../data/services_data';
 import styles from './Services.module.css';
@@ -33,11 +33,13 @@ const CELLS = Array.from({ length: 70 }, (_, i) => ({
   d: ((i * 37) % 23) / 6,
 }));
 
-const TAG_SPOTS = [
-  { x: '6%', y: '24%' },
-  { x: '78%', y: '8%' },
-  { x: '84%', y: '66%' },
-  { x: '0%', y: '78%' },
+// Each tag is pinned to its nearest edge, so a longer word grows inwards and never
+// leaves the section, whatever the screen size or language
+const TAG_SPOTS: CSSProperties[] = [
+  { left: '2%', top: '24%' },
+  { right: '1%', top: '20%' },
+  { right: '0%', top: '66%' },
+  { left: '0%', top: '78%' },
 ];
 
 const PhoneScreen = ({ type }: { type: Screen }) => {
@@ -158,7 +160,7 @@ const Services = () => {
               <span
                 key={`${svc.id}-${tag}`}
                 className={styles.tag}
-                style={{ left: TAG_SPOTS[i].x, top: TAG_SPOTS[i].y, '--i': i }}
+                style={{ ...TAG_SPOTS[i], '--i': i }}
               >
                 <i />
                 {tag}

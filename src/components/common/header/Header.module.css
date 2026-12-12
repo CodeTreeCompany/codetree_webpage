@@ -118,8 +118,7 @@
     box-shadow: 0 -6px 24px -12px rgba(0, 0, 0, 0.35);
   }
 
-  .tab,
-  .tabContact {
+  .tab {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -164,38 +163,10 @@
     transform: translateY(-1px);
   }
 
-  .tab:focus-visible,
-  .tabContact:focus-visible {
+  .tab:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: -4px;
     border-radius: 12px;
-  }
-
-  /* Raised round Contact button in the middle */
-  .tabContact {
-    justify-content: flex-end;
-    padding-bottom: 0.55rem;
-    color: var(--text-primary);
-  }
-
-  .tabContactIcon {
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    margin-top: -1.6rem;
-    border-radius: 50%;
-    color: #fff;
-    font-size: 1.3rem;
-    background: var(--gradient-primary);
-    box-shadow:
-      0 8px 18px -6px rgba(16, 185, 129, 0.65),
-      0 0 0 4px var(--bg-primary);
-    transition: transform 0.2s ease;
-  }
-
-  .tabContact:active .tabContactIcon {
-    transform: scale(0.92);
   }
 }
 

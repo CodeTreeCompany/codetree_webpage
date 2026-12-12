@@ -10,11 +10,13 @@ import {
 import styles from './Support.module.css';
 import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 import { useLang } from '../../i18n/lang';
+import { track } from '../../utils/metrics';
 
 const Support = () => {
   const { t } = useLang();
 
   const handleWhatsApp = () => {
+    track('whatsapp');
     window.open('https://wa.me/50577966272?text=Hola!%20Necesito%20soporte%20técnico', '_blank');
   };
 

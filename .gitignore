@@ -108,3 +108,5 @@ temp
 /build
 /.astro
 /static
+# Metrics API
+/server/node_modules

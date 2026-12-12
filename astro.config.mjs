@@ -14,6 +14,8 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
   vite: {
+    // /admin in development talks to the API container (`npm run services`)
+    server: { proxy: { '/api': 'http://127.0.0.1:4010' } },
     build: {
       // Vite's default CSS minifier (lightningcss 1.33) deletes `translate` from any rule
       // that also has `transform`, which moves things out of place in production only.

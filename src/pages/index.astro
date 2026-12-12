@@ -5,6 +5,7 @@ import AboutUs from '../components/sections/about_us/AboutUs';
 import Services from '../components/sections/services/Services';
 import WhyChooseUs from '../components/sections/why_choose_us/WhyChooseUs';
 import ClientSay from '../components/sections/clients_say/ClientSay';
+import TourLauncher from '../components/tour/TourLauncher';
 
 // Sections below the hero start just before they scroll into view
 const soon = { rootMargin: '400px' };
@@ -26,4 +27,5 @@ const soon = { rootMargin: '400px' };
   <section id="testimonials">
     <ClientSay client:visible={soon} />
   </section>
+  <TourLauncher client:idle />
 </BaseLayout>

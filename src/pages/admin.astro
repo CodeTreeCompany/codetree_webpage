@@ -1,0 +1,22 @@
+---
+// Private metrics portal. It has its own plain shell: no site menu, no visit counting.
+import '../styles/fonts.css';
+import '../styles/variables.css';
+import '../styles/themes.css';
+import '../styles/globals.css';
+import AdminApp from '../views/admin/AdminApp';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin · CodeTree</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <AdminApp client:only="react" />
+  </body>
+</html>

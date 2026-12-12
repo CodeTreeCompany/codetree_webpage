@@ -14,6 +14,7 @@ import {
 import styles from './FAQ.module.css';
 import FloatingShapes from '../../components/common/shapes/FloatingShapes';
 import { useLang } from '../../i18n/lang';
+import { track } from '../../utils/metrics';
 
 const FAQ = () => {
   const { t } = useLang();
@@ -138,6 +139,7 @@ const FAQ = () => {
   };
 
   const handleWhatsApp = () => {
+    track('whatsapp');
     window.open('https://wa.me/50577966272?text=Hola!%20Tengo%20una%20consulta%20sobre%20los%20servicios%20de%20CodeTree', '_blank');
   };
 
@@ -197,7 +199,10 @@ const FAQ = () => {
             <div className={styles.ctaButtons}>
               <button 
   className={styles.ctaButton} 
-  onClick={() => window.location.href = 'mailto:codetreecompany@gmail.com'}
+  onClick={() => {
+    track('email');
+    window.location.href = 'mailto:codetreecompany@gmail.com';
+  }}
 >
   <FaEnvelope /> {t({ es: 'Contactar por Email', en: 'Contact by email' })}
 </button>

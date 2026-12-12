@@ -114,9 +114,9 @@
 
 .sideName {
   margin-top: 0.75rem;
-  font-size: 0.8rem;
+  font-size: clamp(0.68rem, 3.4vw, 0.8rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: clamp(0.04em, 0.6vw, 0.14em);
   text-transform: uppercase;
   color: var(--text-secondary);
 }

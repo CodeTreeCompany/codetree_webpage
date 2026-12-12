@@ -25,7 +25,7 @@ const Header = ({ pathname }: { pathname: string }) => {
   const tabs = [
     { label: t({ es: 'Inicio', en: 'Home' }), href: '/', Icon: FaHome, on: pathname === '/' && hash !== '#about' },
     { label: t({ es: 'Servicios', en: 'Services' }), href: '/servicios', Icon: FaLayerGroup, on: pathname.startsWith('/servicios') },
-    null, // the raised contact button
+    null, // the contact button
     { label: t({ es: 'Proyectos', en: 'Projects' }), href: '/proyectos', Icon: FaFolderOpen, on: pathname.startsWith('/proyectos') },
     { label: t({ es: 'Nosotros', en: 'About' }), href: '/#about', Icon: FaUsers, on: pathname === '/' && hash === '#about' },
   ];
@@ -83,7 +83,7 @@ const Header = ({ pathname }: { pathname: string }) => {
 
           <LanguageToggle className={styles.langToggle} />
 
-          <div className={styles.contactBtn}>
+          <div className={styles.contactBtn} data-tour="contact">
             <Button variant="primary" size="md" onClick={openContactModal}>
               {contactLabel}
             </Button>
@@ -96,10 +96,8 @@ const Header = ({ pathname }: { pathname: string }) => {
       <nav className={styles.tabBar} aria-label={t({ es: 'Navegación principal', en: 'Main navigation' })}>
         {tabs.map((tab) =>
           tab === null ? (
-            <button key="contact" type="button" className={styles.tabContact} onClick={openContactModal}>
-              <span className={styles.tabContactIcon}>
-                <FaCommentDots aria-hidden="true" />
-              </span>
+            <button key="contact" type="button" className={styles.tab} data-tour="contact" onClick={openContactModal}>
+              <FaCommentDots className={styles.tabIcon} aria-hidden="true" />
               <span className={styles.tabLabel}>{t({ es: 'Contacto', en: 'Contact' })}</span>
             </button>
           ) : (

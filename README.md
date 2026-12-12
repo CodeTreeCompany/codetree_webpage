@@ -38,6 +38,7 @@ CodeTree es una empresa de tecnología innovadora dedicada a la creación de sol
 | `src/components/` | Componentes y secciones |
 | `src/i18n/` | Español / inglés |
 | `public/assets/` | Imágenes y videos |
+| `server/` | API de métricas y acceso a `/admin` |
 
 ## 🚀 Cómo Ejecutar el Proyecto
 
@@ -60,6 +61,18 @@ npm run dev
 ```
 
 `npm start` hace lo mismo. Abrir http://localhost:4321; la página se actualiza sola al guardar cambios.
+
+### Métricas y `/admin`
+
+Las visitas se guardan en PostgreSQL mediante una API pequeña (`server/`). Requiere Docker y un
+archivo `.env` (ver `.env.example`).
+
+```bash
+npm run services
+```
+
+Luego abrir http://localhost:4321/admin. Cuentas, contraseñas y copias de seguridad: ver
+[DEPLOY.md](DEPLOY.md). Para repetir el recorrido de bienvenida: http://localhost:4321/?tour
 
 ### Compilar para producción
 

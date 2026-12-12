@@ -58,3 +58,4 @@ __tests__
 .npm
 .astro
 .claude
+server

@@ -15,6 +15,7 @@ import {
 } from 'react-icons/fa';
 import { projectsData, featuredProjects, categories, STATUS, type Project } from './projectsData';
 import { useLang } from '../../i18n/lang';
+import { track } from '../../utils/metrics';
 import MediaStage from '../../components/common/media/MediaStage';
 import CardGallery from '../../components/common/media/CardGallery';
 import ProjectFilm from './ProjectFilm';
@@ -41,6 +42,7 @@ const Projects = () => {
   const totalMediaCount = (selectedProject?.images?.length || 0) + (selectedProject?.videos?.length || 0);
 
   const openModal = (project: Project) => {
+    track('project_open', project.name);
     setSelectedProject(project);
     setCurrentMediaIndex(0);
     setIsPlaying(true);
@@ -64,6 +66,7 @@ const Projects = () => {
       lang === 'en'
         ? `Hi! 👋 I'm interested in the "${projectName}" project I saw on CodeTree. Could you tell me how I can get a similar one?`
         : `¡Hola! 👋 Me interesa el proyecto "${projectName}" que vi en CodeTree. ¿Podrían darme más información sobre cómo obtener un proyecto similar?`;
+    track('whatsapp');
     window.open(`https://wa.me/50557893565?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   };
 

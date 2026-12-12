@@ -3,7 +3,7 @@ import type { Pair } from '../../../i18n/lang';
 
 const DOC: Pair<LegalText> = {
   es: {
-    updated: 'Última actualización: Abril 2026',
+    updated: 'Última actualización: Diciembre 2026',
     sections: [
       { title: '1. Responsable del Tratamiento de Datos', body: ['La presente Política de Privacidad regula el tratamiento de los datos personales recopilados a través del sitio web de CodeTree (en adelante, "la empresa"). CodeTree es responsable del uso adecuado, confidencial y seguro de la información proporcionada por los usuarios.'] },
       {
@@ -12,6 +12,7 @@ const DOC: Pair<LegalText> = {
           'A través de nuestros formularios, podemos recopilar los siguientes datos personales:',
           ['Nombre completo', 'Correo electrónico', 'Número de teléfono', 'Información relacionada con la solicitud o proyecto'],
           'No solicitamos datos sensibles ni información innecesaria para nuestros servicios.',
+          'También contamos las visitas de forma anónima para mejorar el sitio: página vista, sitio de procedencia, país, idioma, tipo de dispositivo y clics en los medios de contacto y proyectos. No usamos cookies para ello ni guardamos la dirección IP.',
         ],
       },
       {
@@ -53,7 +54,7 @@ const DOC: Pair<LegalText> = {
     ],
   },
   en: {
-    updated: 'Last updated: April 2026',
+    updated: 'Last updated: December 2026',
     sections: [
       { title: '1. Data Controller', body: ['This Privacy Policy governs the processing of personal data collected through the CodeTree website (hereinafter, "the company"). CodeTree is responsible for the proper, confidential and secure use of the information provided by users.'] },
       {
@@ -62,6 +63,7 @@ const DOC: Pair<LegalText> = {
           'Through our forms, we may collect the following personal data:',
           ['Full name', 'Email address', 'Phone number', 'Information related to the request or project'],
           'We do not ask for sensitive data or information our services do not need.',
+          'We also count visits anonymously to improve the site: page viewed, referring site, country, language, type of device, and clicks on contact channels and projects. We do not use cookies for this or store IP addresses.',
         ],
       },
       {

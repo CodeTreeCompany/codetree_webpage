@@ -1,14 +1,49 @@
-version: '3.8'
-
 services:
   codetree-web:
     build: .
     container_name: codetree-web
     restart: unless-stopped
+    depends_on:
+      - api
     ports:
       - "8080:80"
     networks:
       - codetree-network
+
+  # Visit metrics and the /admin sign-in
+  api:
+    build: ./server
+    container_name: codetree-api
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PGHOST: db
+      PGUSER: codetree
+      PGDATABASE: codetree
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Create the .env file first, see DEPLOY.md}
+      ADMIN_USERS: ${ADMIN_USERS:-}
+    # Only reachable from this computer, for `npm run dev`. Visitors go through nginx.
+    ports:
+      - "127.0.0.1:4010:4000"
+    networks:
+      - codetree-network
+
+  db:
+    image: postgres:17-alpine
+    container_name: codetree-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codetree
+      POSTGRES_DB: codetree
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create the .env file first, see DEPLOY.md}
+    volumes:
+      - codetree-db:/var/lib/postgresql/data
+    networks:
+      - codetree-network
+
+volumes:
+  codetree-db:
 
 networks:
   codetree-network:
