@@ -1,6 +1,4 @@
 /* src/styles/globals.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 /* Reset & Base Styles */
 * {
   margin: 0;
@@ -25,10 +23,6 @@ body {
   display: block;
   width: 100%;
   overflow-x: clip;
-}
-
-#root {
-  width: 100%;
 }
 
 /* Typography */
@@ -442,7 +436,7 @@ a:focus-visible {
   top: 0;
 }
 /* ---------- Language toggle (ES / EN) ---------- */
-.lang-toggle {
+html .lang-toggle {
   position: relative;
   display: inline-flex;
   padding: 3px;
@@ -489,7 +483,7 @@ a:focus-visible {
 }
 
 /* ---------- Bottom tab bar space (phones and tablets) ---------- */
-/* The app-style bar in Header.jsx is fixed to the bottom of the screen.
+/* The app-style bar in Header.tsx is fixed to the bottom of the screen.
    --tabbar-h lets full-screen scenes keep their controls above it. */
 :root {
   --tabbar-h: 0px;

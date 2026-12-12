@@ -1,13 +1,8 @@
 # 🌳 CodeTree Coampany Website
 
-![React](https://img.shields.io/badge/React-19.2.4-61DAFB?style=flat&logo=react&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.8-7952B3?style=flat&logo=bootstrap&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![PNPM](https://img.shields.io/badge/PNPM-10.23.0-F69220?style=flat&logo=pnpm&logoColor=white)
-
-
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=white)
 
 ## 📋 Descripción del Proyecto
 
@@ -27,57 +22,54 @@ CodeTree es una empresa de tecnología innovadora dedicada a la creación de sol
 
 | Tecnología | Versión | Descripción |
 |------------|---------|-------------|
-| **React** | 19.2.4 | Biblioteca para construir interfaces de usuario |
-| **JavaScript** | ES6+ | Lenguaje de programación principal |
-| **CSS3** | - | Estilos personalizados con arquitectura modular |
-| **Bootstrap** | 5.3.8 | Sistema de grid responsivo y componentes |
-| **React Router DOM** | 7.13.1 | Navegación y enrutamiento |
-| **React Icons** | 5.6.0 | Librería de íconos para elementos visuales |
-| **HTML5** | - | Estructura semántica del sitio |
-| **PNPM** | 10.23.0 | Manejador de paquetes rápido y eficiente |
+| **Astro** | 7 | Genera las páginas como HTML estático |
+| **TypeScript** | 6 | Lenguaje de programación principal |
+| **React** | 19 | Partes interactivas (menú, formularios, animaciones) |
+| **CSS Modules** | - | Estilos de cada componente |
+| **React Icons** | 5 | Íconos |
 
+## 📁 Estructura
+
+| Carpeta | Contenido |
+|---------|-----------|
+| `src/pages/` | Una página `.astro` por dirección del sitio |
+| `src/layouts/` | Plantilla común: cabecera, menú y pie de página |
+| `src/views/` | Contenido de cada página (React) |
+| `src/components/` | Componentes y secciones |
+| `src/i18n/` | Español / inglés |
+| `public/assets/` | Imágenes y videos |
 
 ## 🚀 Cómo Ejecutar el Proyecto
 
 ### Requisitos Previos
 
-- **Node.js** (versión 18 o superior)
-- **PNPM** manejador de paquetes
+- **Node.js** 22.23.4 o superior (se recomienda la versión 24)
 
-### Instalación y Configuración
-
-1. **Clonar el repositorio**
-   ```
-   git clone https://github.com/CodeTreeCompany/codetree_webpage
-   cd codetree-web
-
-
-Instalar dependencias
+### Instalación
 
 ```
-pnpm install
+git clone https://github.com/CodeTreeCompany/codetree_webpage
+cd codetree_webpage
+npm install
 ```
 
-#### Iniciar el servidor de desarrollo
+### Iniciar el servidor de desarrollo
 
 ```
-pnpm start
-
+npm run dev
 ```
 
-**Abrir el navegador**
+`npm start` hace lo mismo. Abrir http://localhost:4321; la página se actualiza sola al guardar cambios.
 
-Navegar a: http://localhost:3000
-
-La página se recargará automáticamente al realizar cambios
-
-Compilar para Producción
+### Compilar para producción
 
 ```
-pnpm build
-
+npm run build
+npm run preview
 ```
-_Este comando crea una versión optimizada para producción en la carpeta build/._
+
+`build` revisa los tipos y crea el sitio en la carpeta `dist/`; `preview` lo muestra en el navegador.
+Para publicarlo en el servidor, ver [DEPLOY.md](DEPLOY.md).
 
 ### Temas
 

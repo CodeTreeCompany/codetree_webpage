@@ -1,0 +1,68 @@
+---
+// Shell shared by every page: head, header, footer, toasts and the motion system.
+import interFont from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import '../styles/fonts.css';
+import '../styles/variables.css';
+import '../styles/typography.css';
+import '../styles/themes.css';
+import '../styles/base.css';
+import '../styles/construction.css';
+import '../styles/animations.css';
+import '../styles/responsive.css';
+import '../styles/globals.css';
+import '../styles/motion.css';
+import Header from '../components/common/header/Header';
+import Footer from '../components/common/footer/Footer';
+import AppToaster from '../components/common/ui/AppToaster';
+import styles from './BaseLayout.module.css';
+
+interface Props {
+  description?: string;
+}
+
+const { description = 'CodeTree - Innovación tecnológica para tu negocio' } = Astro.props;
+// The build sees /index.html and /servicios.html; visitors see / and /servicios
+const pathname = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="format-detection" content="telephone=no" />
+    <title>CodeTree - Soluciones Tecnológicas</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Runs before the first paint. Pages are built in Spanish: for an English visitor,
+      // each section stays hidden for the instant until it is translated.
+      (function (root) {
+        var lang;
+        root.classList.add('motion-ready');
+        try { lang = localStorage.getItem('codetree-lang'); } catch (e) {}
+        if (lang !== 'es' && lang !== 'en') lang = /^en/i.test(navigator.language || '') ? 'en' : 'es';
+        if (lang === 'en') {
+          root.lang = 'en';
+          root.classList.add('lang-en');
+          document.title = 'CodeTree - Technology Solutions';
+        }
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <div class={styles.layout}>
+      <Header client:load pathname={pathname} />
+      <main class:list={[styles.main, 'page-enter']}>
+        <slot />
+      </main>
+      <Footer client:visible={{ rootMargin: '300px' }} />
+    </div>
+    <AppToaster client:idle />
+    <script>
+      import { initMotion } from '../utils/motion';
+      initMotion();
+    </script>
+  </body>
+</html>

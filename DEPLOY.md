@@ -1,18 +1,18 @@
 # Updating the live site (rebuild only)
 
 This guide puts new website changes live **without touching the server setup**.
-The Dockerfile, `docker-compose.yml`, `nginx.conf` and the Cloudflare tunnel stay exactly as
-they are. You only rebuild the website container.
+`docker-compose.yml` and the Cloudflare tunnel stay exactly as they are. You only rebuild the
+website container.
 
 ## How the site runs
 
 ```
-Visitor ──► Cloudflare tunnel (codetree-tunnel) ──► codetree-web container (nginx) ──► static React build
+Visitor ──► Cloudflare tunnel (codetree-tunnel) ──► codetree-web container (nginx) ──► static Astro build
 ```
 
 | Piece | What it is | Touched by an update? |
 |-------|-----------|------------------------|
-| `codetree-web` | Container built from `Dockerfile`. Step 1 runs `npm run build`, step 2 serves `build/` with nginx. Published on host port **8080** (`docker-compose.yml`). | **Yes, rebuilt** |
+| `codetree-web` | Container built from `Dockerfile`. Step 1 runs `npm run build`, step 2 serves `dist/` with nginx. Published on host port **8080** (`docker-compose.yml`). | **Yes, rebuilt** |
 | `codetree-tunnel` | Cloudflare tunnel (`docker-compose.tunnel.yml` or `start-codetree-tunnel.bat`). | No, leave it running |
 | `nginx.conf` | nginx routing and cache rules, copied into the image. | No |
 
@@ -27,8 +27,8 @@ builds everything it needs. Node and npm don't have to be installed on the serve
    ```bash
    npm run build
    ```
-   Warnings are fine. An error stops the deploy, so fix it first.
-2. Optionally preview the build with `npx serve -s build`. Check **both languages (ES/EN)**
+   This also checks the TypeScript types. Hints are fine. An error stops the deploy, so fix it first.
+2. Optionally preview the build with `npm run preview` (http://localhost:4321). Check **both languages (ES/EN)**
    and **/proyectos**.
 3. Commit and push to `main`:
    ```bash
@@ -65,7 +65,7 @@ docker image prune -f
 
 ### If the server has no Git checkout
 
-Copy the project folder to the server (without `node_modules` and `build`), then run
+Copy the project folder to the server (without `node_modules` and `dist`), then run
 step 2 of the commands above (`docker compose up -d --build codetree-web`) from that folder.
 
 ## 3. Check that it worked
@@ -95,13 +95,13 @@ section 2.
 ## Things to know
 
 ### Changing an image: use a new file name
-`nginx.conf` tells browsers to keep `png/jpg/svg/...` files for **1 year** (`immutable`).
+`nginx.conf` tells browsers to keep `png/jpg/webp/mp4/svg/...` files for **1 year** (`immutable`).
 If you replace `public/assets/.../photo.jpg` with a different picture under the **same
 name**, returning visitors keep seeing the old one. Save the new picture under a new name
 (for example `photo-v2.webp`) and update the path in the code.
 
 JavaScript and CSS don't have this problem: the build gives them new names on every
-deploy, and `index.html` is never cached.
+deploy, and the pages themselves are always checked for updates.
 
 ### The build has to pass
 If `npm run build` fails, `docker compose up --build` stops and the **old container keeps

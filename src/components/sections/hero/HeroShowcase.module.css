@@ -7,6 +7,7 @@
 .stage {
   --px: 0;
   --py: 0;
+  --pace: 1; /* below 1 the tree grows faster */
   --ease-fly: cubic-bezier(0.16, 1, 0.3, 1);
   --glass: color-mix(in srgb, var(--card-bg) 80%, transparent);
   --glass-line: color-mix(in srgb, var(--text-primary) 14%, transparent);
@@ -16,6 +17,21 @@
   container-type: inline-size;
   font-family: var(--font-primary);
   user-select: none;
+}
+
+/* Same width as isStacked() in HeroShowcase.tsx */
+@media (max-width: 1024px) {
+  .stage {
+    --pace: 0.5;
+  }
+}
+
+/* The page arrives with the grown tree. Computers start from the seed instead, so
+   they keep it hidden until the film starts. */
+@media (min-width: 1025px) {
+  .stage[data-waiting] .treeAct {
+    visibility: hidden;
+  }
 }
 
 .camera {
@@ -147,8 +163,8 @@
   stroke-dashoffset: 0;
   opacity: 1;
   transition:
-    stroke-dashoffset 0.75s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--d) * 0.38s),
-    opacity 0.01s linear calc(var(--d) * 0.38s);
+    stroke-dashoffset calc(var(--pace) * 0.75s) cubic-bezier(0.3, 0, 0.2, 1) calc(var(--d) * var(--pace) * 0.38s),
+    opacity 0.01s linear calc(var(--d) * var(--pace) * 0.38s);
 }
 
 .stage[data-grown='true'] .barkLight {
@@ -165,11 +181,12 @@
 
 .stage[data-bloomed='true'] .foliage {
   scale: 1;
-  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) var(--ld);
+  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--ld) * var(--pace));
 }
 
 .blossom {
-  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 2.5;
 }
 
 /* tech fruits ripen and swing on their stems */
@@ -181,7 +198,7 @@
 
 .stage[data-fruited='true'] .fruit {
   scale: 1;
-  transition: scale 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--k) * 0.13s);
+  transition: scale 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--k) * var(--pace) * 0.13s);
   animation: swing 2.6s ease-in-out calc(var(--k) * -0.4s) infinite alternate;
 }
 
@@ -751,4 +768,10 @@
   .treeAct {
     display: none;
   }
+}
+
+/* Only the act on stage animates: the tree rests while the devices show and vice versa */
+.stage[data-phase^='devices'] .treeAct *,
+.stage:not([data-phase^='devices']) .deviceAct * {
+  animation-play-state: paused;
 }

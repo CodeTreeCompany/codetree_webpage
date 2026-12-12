@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/hero/Hero';
+import AboutUs from '../components/sections/about_us/AboutUs';
+import Services from '../components/sections/services/Services';
+import WhyChooseUs from '../components/sections/why_choose_us/WhyChooseUs';
+import ClientSay from '../components/sections/clients_say/ClientSay';
+
+// Sections below the hero start just before they scroll into view
+const soon = { rootMargin: '400px' };
+---
+
+<BaseLayout>
+  <section id="home">
+    <Hero client:load />
+  </section>
+  <section id="about">
+    <AboutUs client:visible={soon} />
+  </section>
+  <section id="services">
+    <Services client:visible={soon} />
+  </section>
+  <section id="why-us">
+    <WhyChooseUs client:visible={soon} />
+  </section>
+  <section id="testimonials">
+    <ClientSay client:visible={soon} />
+  </section>
+</BaseLayout>

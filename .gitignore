@@ -19,6 +19,7 @@
 
 # Production
 /build
+/.astro
 /dist
 /.next
 /out
@@ -105,4 +106,5 @@ temp
 
 # Create React App specific
 /build
+/.astro
 /static

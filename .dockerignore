@@ -56,3 +56,5 @@ __tests__
 *.tmp
 .cache
 .npm
+.astro
+.claude

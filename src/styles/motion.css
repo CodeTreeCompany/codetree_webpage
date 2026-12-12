@@ -1,5 +1,5 @@
 /* src/styles/motion.css
-   Site-wide motion system. Driven by src/components/layout/MotionEffects.jsx.
+   Site-wide motion system. Started by src/utils/motion.ts.
    - [data-reveal]            scroll-triggered entrance (up | left | right | zoom | blur)
    - style="--reveal-delay"   per-element stagger
    - [data-spotlight]         cursor-following glow + subtle 3D tilt on cards
@@ -9,19 +9,17 @@
 .page-enter {
   /* "backwards" (not "both") so nothing lingers after the animation: a retained
      transform/filter on <main> would become the containing block for fixed modals. */
-  animation: pageEnter 0.7s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  animation: pageEnter 0.35s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
 }
 
 @keyframes pageEnter {
   from {
     opacity: 0;
     transform: translateY(12px);
-    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -31,9 +29,8 @@
 .motion-ready [data-reveal] {
   opacity: 0;
   transition:
-    opacity 0.8s var(--ease-smooth),
-    transform 0.8s var(--ease-smooth),
-    filter 0.8s var(--ease-smooth);
+    opacity 0.5s var(--ease-smooth),
+    transform 0.5s var(--ease-smooth);
   transition-delay: var(--reveal-delay, 0s);
   will-change: opacity, transform;
 }
@@ -57,13 +54,11 @@
 }
 .motion-ready [data-reveal='blur'] {
   transform: translateY(16px);
-  filter: blur(10px);
 }
 
 .motion-ready [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* After the entrance finishes, hand transitions back to snappy hover timing */
@@ -82,13 +77,13 @@
 }
 
 /* Containers that host a <FloatingShapes/> scene behind their content */
-.shape-host {
+html .shape-host {
   position: relative;
   isolation: isolate;
 }
 
 /* ---------- Card spotlight + tilt ---------- */
-[data-spotlight] {
+html [data-spotlight] {
   position: relative;
   isolation: isolate;
   transform-style: preserve-3d;
@@ -98,7 +93,7 @@
   --ry: 0deg;
 }
 
-[data-spotlight]::before {
+html [data-spotlight]::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -115,7 +110,7 @@
   z-index: 2;
 }
 
-[data-spotlight]:hover::before {
+html [data-spotlight]:hover::before {
   opacity: 1;
 }
 
@@ -127,12 +122,12 @@
 }
 
 /* ---------- Image shine sweep ---------- */
-.shine {
+html .shine {
   position: relative;
   overflow: hidden;
 }
 
-.shine::after {
+html .shine::after {
   content: '';
   position: absolute;
   top: 0;
@@ -208,7 +203,7 @@
 /* ---------- Animated gradient text ---------- */
 .gradient-flow {
   background-size: 200% auto !important;
-  animation: gradientFlow 6s ease-in-out infinite alternate;
+  animation: gradientFlow 6s ease-in-out 2 alternate;
 }
 
 @keyframes gradientFlow {
@@ -222,7 +217,7 @@
 
 /* ---------- Reduced motion ---------- */
 /* ---------- Off-screen sections ---------- */
-/* MotionEffects.jsx marks sections outside the viewport; their looping
+/* utils/motion.ts marks sections outside the viewport; their looping
    animations wait there instead of repainting while nobody can see them. */
 .is-offscreen,
 .is-offscreen *,
@@ -240,20 +235,12 @@
     backdrop-filter: none !important;
   }
 
-  .page-enter {
-    animation-name: pageEnterLite;
-  }
-
   .motion-ready [data-reveal] {
     transition:
-      opacity 0.6s var(--ease-smooth),
-      transform 0.6s var(--ease-smooth);
+      opacity 0.4s var(--ease-smooth),
+      transform 0.4s var(--ease-smooth);
     transition-delay: var(--reveal-delay, 0s);
     will-change: auto;
-  }
-
-  .motion-ready [data-reveal='blur'] {
-    filter: none;
   }
 
   .motion-ready [data-reveal='flip'] {
@@ -264,17 +251,6 @@
   .ambient-glow::before,
   .ambient-glow::after {
     filter: none;
-  }
-}
-
-@keyframes pageEnterLite {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -297,4 +273,11 @@
   [data-spotlight].is-tilting {
     transform: none !important;
   }
+}
+
+/* ---------- English visitors ---------- */
+/* Pages are built in Spanish. Each section stays invisible for the instant until
+   it has started and translated itself, instead of flashing Spanish text. */
+.lang-en astro-island[ssr] {
+  visibility: hidden;
 }

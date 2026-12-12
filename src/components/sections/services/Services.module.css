@@ -94,8 +94,8 @@
 }
 
 @keyframes giantIn {
-  from { opacity: 0; transform: translateY(30%) scale(0.95); filter: blur(10px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(30%) scale(0.95); }
+  to { opacity: 1; transform: none; }
 }
 
 .collage {
@@ -211,8 +211,19 @@
 }
 
 .grid i {
+  position: relative;
   aspect-ratio: 1;
   background: rgba(96, 165, 250, 0.22);
+}
+
+/* Every third cell lights up by fading in a lit layer, which costs no repaint */
+.grid i:nth-child(3n)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--svc);
+  opacity: 0;
   animation: twinkle 4s ease-in-out infinite;
   animation-delay: var(--d);
 }
@@ -230,8 +241,8 @@
 }
 
 @keyframes twinkle {
-  0%, 70%, 100% { background: rgba(96, 165, 250, 0.22); box-shadow: none; }
-  80% { background: var(--svc); box-shadow: 0 0 10px var(--svc); }
+  0%, 70%, 100% { opacity: 0; }
+  80% { opacity: 1; }
 }
 
 /* phone: swaps for every service */
