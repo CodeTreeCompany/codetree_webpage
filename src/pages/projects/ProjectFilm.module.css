@@ -286,7 +286,7 @@
 /* Phone */
 .phone {
   position: absolute;
-  right: -7%;
+  right: -1%;
   bottom: -16%;
   width: 23%;
   padding: 2.2%;
@@ -337,7 +337,7 @@
 /* Sabores del Cielo: own server card */
 .serverSlot {
   position: absolute;
-  right: -8%;
+  right: -1%;
   bottom: -12%;
   width: 40%;
   opacity: 0;

@@ -490,21 +490,38 @@ export const projectsData = [
     },
     images: [
       '/assets/projects/la_cosecha/desktop.webp',
+      '/assets/projects/la_cosecha/predica-principal.webp',
+      '/assets/projects/la_cosecha/predica-escenario.webp',
       '/assets/projects/la_cosecha/admin-metricas.webp',
       '/assets/projects/la_cosecha/mobile.webp',
+      '/assets/projects/la_cosecha/predica-mensaje.webp',
+      '/assets/projects/la_cosecha/predica-atril.webp',
+      '/assets/projects/la_cosecha/predica-lectura.webp',
     ],
     videos: [],
     demoUrl: 'https://www.comunidadlacosecha.com/',
     film: {
-      desktop: ['/assets/projects/la_cosecha/desktop.webp', '/assets/projects/la_cosecha/admin-metricas.webp'],
-      deskFor: [0, 0, 1, 1], // which desktop screen each chapter shows
-      mobile: ['/assets/projects/la_cosecha/mobile.webp'],
+      desktop: [
+        '/assets/projects/la_cosecha/desktop.webp',
+        '/assets/projects/la_cosecha/predica-principal-web.webp',
+        '/assets/projects/la_cosecha/admin-metricas.webp',
+      ],
+      deskFor: [0, 1, 0, 2, 2], // which desktop screen each chapter shows
+      mobile: ['/assets/projects/la_cosecha/mobile.webp', '/assets/projects/la_cosecha/predica-escenario-movil.webp'],
+      phoneFor: [0, 1, 0, 0, 0], // which phone screen each chapter shows
       chapters: [
         {
           title: { es: 'Una presencia que inspira confianza', en: 'A presence that builds trust' },
           text: {
             es: 'Diseño profesional, rápido y optimizado para Google y redes sociales. Ideal para negocios, organizaciones e iglesias.',
             en: 'Professional, fast design optimised for Google and social media. Ideal for businesses, organisations and churches.',
+          },
+        },
+        {
+          title: { es: 'Una comunidad real detrás', en: 'A real community behind it' },
+          text: {
+            es: 'El sitio lleva a internet lo que pasa en cada reunión: prédicas, eventos y la vida de la iglesia.',
+            en: 'The site brings what happens at every meeting online: sermons, events and the life of the church.',
           },
         },
         {
